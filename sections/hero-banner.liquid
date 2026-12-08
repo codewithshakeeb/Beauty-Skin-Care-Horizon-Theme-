@@ -61,41 +61,34 @@
       {%- endif -%}
     </div>
 
-    <!-- RIGHT: IMAGE (Desktop & Mobile Responsive Pickers) -->
+    <!-- RIGHT: IMAGE (Desktop & Mobile Responsive <picture>) -->
     {%- liquid
       assign desktop_img = section.settings.desktop_image | default: section.settings.hero_image | default: collections['skincare-devices'].products.first.featured_image | default: collections.all.products.first.featured_image
       assign mobile_img = section.settings.mobile_image | default: desktop_img
     -%}
     {%- if desktop_img != blank or mobile_img != blank -%}
       <div class="hero__media">
-        {%- if desktop_img != blank -%}
+        <picture class="hero__picture">
+          {%- if desktop_img != blank -%}
+            <source
+              media="(min-width: 768px)"
+              srcset="{{ desktop_img | image_url: width: 500 }} 500w, {{ desktop_img | image_url: width: 800 }} 800w, {{ desktop_img | image_url: width: 1000 }} 1000w"
+              sizes="50vw"
+            >
+          {%- endif -%}
           <img
-            src="{{ desktop_img | image_url: width: 1000 }}"
-            srcset="{{ desktop_img | image_url: width: 500 }} 500w, {{ desktop_img | image_url: width: 800 }} 800w, {{ desktop_img | image_url: width: 1000 }} 1000w"
+            src="{{ mobile_img | default: desktop_img | image_url: width: 900 }}"
+            srcset="{{ mobile_img | default: desktop_img | image_url: width: 400 }} 400w, {{ mobile_img | default: desktop_img | image_url: width: 600 }} 600w, {{ mobile_img | default: desktop_img | image_url: width: 900 }} 900w"
             sizes="(max-width: 767px) 100vw, 50vw"
-            alt="{{ desktop_img.alt | default: section.settings.heading_line1 | escape }}"
-            width="1000"
-            height="850"
-            class="hero__image hero__image--desktop"
+            alt="{{ desktop_img.alt | default: mobile_img.alt | default: section.settings.heading_line1 | escape }}"
+            width="900"
+            height="772"
+            class="hero__image"
             loading="eager"
             fetchpriority="high"
             decoding="async"
           >
-        {%- endif -%}
-        {%- if mobile_img != blank -%}
-          <img
-            src="{{ mobile_img | image_url: width: 800 }}"
-            srcset="{{ mobile_img | image_url: width: 400 }} 400w, {{ mobile_img | image_url: width: 600 }} 600w, {{ mobile_img | image_url: width: 800 }} 800w"
-            sizes="100vw"
-            alt="{{ mobile_img.alt | default: section.settings.heading_line1 | escape }}"
-            width="800"
-            height="1000"
-            class="hero__image hero__image--mobile"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          >
-        {%- endif -%}
+        </picture>
       </div>
     {%- endif -%}
   </div>
