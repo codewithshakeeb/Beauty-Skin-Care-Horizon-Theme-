@@ -130,6 +130,8 @@
       </span>
       {%- if is_product_card and discount_pct > 0 -%}
         <span class="novara-card-save">SAVE {{ discount_pct }}%</span>
+      {%- elsif discount_pct > 0 -%}
+        <span class="novara-pdp-save-pill">SAVE {{ discount_pct }}%</span>
       {%- endif -%}
     </div>
   {% endif %}

@@ -1,1 +1,847 @@
-{"sections":{"main":{"type":"product-information","blocks":{"media-gallery":{"type":"_product-media-gallery","static":true,"settings":{"media_presentation":"carousel","media_columns":"two","image_gap":4,"large_first_image":false,"icons_style":"arrow","slideshow_controls_style":"thumbnails","slideshow_mobile_controls_style":"thumbnails","thumbnail_position":"left","thumbnail_width":72,"thumbnail_radius":5,"aspect_ratio":"1","constrain_to_viewport":false,"media_fit":"contain","media_radius":5,"extend_media":false,"zoom":true,"video_loop":false,"hide_variants":true,"padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{}},"product-details":{"type":"_product-details","static":true,"settings":{"width":"fill","custom_width":100,"width_mobile":"fill","custom_width_mobile":100,"height":"fit","details_position":"flex-start","gap":28,"sticky_details_desktop":true,"inherit_color_scheme":true,"color_scheme":"scheme-1","background_media":"none","video_position":"cover","background_image_position":"cover","border":"none","border_width":1,"border_opacity":100,"border_radius":0,"padding-block-start":13,"padding-block-end":24,"padding-inline-start":0,"padding-inline-end":0},"blocks":{"group_icgrde":{"type":"group","name":"Header","settings":{"content_direction":"column","vertical_on_mobile":true,"horizontal_alignment":"flex-start","vertical_alignment":"center","align_baseline":false,"horizontal_alignment_flex_direction_column":"flex-start","vertical_alignment_flex_direction_column":"center","gap":12,"width":"fill","custom_width":100,"width_mobile":"fill","custom_width_mobile":100,"height":"fit","custom_height":100,"inherit_color_scheme":true,"color_scheme":"","background_media":"none","video_position":"cover","background_image_position":"cover","border":"none","border_width":1,"border_opacity":100,"border_radius":0,"toggle_overlay":false,"overlay_color":"#FAF7F5","overlay_style":"gradient","gradient_direction":"to top","link":"","open_in_new_tab":false,"placeholder":"","padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{"custom_liquid_CHKJKN":{"type":"custom-liquid","name":"t:names.custom_liquid","disabled":true,"settings":{"custom_liquid":"<div style=\"\ndisplay:flex;\nalign-items:center;\ngap:8px;\nfont-family:Inter,sans-serif;\nfont-size:13px;\ncolor:#222;\nwhite-space:nowrap;\nflex-wrap:nowrap;\n\">\n\n    <div style=\"display:flex;gap:2px;flex-shrink:0;\">\n\n        <span style=\"\n        display:flex;\n        align-items:center;\n        justify-content:center;\n        width:18px;\n        height:18px;\n        background:#f99da6;\n        color:#fff;\n        font-size:12px;\n        line-height:1;\n        \">★<\/span>\n\n        <span style=\"\n        display:flex;\n        align-items:center;\n        justify-content:center;\n        width:18px;\n        height:18px;\n        background:#f99da6;\n        color:#fff;\n        font-size:12px;\n        line-height:1;\n        \">★<\/span>\n\n        <span style=\"\n        display:flex;\n        align-items:center;\n        justify-content:center;\n        width:18px;\n        height:18px;\n        background:#f99da6;\n        color:#fff;\n        font-size:12px;\n        line-height:1;\n        \">★<\/span>\n\n        <span style=\"\n        display:flex;\n        align-items:center;\n        justify-content:center;\n        width:18px;\n        height:18px;\n        background:#f99da6;\n        color:#fff;\n        font-size:12px;\n        line-height:1;\n        \">★<\/span>\n\n        <span style=\"\n        display:flex;\n        align-items:center;\n        justify-content:center;\n        width:18px;\n        height:18px;\n        background:#f99da6;\n        color:#fff;\n        font-size:12px;\n        line-height:1;\n        \">★<\/span>\n\n    <\/div>\n\n    <span>\n        <strong>4.9 Excellent<\/strong>\n        <span style=\"color:#999;\"> | <\/span>\n        Trusted By <strong>10,000+<\/strong>\n    <\/span>\n\n<\/div>"},"blocks":{}},"text_xrnftG":{"type":"text","name":"Product title","settings":{"text":"<h1>{{ closest.product.title }}<\/h1>","width":"100%","max_width":"normal","alignment":"left","type_preset":"h3","font":"var(--font-primary--family)","font_size":"","line_height":"normal","letter_spacing":"normal","case":"none","wrap":"pretty","color":"","background":false,"background_color":"#00000026","corner_radius":0,"padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{}},"judge_me_reviews_preview_badge_Ky9YaK":{"type":"shopify:\/\/apps\/judge-me-reviews\/blocks\/preview_badge\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8","settings":{}},"price_tVjtKg":{"type":"price","settings":{"show_sale_price_first":true,"show_installments":true,"show_tax_info":false,"type_preset":"custom","width":"100%","alignment":"left","font":"var(--font-accent--family)","font_size":"1.25rem","line_height":"tight","letter_spacing":"loose","case":"none","color":"var(--color-foreground)","padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{}},"custom_liquid_fEm69M":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"{% if page_description != blank %}\n  <div class=\"product-meta-description\">\n    {{ page_description }}\n  <\/div>\n{% endif %}"},"blocks":{}}},"block_order":["custom_liquid_CHKJKN","text_xrnftG","judge_me_reviews_preview_badge_Ky9YaK","price_tVjtKg","custom_liquid_fEm69M"]},"custom_liquid_Yk6nrQ":{"type":"custom-liquid","name":"t:names.custom_liquid","disabled":true,"settings":{"custom_liquid":"{% if product.metafields.custom.product_subtitle.value != blank %}\n\n<div style=\"\n    margin-top: -15px;\n    margin-bottom: -20px;\">\n\n  {% for item in product.metafields.custom.product_subtitle.value %}\n    \n    <div style=\"\n      font-size:15px;\n      color:#666;\n      margin-bottom:4px;\n    \">\n      {{ item }}\n    <\/div>\n\n  {% endfor %}\n\n<\/div>\n\n{% endif %}"},"blocks":{}},"aov_ai_bundle_offer_volume_bNkLQe":{"type":"shopify:\/\/apps\/aov-ai-bundle\/blocks\/offer-volume\/0335d423-143c-4ad7-b224-99a1db74a9ee","disabled":true,"settings":{}},"variant_picker_JFhHKz":{"type":"variant-picker","name":"t:names.product_variant_picker","settings":{"variant_style":"buttons","show_swatches":true,"alignment":"left","padding-block-start":0,"padding-block-end":8,"padding-inline-start":0,"padding-inline-end":0},"blocks":{}},"buy_buttons_eYQEYi":{"type":"buy-buttons","settings":{"stacking":true,"show_pickup_availability":false,"gift_card_form":true,"padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{"quantity":{"type":"quantity","static":true,"settings":{},"blocks":{}},"add-to-cart":{"type":"add-to-cart","static":true,"settings":{"style_class":"button"},"blocks":{}},"accelerated-checkout":{"type":"accelerated-checkout","static":true,"settings":{},"blocks":{}}},"block_order":[]},"custom_liquid_79iTVp":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"<div style=\"\nmargin-top: -15px;\ndisplay:flex;\njustify-content:center;\nalign-items:center;\ngap:8px;\nfont-size:14px;\nfont-weight:500;\ncolor:#222;\n\">\n\n<svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" width=\"18\" height=\"18\" fill=\"currentColor\" viewBox=\"0 0 16 16\">\n  <path d=\"M8 .5l6 2v4.5c0 3.5-2.4 6.7-6 8-3.6-1.3-6-4.5-6-8V2.5l6-2z\"\/>\n  <path fill=\"#fff\" d=\"M6.8 10.6L4.7 8.5l.8-.8 1.3 1.3 3-3 .8.8-3.8 3.8z\"\/>\n<\/svg>\n\n<span><strong>30-Day Money Back Guarantee<\/strong><\/span>\n\n<\/div>"},"blocks":{}},"custom_liquid_7Dhhad":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"<style>\n.payment-icons {\nmargin-top: -10px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n\n.payment-icon {\n  width: 35px;\n  height: 23px;\n  display: flex;\n  align-items: center;\n  justify-content: center;         border-radius: 4px;\nborder:0.5px solid #D3D3D3;\n  background: #fff;\n}\n\n.payment-icon svg {\n  width: 100%;\n  height: 100%;\n}\n\n\n<\/style>\n\n<div class=\"payment-icons\">\n\n  <!-- VISA -->\n  <div class=\"payment-icon\">\n    <svg viewBox=\"0 0 38 24\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n      <rect width=\"38\" height=\"24\" rx=\"4\" fill=\"#1A1F71\"\/>\n      <text x=\"7\" y=\"16\" fill=\"#fff\" font-size=\"10\" font-family=\"Arial\" font-weight=\"bold\">VISA<\/text>\n    <\/svg>\n  <\/div>\n\n  <!-- MASTERCARD -->\n  <div class=\"payment-icon\">\n    <svg viewBox=\"0 0 38 24\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n      <circle cx=\"15\" cy=\"12\" r=\"7\" fill=\"#EB001B\"\/>\n      <circle cx=\"23\" cy=\"12\" r=\"7\" fill=\"#F79E1B\"\/>\n      <path fill=\"#FF5F00\" d=\"M22 12c0-2.4-1.2-4.5-3-5.7-1.8 1.3-3 3.4-3 5.7s1.2 4.5 3 5.7c1.8-1.2 3-3.3 3-5.7z\"\/>\n    <\/svg>\n  <\/div>\n\n  <!-- AMEX -->\n  <div class=\"payment-icon\">\n    <svg viewBox=\"0 0 38 24\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n      <rect width=\"38\" height=\"24\" rx=\"4\" fill=\"#006FCF\"\/>\n      <text x=\"5\" y=\"16\" fill=\"#fff\" font-size=\"10\" font-family=\"Arial\" font-weight=\"bold\">AMEX<\/text>\n    <\/svg>\n  <\/div>\n\n  <!-- APPLE PAY -->\n  <div class=\"payment-icon\">\n    <svg viewBox=\"0 0 165.521 105.965\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n      <rect width=\"165.521\" height=\"105.965\" rx=\"10\" fill=\"#000\"\/>\n      <text x=\"30\" y=\"60\" fill=\"#fff\" font-size=\"18\" font-family=\"Arial\">Apple Pay<\/text>\n    <\/svg>\n  <\/div>\n\n  <!-- GOOGLE PAY -->\n  <div class=\"payment-icon\">\n    <svg viewBox=\"0 0 38 24\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n      <rect width=\"38\" height=\"24\" rx=\"4\" fill=\"#fff\"\/>\n      <text x=\"5\" y=\"15\" fill=\"#5F6368\" font-size=\"10\" font-family=\"Arial\" font-weight=\"bold\">GPay<\/text>\n    <\/svg>\n  <\/div>\n\n  <!-- PAYPAL -->\n  <div class=\"payment-icon\">\n    <svg viewBox=\"0 0 38 24\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n      <rect width=\"38\" height=\"24\" rx=\"4\" fill=\"#003087\"\/>\n      <text x=\"6\" y=\"16\" fill=\"#fff\" font-size=\"10\" font-family=\"Arial\" font-weight=\"bold\">PayPal<\/text>\n    <\/svg>\n  <\/div>\n\n  <!-- SHOP PAY -->\n  <div class=\"payment-icon\">\n    <svg class=\"icon icon--full-color\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\" role=\"img\" viewBox=\"0 0 38 24\" width=\"38\" height=\"24\" aria-labelledby=\"pi-shopify_pay\">\n      <title id=\"pi-shopify_pay\">Shop Pay<\/title>\n      <path opacity=\".07\" d=\"M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z\" fill=\"#000\"><\/path>\n      <path d=\"M35.889 0C37.05 0 38 .982 38 2.182v19.636c0 1.2-.95 2.182-2.111 2.182H2.11C.95 24 0 23.018 0 21.818V2.182C0 .982.95 0 2.111 0H35.89z\" fill=\"#5A31F4\"><\/path>\n      <path d=\"M9.35 11.368c-1.017-.223-1.47-.31-1.47-.705 0-.372.306-.558.92-.558.54 0 .934.238 1.225.704a.079.079 0 00.104.03l1.146-.584a.082.082 0 00.032-.114c-.475-.831-1.353-1.286-2.51-1.286-1.52 0-2.464.755-2.464 1.956 0 1.275 1.15 1.597 2.17 1.82 1.02.222 1.474.31 1.474.705 0 .396-.332.582-.993.582-.612 0-1.065-.282-1.34-.83a.08.08 0 00-.107-.035l-1.143.57a.083.083 0 00-.036.111c.454.92 1.384 1.437 2.627 1.437 1.583 0 2.539-.742 2.539-1.98s-1.155-1.598-2.173-1.82v-.003zM15.49 8.855c-.65 0-1.224.232-1.636.646a.04.04 0 01-.069-.03v-2.64a.08.08 0 00-.08-.081H12.27a.08.08 0 00-.08.082v8.194a.08.08 0 00.08.082h1.433a.08.08 0 00.081-.082v-3.594c0-.695.528-1.227 1.239-1.227.71 0 1.226.521 1.226 1.227v3.594a.08.08 0 00.081.082h1.433a.08.08 0 00.081-.082v-3.594c0-1.51-.981-2.577-2.355-2.577zM20.753 8.62c-.778 0-1.507.24-2.03.588a.082.082 0 00-.027.109l.632 1.088a.08.08 0 00.11.03 2.5 2.5 0 011.318-.366c1.25 0 2.17.891 2.17 2.068 0 1.003-.736 1.745-1.669 1.745-.76 0-1.288-.446-1.288-1.077 0-.361.152-.657.548-.866a.08.08 0 00.032-.113l-.596-1.018a.08.08 0 00-.098-.035c-.799.299-1.359 1.018-1.359 1.984 0 1.46 1.152 2.55 2.76 2.55 1.877 0 3.227-1.313 3.227-3.195 0-2.018-1.57-3.492-3.73-3.492zM28.675 8.843c-.724 0-1.373.27-1.845.746-.026.027-.069.007-.069-.029v-.572a.08.08 0 00-.08-.082h-1.397a.08.08 0 00-.08.082v8.182a.08.08 0 00.08.081h1.433a.08.08 0 00.081-.081v-2.683c0-.036.043-.054.069-.03a2.6 2.6 0 001.808.7c1.682 0 2.993-1.373 2.993-3.157s-1.313-3.157-2.993-3.157zm-.271 4.929c-.956 0-1.681-.768-1.681-1.783s.723-1.783 1.681-1.783c.958 0 1.68.755 1.68 1.783 0 1.027-.713 1.783-1.681 1.783h.001z\" fill=\"#fff\"><\/path>\n    <\/svg>\n  <\/div>\n\n<\/div>"},"blocks":{}},"accordion_YkJ9dp":{"type":"accordion","name":"t:names.accordion","disabled":true,"settings":{"icon":"caret","dividers":true,"type_preset":"h5","inherit_color_scheme":false,"color_scheme":"scheme-2","border":"none","border_width":2,"border_opacity":100,"border_radius":10,"padding-block-start":10,"padding-block-end":10,"padding-inline-start":10,"padding-inline-end":10},"blocks":{"accordion_row_Y6tknh":{"type":"_accordion-row","name":"t:names.accordion_row","settings":{"heading":"PRODUCT DESCRIPTION","open_by_default":false,"icon":"none","width":20},"blocks":{"product_description_wmLEMd":{"type":"product-description","name":"t:names.product_description","settings":{"text":"{{ closest.product.description }}","width":"fit-content","max_width":"normal","alignment":"left","type_preset":"paragraph","font":"var(--font-body--family)","font_size":"1rem","line_height":"normal","letter_spacing":"normal","case":"none","wrap":"pretty","color":"var(--color-foreground)","background":false,"background_color":"#00000026","corner_radius":0,"padding-block-start":0,"padding-block-end":0,"padding-inline-start":10,"padding-inline-end":10},"blocks":{}}},"block_order":["product_description_wmLEMd"]},"accordion_row_AfteqB":{"type":"_accordion-row","name":"t:names.accordion_row","settings":{"heading":"SHIPPING POLICY","open_by_default":false,"icon":"none","width":20},"blocks":{"text_zH3Htr":{"type":"text","settings":{"text":"<h1>Shipping Policy<\/h1><p>Orders are processed within <strong>1–2 business days<\/strong> after payment is confirmed. Once shipped, you'll receive a tracking number by email.<\/p><ul><li><strong>US Shipping:<\/strong> $3.99 for orders <strong>$1–$49.99<\/strong><\/li><li><strong>Free Shipping:<\/strong> Orders <strong>$50+<\/strong><\/li><li><strong>Estimated Delivery:<\/strong> 5–10 business days<\/li><\/ul><p>All orders include tracking. Delivery times are estimates and may be affected by holidays, weather, customs, or courier delays.<\/p><p>Customers are responsible for any applicable customs duties, taxes, or import fees.<\/p><p>For questions about your order, contact us at <a href=\"mailto:support@novarabeauty.shop\"><strong>support@novarabeauty.shop<\/strong><\/a>.<\/p>","width":"100%","max_width":"normal","alignment":"left","type_preset":"rte","font":"var(--font-body--family)","font_size":"1rem","line_height":"normal","letter_spacing":"normal","case":"none","wrap":"pretty","color":"var(--color-foreground)","background":false,"background_color":"#E85D75","corner_radius":0,"padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{}}},"block_order":["text_zH3Htr"]},"accordion_row_4d6fkL":{"type":"_accordion-row","name":"t:names.accordion_row","settings":{"heading":"30-DAY MONEY-BACK GUARANTEE","open_by_default":false,"icon":"none","width":20},"blocks":{"text_zVJW6Q":{"type":"text","settings":{"text":"<h1>30-Day Money-Back Guarantee<\/h1><p>We offer a <strong>30-day return policy<\/strong>. You may request a return within 30 days of receiving your order.<\/p><p>To be eligible, items must be <strong>unused, in their original condition and packaging<\/strong>, with proof of purchase.<\/p><p>To start a return, contact us at <a href=\"mailto:support@novarabeauty.shop\"><strong>support@novarabeauty.shop<\/strong><\/a>. If your return is approved, we'll provide return instructions. Returns sent without prior authorization will not be accepted.<\/p><p>Please inspect your order upon delivery. If your item is damaged, defective, or incorrect, contact us immediately so we can resolve the issue.<\/p><p><strong>Non-returnable items<\/strong> include personalized products, gift cards, sale items, and certain personal care products.<\/p><p>If your refund is approved, it will be issued to your original payment method within <strong>10 business days<\/strong>. If you haven't received your refund after <strong>15 business days<\/strong>, please contact <a href=\"mailto:support@novarabeauty.shop\"><strong>support@novarabeauty.shop<\/strong><\/a>.<\/p><p>Customers in the <strong>European Union<\/strong> have the right to cancel or return eligible orders within <strong>14 days<\/strong>, in accordance with applicable consumer protection laws.<\/p>","width":"100%","max_width":"normal","alignment":"left","type_preset":"rte","font":"var(--font-body--family)","font_size":"1rem","line_height":"normal","letter_spacing":"normal","case":"none","wrap":"pretty","color":"var(--color-foreground)","background":false,"background_color":"#00000026","corner_radius":0,"padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{}}},"block_order":["text_zVJW6Q"]}},"block_order":["accordion_row_Y6tknh","accordion_row_AfteqB","accordion_row_4d6fkL"]},"custom_liquid_rfjQQ4":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"<style>\n.novara-accordion-single {\n  max-width: 750px;\n}\n\n.novara-accordion-single details {\n  border: 1px solid #eee;\n  border-radius: 10px;\n  background: #fff;\n  overflow: hidden;\n}\n\n.novara-accordion-single summary {\n  background: #E85D75;\n  list-style: none;\n  cursor: pointer;\n  padding: 14px 16px;\n  font-weight: 600;\n  font-size: 14px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.novara-accordion-single summary::after {\n  content: '+';\n  font-size: 18px;\n}\n\n.novara-accordion-single details[open] summary::after {\n  content: '−';\n}\n\n.novara-accordion-single .content {\n  padding: 14px 16px;\n  font-size: 13px;\n  color: #444;\n  line-height: 1.6;\n  border-top: 1px solid #eee;\n}\n<\/style>\n\n<div class=\"novara-accordion-single\">\n\n{% if product.metafields.custom.product_overview %}\n  <details>\n    <summary> Product Overview<\/summary>\n    <div class=\"content\">\n      {{ product.metafields.custom.product_overview }}\n    <\/div>\n  <\/details>\n{% endif %}\n\n<\/div>"},"blocks":{}},"custom_liquid_nUNbBi":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"<style>\n.novara-accordion-second {\n  max-width: 750px;\n  margin-top: -20px;\n}\n\n.novara-accordion-second details {\n  border: 1px solid #eee;\n  border-radius: 10px;\n  background: #fff;\n  overflow: hidden;\n}\n\n.novara-accordion-second summary {\n  background: #E85D75;\n  list-style: none;\n  cursor: pointer;\n  padding: 14px 16px;\n  font-weight: 600;\n  font-size: 14px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.novara-accordion-second summary::after {\n  content: '+';\n  font-size: 18px;\n}\n\n.novara-accordion-second details[open] summary::after {\n  content: '−';\n}\n\n.novara-accordion-second .content {\n  padding: 14px 16px;\n  font-size: 13px;\n  color: #444;\n  line-height: 1.6;\n  border-top: 1px solid #eee;\n}\n<\/style>\n\n<div class=\"novara-accordion-second\">\n\n{% if product.metafields.custom.how_works %}\n  <details>\n    <summary>What's in the Box<\/summary>\n    <div class=\"content\">\n      {{ product.metafields.custom.how_works }}\n    <\/div>\n  <\/details>\n{% endif %}\n\n<\/div>"},"blocks":{}},"custom_liquid_DLJgmV":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"<style>\n  .novara-accordion-third {\n    max-width: 750px;\n    margin-top: -20px;\n  }\n  .novara-accordion-third details {\n    border: 1px solid #eee;\n    border-radius: 10px;\n    background: #fff;\n    overflow: hidden;\n  }\n  .novara-accordion-third summary {\n    background: #E85D75;\n    list-style: none;\n    cursor: pointer;\n    padding: 14px 16px;\n    font-weight: 600;\n    font-size: 14px;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n  }\n  .novara-accordion-third summary::after {\n    content: \"+\";\n    font-size: 18px;\n  }\n  .novara-accordion-third details[open] summary::after {\n    content: \"−\";\n  }\n  .novara-accordion-third .content {\n    padding: 14px 16px;\n    font-size: 13px;\n    color: #444;\n    line-height: 1.6;\n    border-top: 1px solid #eee;\n  }\n  .novara-accordion-third .content p {\n    margin: 0 0 12px;\n  }\n<\/style>\n<div class=\"novara-accordion-third\">\n  {% if product.metafields.custom.how_to_use %}\n  <details>\n    <summary>How To Use<\/summary>\n    <div class=\"content\">\n      {{ product.metafields.custom.how_to_use }}\n         {{ product.metafields.custom.manual }}\n    <\/div>\n  <\/details>\n  {% endif %}\n<\/div>"},"blocks":{}},"custom_liquid_CnE7G8":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"<style>\n.novara-accordion-fourth {\n  max-width: 750px;\n  margin-top: -20px;\n}\n\n.novara-accordion-fourth details {\n  border: 1px solid #eee;\n  border-radius: 10px;\n  background: #fff;\n  overflow: hidden;\n}\n\n.novara-accordion-fourth summary {\n  background: #E85D75;\n  list-style: none;\n  cursor: pointer;\n  padding: 14px 16px;\n  font-weight: 600;\n  font-size: 14px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.novara-accordion-fourth summary::after {\n  content: '+';\n  font-size: 18px;\n}\n\n.novara-accordion-fourth details[open] summary::after {\n  content: '−';\n}\n\n.novara-accordion-fourth .content {\n  padding: 14px 16px;\n  font-size: 13px;\n  color: #444;\n  line-height: 1.6;\n  border-top: 1px solid #eee;\n}\n<\/style>\n\n<div class=\"novara-accordion-fourth\">\n\n{% if product.metafields.custom.shipping_delivery %}\n  <details>\n    <summary>Shipping & Delivery<\/summary>\n    <div class=\"content\">\n      {{ product.metafields.custom.shipping_delivery }}\n    <\/div>\n  <\/details>\n{% endif %}\n\n<\/div>"},"blocks":{}},"custom_liquid_NJbLfK":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"<style>\n.novara-accordion-fifth {\n  max-width: 750px;\n  margin-top: -20px;\n}\n\n.novara-accordion-fifth details {\n  border: 1px solid #eee;\n  border-radius: 10px;\n  background: #fff;\n  overflow: hidden;\n}\n\n.novara-accordion-fifth summary {\n  background: #E85D75;\n  list-style: none;\n  cursor: pointer;\n  padding: 14px 16px;\n  font-weight: 600;\n  font-size: 14px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.novara-accordion-fifth summary::after {\n  content: '+';\n  font-size: 18px;\n}\n\n.novara-accordion-fifth details[open] summary::after {\n  content: '−';\n}\n\n.novara-accordion-fifth .content {\n  padding: 14px 16px;\n  font-size: 13px;\n  color: #444;\n  line-height: 1.6;\n  border-top: 1px solid #eee;\n}\n<\/style>\n\n<div class=\"novara-accordion-fifth\">\n\n{% if product.metafields.custom.money_back_guarantee %}\n  <details>\n    <summary>30-Day Money Back Guarantee<\/summary>\n    <div class=\"content\">\n      {{ product.metafields.custom.money_back_guarantee }}\n    <\/div>\n  <\/details>\n{% endif %}\n\n<\/div>"},"blocks":{}}},"block_order":["group_icgrde","custom_liquid_Yk6nrQ","aov_ai_bundle_offer_volume_bNkLQe","variant_picker_JFhHKz","buy_buttons_eYQEYi","custom_liquid_79iTVp","custom_liquid_7Dhhad","accordion_YkJ9dp","custom_liquid_rfjQQ4","custom_liquid_nUNbBi","custom_liquid_DLJgmV","custom_liquid_CnE7G8","custom_liquid_NJbLfK"]}},"custom_css":["span.price-item--sale.price {color: #f99da6;}",".slideshow-controls__thumbnails .slideshow-control {height: 70px; width: 70px;}",".add-to-cart-button {font-weight: bold; font-size: 15px; text-transform: uppercase;}","#more-payment-options-link {display: none;}",".product-meta-description {font-weight: bold;}",".compare-at-price {color: black; opacity: 1 !important;}"],"settings":{"content_width":"content-center-aligned","desktop_media_position":"left","equal_columns":true,"limit_details_width":false,"gap":40,"enable_sticky_add_to_cart":true,"color_scheme":"scheme-1","padding-block-start":0,"padding-block-end":0}},"custom_liquid_eek7Eg":{"type":"custom-liquid","custom_css":[],"name":"t:names.custom_liquid","settings":{"custom_liquid":"{% assign videos = product.metafields.custom.product_videos.value %}\n\n{% if videos != blank %}\n\n<h2 style=\"\ntext-align:center;\nfont-size:36px;\nfont-weight:700;\nline-height:1.2;\nmargin-bottom:25px;\n\">\nwhat <em>Novara<\/em> users have to say!\n<\/h2>\n\n<div class=\"novara-video-grid\">\n\n{% for video in videos %}\n\n<div class=\"novara-video-item\">\n\n  <div class=\"video-wrapper\">\n\n    {{ video | media_tag:\n      autoplay: true,\n      loop: true,\n      muted: true,\n      controls: false,\n      playsinline: true\n    }}\n\n  <\/div>\n\n<\/div>\n\n{% endfor %}\n\n<\/div>\n\n<!-- Popup -->\n\n<div id=\"novara-video-modal\">\n\n  <span id=\"novara-close\">&times;<\/span>\n\n  <video\n    id=\"novara-modal-video\"\n    controls\n    playsinline\n  ><\/video>\n\n<\/div>\n\n<style>\n\n.novara-video-grid{\ndisplay:grid;\ngrid-template-columns:repeat(3,1fr);\ngap:12px;\nmax-width:1200px;\nmargin:auto;\n}\n\n.video-wrapper{\ncursor:pointer;\noverflow:hidden;\nborder-radius:10px;\n}\n\n.video-wrapper video{\nwidth:100%!important;\nheight:650px!important;\nobject-fit:cover!important;\ndisplay:block;\n}\n\n#novara-video-modal{\ndisplay:none;\nposition:fixed;\ntop:0;\nleft:0;\nwidth:100%;\nheight:100%;\nbackground:rgba(0,0,0,.92);\nz-index:9999;\njustify-content:center;\nalign-items:center;\n}\n\n#novara-modal-video{\nmax-width:90%;\nmax-height:90%;\nborder-radius:12px;\n}\n\n#novara-close{\nposition:absolute;\ntop:20px;\nright:30px;\ncolor:#fff;\nfont-size:40px;\ncursor:pointer;\n}\n\n@media(max-width:768px){\n\n.novara-video-grid{\ndisplay:flex;\noverflow-x:auto;\ngap:8px;\nscrollbar-width:none;\n}\n\n.novara-video-grid::-webkit-scrollbar{\ndisplay:none;\n}\n\n.novara-video-item{\nflex:0 0 110px;\n}\n\n.video-wrapper video{\nwidth:110px!important;\nheight:200px!important;\nobject-fit:cover!important;\n}\n\n}\n\n<\/style>\n\n<script>\n\ndocument.addEventListener(\"DOMContentLoaded\", function(){\n\nconst previews = document.querySelectorAll(\".video-wrapper video\");\n\nconst modal = document.getElementById(\"novara-video-modal\");\n\nconst modalVideo = document.getElementById(\"novara-modal-video\");\n\nconst closeBtn = document.getElementById(\"novara-close\");\n\npreviews.forEach(video => {\n\nvideo.muted = true;\nvideo.play();\n\nvideo.addEventListener(\"click\", function(){\n\nmodal.style.display = \"flex\";\n\nmodalVideo.src = video.currentSrc;\n\nmodalVideo.muted = false;\n\nmodalVideo.volume = 1;\n\nmodalVideo.play();\n\n});\n\n});\n\ncloseBtn.addEventListener(\"click\", function(){\n\nmodal.style.display = \"none\";\n\nmodalVideo.pause();\n\nmodalVideo.src = \"\";\n\n});\n\nmodal.addEventListener(\"click\", function(e){\n\nif(e.target === modal){\n\nmodal.style.display = \"none\";\n\nmodalVideo.pause();\n\nmodalVideo.src = \"\";\n\n}\n\n});\n\n});\n\n<\/script>\n\n{% endif %}","color_scheme":"","section_width":"page-width","padding-block-start":30,"padding-block-end":20}},"custom_liquid_UCD9Vr":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"{{ product.metafields.custom.text}}","color_scheme":"","section_width":"full-width","padding-block-start":0,"padding-block-end":0}},"custom_liquid_VA3TFL":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"{{ product.metafields.custom.easy}}","color_scheme":"","section_width":"page-width","padding-block-start":0,"padding-block-end":0}},"custom_liquid_En4zDJ":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"{{ product.metafields.custom.guaranteed}}","color_scheme":"scheme-1","section_width":"full-width","padding-block-start":0,"padding-block-end":0}},"custom_liquid_JaWqxV":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":"{{ product.metafields.custom.faq}}","color_scheme":"","section_width":"page-width","padding-block-start":0,"padding-block-end":20}},"trust_bar_GgLwEK":{"type":"trust-bar","blocks":{"stat_HQ8TMt":{"type":"stat","settings":{"icon":"customers","value":"Join Our","label":"Growing Community"}},"stat_ncqfnY":{"type":"stat","settings":{"icon":"star","value":"Top Rated","label":"Average Rating"}},"stat_m3pcfj":{"type":"stat","settings":{"icon":"return","value":"30-Day","label":"Money-Back Guarantee"}},"stat_kAJQaQ":{"type":"stat","settings":{"icon":"shipping","value":"Free","label":"Shipping Over $50"}}},"block_order":["stat_HQ8TMt","stat_ncqfnY","stat_m3pcfj","stat_kAJQaQ"],"name":"Trust Bar","settings":{"show_press":false,"press_eyebrow":"TRUSTED BY THOUSANDS"}},"17812900873c27fdf9":{"type":"_blocks","blocks":{"custom_liquid_tAcpYn":{"type":"custom-liquid","name":"t:names.custom_liquid","settings":{"custom_liquid":""},"blocks":{}},"judge_me_reviews_review_widget_kUzXBh":{"type":"shopify:\/\/apps\/judge-me-reviews\/blocks\/review_widget\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8","settings":{"review_data":"real_data","max_width":1200,"show_shop_reviews":false,"empty_state":"empty_widget"}}},"block_order":["custom_liquid_tAcpYn","judge_me_reviews_review_widget_kUzXBh"],"settings":{"content_direction":"column","vertical_on_mobile":true,"horizontal_alignment":"flex-start","vertical_alignment":"center","align_baseline":false,"horizontal_alignment_flex_direction_column":"flex-start","vertical_alignment_flex_direction_column":"center","gap":12,"section_width":"page-width","section_height":"","section_height_custom":50,"color_scheme":"","background_media":"none","video_position":"cover","background_image_position":"cover","border":"none","border_width":1,"border_opacity":100,"border_radius":0,"toggle_overlay":false,"overlay_color":"#00000026","overlay_style":"solid","gradient_direction":"to top","padding-block-start":0,"padding-block-end":0}},"custom_faqs_aJEJ7p":{"type":"custom-faqs","blocks":{"faq_b6BWxX":{"type":"faq","settings":{"title":"How long will it take to receive my order?","answer":"<p>We process all orders within 1-2 business days. Once shipped, delivery typically takes 5-10 business days, depending on your location. You will receive a tracking number via email once your order is dispatched.<\/p>"}},"faq_Ntacet":{"type":"faq","settings":{"title":"How can I track my order?","answer":"<p>Once your order has shipped, we will send you a shipping confirmation email containing your tracking number and a direct link to track your package. You can also enter your tracking number on our 'Track Your Order' page on the website.<\/p>"}},"faq_8hGjLy":{"type":"faq","settings":{"title":"Are Novara Beauty products safe for all skin types?","answer":"<p>Our devices are designed to be gentle and effective for most skin types. However, if you have sensitive skin, eczema, rosacea, or any other pre-existing skin condition, we always recommend consulting with a dermatologist before using any new skincare tool.<\/p>"}},"faq_dUdxDe":{"type":"faq","settings":{"title":"What is your return policy?","answer":"<p>We have a 30-day return policy. If you are not completely satisfied with your purchase, you may return the unused product in its original packaging within 30 days of the delivery date for a full refund or exchange.<\/p>"}},"faq_nGCXiF":{"type":"faq","settings":{"title":"How do I clean and maintain my Novara device?","answer":"<p>Cleaning instructions vary by product, so please refer to your device's user manual. Generally, you should wipe the device head with a soft, damp cloth or alcohol wipe after each use. Do not submerge the entire device in water unless it is explicitly stated as 100% waterproof.<\/p>"}},"faq_Jehw7p":{"type":"faq","settings":{"title":"What if I receive a defective or damaged item?","answer":"<p>We sincerely apologize if you receive a defective or damaged item. Please contact us immediately at <a href=\"mailto:support@novarabeauty.shop\" title=\"mailto:support@novarabeauty.shop\">support@novarabeauty.shop<\/a> with photos or videos of the defect or damage. We will arrange for a replacement or issue a full refund, including shipping costs.<\/p>"}}},"block_order":["faq_b6BWxX","faq_Ntacet","faq_8hGjLy","faq_dUdxDe","faq_nGCXiF","faq_Jehw7p"],"name":"Custom FAQs","settings":{"accent_color":"#E85D75","subheading":"FAQs","heading":"Question?","highlight_text":"Look here.","support_title":"You have different questions?","support_text":"Our team will answer all your questions. We ensure a quick response.","button_text":"Contact us","button_link":"mailto:support@novarabeauty.shop"}},"product_recommendations_8FirtP":{"type":"product-recommendations","blocks":{"text_McftHN":{"type":"text","name":"t:names.header","settings":{"text":"<h2>Related products<\/h2>","width":"fit-content","max_width":"normal","alignment":"left","type_preset":"h3","font":"var(--font-body--family)","font_size":"1rem","line_height":"normal","letter_spacing":"normal","case":"none","wrap":"pretty","color":"var(--color-foreground)","background":false,"background_color":"#00000026","corner_radius":0,"padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{}}},"block_order":["text_McftHN"],"name":"t:names.product_recommendations","settings":{"product":"{{ closest.product }}","recommendation_type":"related","layout_type":"carousel","carousel_on_mobile":false,"max_products":4,"columns":4,"mobile_columns":"2","columns_gap":12,"rows_gap":24,"icons_style":"arrow","icons_shape":"none","section_width":"page-width","gap":28,"color_scheme":"scheme-1","padding-block-start":48,"padding-block-end":48}},"custom_premium_newsletter_zFLVkB":{"type":"custom-premium-newsletter","name":"Premium Newsletter","settings":{"image":"shopify:\/\/shop_images\/Beauty_devices_on_pedestal_202607031759.jpg","subheading":"JOIN THE NOVARA GLOW CLUB","heading":"Get 10% Off Your First Order","text":"Exclusive offers, skincare tips, and early access to new launches.","input_placeholder":"Enter your email address","button_text":"JOIN NOW","page_bg_color":"#ffffff","card_bg_color":"#FAF7F5","text_color":"#333333","button_color":"#E85D75"}}},"order":["main","custom_liquid_eek7Eg","custom_liquid_UCD9Vr","custom_liquid_VA3TFL","custom_liquid_En4zDJ","custom_liquid_JaWqxV","trust_bar_GgLwEK","17812900873c27fdf9","custom_faqs_aJEJ7p","product_recommendations_8FirtP","custom_premium_newsletter_zFLVkB"]}
+{
+    "sections":  {
+                     "main":  {
+                                  "type":  "product-information",
+                                  "blocks":  {
+                                                 "media-gallery":  {
+                                                                       "type":  "_product-media-gallery",
+                                                                       "static":  true,
+                                                                       "settings":  {
+                                                                                        "media_presentation":  "carousel",
+                                                                                        "media_columns":  "two",
+                                                                                        "image_gap":  4,
+                                                                                        "large_first_image":  false,
+                                                                                        "icons_style":  "arrow",
+                                                                                        "slideshow_controls_style":  "thumbnails",
+                                                                                        "slideshow_mobile_controls_style":  "thumbnails",
+                                                                                        "thumbnail_position":  "left",
+                                                                                        "thumbnail_width":  72,
+                                                                                        "thumbnail_radius":  5,
+                                                                                        "aspect_ratio":  "1",
+                                                                                        "constrain_to_viewport":  false,
+                                                                                        "media_fit":  "contain",
+                                                                                        "media_radius":  5,
+                                                                                        "extend_media":  false,
+                                                                                        "zoom":  true,
+                                                                                        "video_loop":  false,
+                                                                                        "hide_variants":  true,
+                                                                                        "padding-block-start":  0,
+                                                                                        "padding-block-end":  0,
+                                                                                        "padding-inline-start":  0,
+                                                                                        "padding-inline-end":  0
+                                                                                    },
+                                                                       "blocks":  {
+
+                                                                                  }
+                                                                   },
+                                                 "product-details":  {
+                                                                         "type":  "_product-details",
+                                                                         "static":  true,
+                                                                         "settings":  {
+                                                                                          "width":  "fill",
+                                                                                          "custom_width":  100,
+                                                                                          "width_mobile":  "fill",
+                                                                                          "custom_width_mobile":  100,
+                                                                                          "height":  "fit",
+                                                                                          "details_position":  "flex-start",
+                                                                                          "gap":  28,
+                                                                                          "sticky_details_desktop":  true,
+                                                                                          "inherit_color_scheme":  true,
+                                                                                          "color_scheme":  "scheme-1",
+                                                                                          "background_media":  "none",
+                                                                                          "video_position":  "cover",
+                                                                                          "background_image_position":  "cover",
+                                                                                          "border":  "none",
+                                                                                          "border_width":  1,
+                                                                                          "border_opacity":  100,
+                                                                                          "border_radius":  0,
+                                                                                          "padding-block-start":  13,
+                                                                                          "padding-block-end":  24,
+                                                                                          "padding-inline-start":  0,
+                                                                                          "padding-inline-end":  0
+                                                                                      },
+                                                                         "blocks":  {
+                                                                                        "group_icgrde":  {
+                                                                                                             "type":  "group",
+                                                                                                             "name":  "Header",
+                                                                                                             "settings":  {
+                                                                                                                              "content_direction":  "column",
+                                                                                                                              "vertical_on_mobile":  true,
+                                                                                                                              "horizontal_alignment":  "flex-start",
+                                                                                                                              "vertical_alignment":  "center",
+                                                                                                                              "align_baseline":  false,
+                                                                                                                              "horizontal_alignment_flex_direction_column":  "flex-start",
+                                                                                                                              "vertical_alignment_flex_direction_column":  "center",
+                                                                                                                              "gap":  12,
+                                                                                                                              "width":  "fill",
+                                                                                                                              "custom_width":  100,
+                                                                                                                              "width_mobile":  "fill",
+                                                                                                                              "custom_width_mobile":  100,
+                                                                                                                              "height":  "fit",
+                                                                                                                              "custom_height":  100,
+                                                                                                                              "inherit_color_scheme":  true,
+                                                                                                                              "color_scheme":  "",
+                                                                                                                              "background_media":  "none",
+                                                                                                                              "video_position":  "cover",
+                                                                                                                              "background_image_position":  "cover",
+                                                                                                                              "border":  "none",
+                                                                                                                              "border_width":  1,
+                                                                                                                              "border_opacity":  100,
+                                                                                                                              "border_radius":  0,
+                                                                                                                              "toggle_overlay":  false,
+                                                                                                                              "overlay_color":  "#FAF7F5",
+                                                                                                                              "overlay_style":  "gradient",
+                                                                                                                              "gradient_direction":  "to top",
+                                                                                                                              "link":  "",
+                                                                                                                              "open_in_new_tab":  false,
+                                                                                                                              "placeholder":  "",
+                                                                                                                              "padding-block-start":  0,
+                                                                                                                              "padding-block-end":  0,
+                                                                                                                              "padding-inline-start":  0,
+                                                                                                                              "padding-inline-end":  0
+                                                                                                                          },
+                                                                                                             "blocks":  {
+                                                                                                                            "custom_liquid_CHKJKN":  {
+                                                                                                                                                         "type":  "custom-liquid",
+                                                                                                                                                         "name":  "t:names.custom_liquid",
+                                                                                                                                                         "disabled":  true,
+                                                                                                                                                         "settings":  {
+                                                                                                                                                                          "custom_liquid":  "{%- assign cat_title = product.collections.first.title | default: \u0027SKINCARE DEVICES\u0027 -%}\n\u003ca href=\"{{ product.collections.first.url | default: \u0027/collections/all\u0027 }}\" class=\"novara-pdp-eyebrow\"\u003e{{ cat_title }}\u003c/a\u003e"
+                                                                                                                                                                      },
+                                                                                                                                                         "blocks":  {
+
+                                                                                                                                                                    }
+                                                                                                                                                     },
+                                                                                                                            "text_xrnftG":  {
+                                                                                                                                                "type":  "text",
+                                                                                                                                                "name":  "Product title",
+                                                                                                                                                "settings":  {
+                                                                                                                                                                 "text":  "\u003ch1\u003e{{ closest.product.title }}\u003c/h1\u003e",
+                                                                                                                                                                 "width":  "100%",
+                                                                                                                                                                 "max_width":  "normal",
+                                                                                                                                                                 "alignment":  "left",
+                                                                                                                                                                 "type_preset":  "h3",
+                                                                                                                                                                 "font":  "var(--font-primary--family)",
+                                                                                                                                                                 "font_size":  "",
+                                                                                                                                                                 "line_height":  "normal",
+                                                                                                                                                                 "letter_spacing":  "normal",
+                                                                                                                                                                 "case":  "none",
+                                                                                                                                                                 "wrap":  "pretty",
+                                                                                                                                                                 "color":  "",
+                                                                                                                                                                 "background":  false,
+                                                                                                                                                                 "background_color":  "#00000026",
+                                                                                                                                                                 "corner_radius":  0,
+                                                                                                                                                                 "padding-block-start":  0,
+                                                                                                                                                                 "padding-block-end":  0,
+                                                                                                                                                                 "padding-inline-start":  0,
+                                                                                                                                                                 "padding-inline-end":  0
+                                                                                                                                                             },
+                                                                                                                                                "blocks":  {
+
+                                                                                                                                                           }
+                                                                                                                                            },
+                                                                                                                            "judge_me_reviews_preview_badge_Ky9YaK":  {
+                                                                                                                                                                          "type":  "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+                                                                                                                                                                          "settings":  {
+
+                                                                                                                                                                                       }
+                                                                                                                                                                      },
+                                                                                                                            "price_tVjtKg":  {
+                                                                                                                                                 "type":  "price",
+                                                                                                                                                 "settings":  {
+                                                                                                                                                                  "show_sale_price_first":  true,
+                                                                                                                                                                  "show_installments":  true,
+                                                                                                                                                                  "show_tax_info":  false,
+                                                                                                                                                                  "type_preset":  "custom",
+                                                                                                                                                                  "width":  "100%",
+                                                                                                                                                                  "alignment":  "left",
+                                                                                                                                                                  "font":  "var(--font-accent--family)",
+                                                                                                                                                                  "font_size":  "1.25rem",
+                                                                                                                                                                  "line_height":  "tight",
+                                                                                                                                                                  "letter_spacing":  "loose",
+                                                                                                                                                                  "case":  "none",
+                                                                                                                                                                  "color":  "var(--color-foreground)",
+                                                                                                                                                                  "padding-block-start":  0,
+                                                                                                                                                                  "padding-block-end":  0,
+                                                                                                                                                                  "padding-inline-start":  0,
+                                                                                                                                                                  "padding-inline-end":  0
+                                                                                                                                                              },
+                                                                                                                                                 "blocks":  {
+
+                                                                                                                                                            }
+                                                                                                                                             },
+                                                                                                                            "custom_liquid_fEm69M":  {
+                                                                                                                                                         "type":  "custom-liquid",
+                                                                                                                                                         "name":  "t:names.custom_liquid",
+                                                                                                                                                         "settings":  {
+                                                                                                                                                                          "custom_liquid":  "{% if page_description != blank %}\n  \u003cdiv class=\"product-meta-description\"\u003e\n    {{ page_description }}\n  \u003c/div\u003e\n{% endif %}"
+                                                                                                                                                                      },
+                                                                                                                                                         "blocks":  {
+
+                                                                                                                                                                    }
+                                                                                                                                                     }
+                                                                                                                        },
+                                                                                                             "block_order":  [
+                                                                                                                                 "custom_liquid_CHKJKN",
+                                                                                                                                 "text_xrnftG",
+                                                                                                                                 "judge_me_reviews_preview_badge_Ky9YaK",
+                                                                                                                                 "price_tVjtKg",
+                                                                                                                                 "custom_liquid_fEm69M"
+                                                                                                                             ]
+                                                                                                         },
+                                                                                        "custom_liquid_Yk6nrQ":  {
+                                                                                                                     "type":  "custom-liquid",
+                                                                                                                     "name":  "t:names.custom_liquid",
+                                                                                                                     "disabled":  true,
+                                                                                                                     "settings":  {
+                                                                                                                                      "custom_liquid":  "{%- if product.metafields.custom.product_subtitle.value != blank -%}\n  \u003cdiv class=\"novara-pdp-intro\"\u003e\n    {%- for item in product.metafields.custom.product_subtitle.value -%}\n      \u003cp\u003e{{ item | remove: \u0027Shop now!\u0027 | remove: \u0027Shop Now!\u0027 | strip }}\u003c/p\u003e\n    {%- endfor -%}\n  \u003c/div\u003e\n{%- elsif product.description != blank -%}\n  \u003cp class=\"novara-pdp-intro\"\u003e{{ product.description | strip_html | truncatewords: 24 | remove: \u0027Shop now!\u0027 }}\u003c/p\u003e\n{%- endif -%}\n\u003cul class=\"novara-pdp-bullets\"\u003e\n  \u003cli\u003e\u003cspan aria-hidden=\"true\"\u003e✓\u003c/span\u003e Spa-grade performance designed for gentle daily home routines\u003c/li\u003e\n  \u003cli\u003e\u003cspan aria-hidden=\"true\"\u003e✓\u003c/span\u003e Rechargeable, cordless \u0026amp; travel-ready ergonomic design\u003c/li\u003e\n  \u003cli\u003e\u003cspan aria-hidden=\"true\"\u003e✓\u003c/span\u003e Backed by our 30-day money-back guarantee\u003c/li\u003e\n\u003c/ul\u003e"
+                                                                                                                                  },
+                                                                                                                     "blocks":  {
+
+                                                                                                                                }
+                                                                                                                 },
+                                                                                        "aov_ai_bundle_offer_volume_bNkLQe":  {
+                                                                                                                                  "type":  "shopify://apps/aov-ai-bundle/blocks/offer-volume/0335d423-143c-4ad7-b224-99a1db74a9ee",
+                                                                                                                                  "disabled":  true,
+                                                                                                                                  "settings":  {
+
+                                                                                                                                               }
+                                                                                                                              },
+                                                                                        "variant_picker_JFhHKz":  {
+                                                                                                                      "type":  "variant-picker",
+                                                                                                                      "name":  "t:names.product_variant_picker",
+                                                                                                                      "settings":  {
+                                                                                                                                       "variant_style":  "buttons",
+                                                                                                                                       "show_swatches":  true,
+                                                                                                                                       "alignment":  "left",
+                                                                                                                                       "padding-block-start":  0,
+                                                                                                                                       "padding-block-end":  8,
+                                                                                                                                       "padding-inline-start":  0,
+                                                                                                                                       "padding-inline-end":  0
+                                                                                                                                   },
+                                                                                                                      "blocks":  {
+
+                                                                                                                                 }
+                                                                                                                  },
+                                                                                        "buy_buttons_eYQEYi":  {
+                                                                                                                   "type":  "buy-buttons",
+                                                                                                                   "settings":  {
+                                                                                                                                    "stacking":  true,
+                                                                                                                                    "show_pickup_availability":  false,
+                                                                                                                                    "gift_card_form":  true,
+                                                                                                                                    "padding-block-start":  0,
+                                                                                                                                    "padding-block-end":  0,
+                                                                                                                                    "padding-inline-start":  0,
+                                                                                                                                    "padding-inline-end":  0
+                                                                                                                                },
+                                                                                                                   "blocks":  {
+                                                                                                                                  "quantity":  {
+                                                                                                                                                   "type":  "quantity",
+                                                                                                                                                   "static":  true,
+                                                                                                                                                   "settings":  {
+
+                                                                                                                                                                },
+                                                                                                                                                   "blocks":  {
+
+                                                                                                                                                              }
+                                                                                                                                               },
+                                                                                                                                  "add-to-cart":  {
+                                                                                                                                                      "type":  "add-to-cart",
+                                                                                                                                                      "static":  true,
+                                                                                                                                                      "settings":  {
+                                                                                                                                                                       "style_class":  "button"
+                                                                                                                                                                   },
+                                                                                                                                                      "blocks":  {
+
+                                                                                                                                                                 }
+                                                                                                                                                  },
+                                                                                                                                  "accelerated-checkout":  {
+                                                                                                                                                               "type":  "accelerated-checkout",
+                                                                                                                                                               "static":  true,
+                                                                                                                                                               "settings":  {
+
+                                                                                                                                                                            },
+                                                                                                                                                               "blocks":  {
+
+                                                                                                                                                                          }
+                                                                                                                                                           }
+                                                                                                                              },
+                                                                                                                   "block_order":  [
+
+                                                                                                                                   ]
+                                                                                                               },
+                                                                                        "custom_liquid_79iTVp":  {
+                                                                                                                     "type":  "custom-liquid",
+                                                                                                                     "name":  "t:names.custom_liquid",
+                                                                                                                     "settings":  {
+                                                                                                                                      "custom_liquid":  "\u003cdiv class=\"novara-pdp-trust-card\"\u003e\n  \u003cp class=\"novara-pdp-trust-holiday\"\u003e🎁 Order by Dec 18 for Christmas Delivery · Free Shipping Over $50\u003c/p\u003e\n  \u003cp class=\"novara-pdp-trust-guarantee\"\u003e\n    \u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" fill=\"currentColor\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"\u003e\n      \u003cpath d=\"M8 .5l6 2v4.5c0 3.5-2.4 6.7-6 8-3.6-1.3-6-4.5-6-8V2.5l6-2z\"/\u003e\n      \u003cpath fill=\"#fff\" d=\"M6.8 10.6L4.7 8.5l.8-.8 1.3 1.3 3-3 .8.8-3.8 3.8z\"/\u003e\n    \u003c/svg\u003e\n    \u003cspan\u003e30-Day Money-Back Guarantee\u003c/span\u003e\n  \u003c/p\u003e\n\u003c/div\u003e"
+                                                                                                                                  },
+                                                                                                                     "blocks":  {
+
+                                                                                                                                }
+                                                                                                                 },
+                                                                                        "custom_liquid_7Dhhad":  {
+                                                                                                                     "type":  "custom-liquid",
+                                                                                                                     "name":  "t:names.custom_liquid",
+                                                                                                                     "settings":  {
+                                                                                                                                      "custom_liquid":  "\u003cstyle\u003e\n.payment-icons {\nmargin-top: -10px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n\n.payment-icon {\n  width: 35px;\n  height: 23px;\n  display: flex;\n  align-items: center;\n  justify-content: center;         border-radius: 4px;\nborder:0.5px solid #D3D3D3;\n  background: #fff;\n}\n\n.payment-icon svg {\n  width: 100%;\n  height: 100%;\n}\n\n\n\u003c/style\u003e\n\n\u003cdiv class=\"payment-icons\"\u003e\n\n  \u003c!-- VISA --\u003e\n  \u003cdiv class=\"payment-icon\"\u003e\n    \u003csvg viewBox=\"0 0 38 24\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003crect width=\"38\" height=\"24\" rx=\"4\" fill=\"#1A1F71\"/\u003e\n      \u003ctext x=\"7\" y=\"16\" fill=\"#fff\" font-size=\"10\" font-family=\"Arial\" font-weight=\"bold\"\u003eVISA\u003c/text\u003e\n    \u003c/svg\u003e\n  \u003c/div\u003e\n\n  \u003c!-- MASTERCARD --\u003e\n  \u003cdiv class=\"payment-icon\"\u003e\n    \u003csvg viewBox=\"0 0 38 24\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003ccircle cx=\"15\" cy=\"12\" r=\"7\" fill=\"#EB001B\"/\u003e\n      \u003ccircle cx=\"23\" cy=\"12\" r=\"7\" fill=\"#F79E1B\"/\u003e\n      \u003cpath fill=\"#FF5F00\" d=\"M22 12c0-2.4-1.2-4.5-3-5.7-1.8 1.3-3 3.4-3 5.7s1.2 4.5 3 5.7c1.8-1.2 3-3.3 3-5.7z\"/\u003e\n    \u003c/svg\u003e\n  \u003c/div\u003e\n\n  \u003c!-- AMEX --\u003e\n  \u003cdiv class=\"payment-icon\"\u003e\n    \u003csvg viewBox=\"0 0 38 24\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003crect width=\"38\" height=\"24\" rx=\"4\" fill=\"#006FCF\"/\u003e\n      \u003ctext x=\"5\" y=\"16\" fill=\"#fff\" font-size=\"10\" font-family=\"Arial\" font-weight=\"bold\"\u003eAMEX\u003c/text\u003e\n    \u003c/svg\u003e\n  \u003c/div\u003e\n\n  \u003c!-- APPLE PAY --\u003e\n  \u003cdiv class=\"payment-icon\"\u003e\n    \u003csvg viewBox=\"0 0 165.521 105.965\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003crect width=\"165.521\" height=\"105.965\" rx=\"10\" fill=\"#000\"/\u003e\n      \u003ctext x=\"30\" y=\"60\" fill=\"#fff\" font-size=\"18\" font-family=\"Arial\"\u003eApple Pay\u003c/text\u003e\n    \u003c/svg\u003e\n  \u003c/div\u003e\n\n  \u003c!-- GOOGLE PAY --\u003e\n  \u003cdiv class=\"payment-icon\"\u003e\n    \u003csvg viewBox=\"0 0 38 24\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003crect width=\"38\" height=\"24\" rx=\"4\" fill=\"#fff\"/\u003e\n      \u003ctext x=\"5\" y=\"15\" fill=\"#5F6368\" font-size=\"10\" font-family=\"Arial\" font-weight=\"bold\"\u003eGPay\u003c/text\u003e\n    \u003c/svg\u003e\n  \u003c/div\u003e\n\n  \u003c!-- PAYPAL --\u003e\n  \u003cdiv class=\"payment-icon\"\u003e\n    \u003csvg viewBox=\"0 0 38 24\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003crect width=\"38\" height=\"24\" rx=\"4\" fill=\"#003087\"/\u003e\n      \u003ctext x=\"6\" y=\"16\" fill=\"#fff\" font-size=\"10\" font-family=\"Arial\" font-weight=\"bold\"\u003ePayPal\u003c/text\u003e\n    \u003c/svg\u003e\n  \u003c/div\u003e\n\n  \u003c!-- SHOP PAY --\u003e\n  \u003cdiv class=\"payment-icon\"\u003e\n    \u003csvg class=\"icon icon--full-color\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 38 24\" width=\"38\" height=\"24\" aria-labelledby=\"pi-shopify_pay\"\u003e\n      \u003ctitle id=\"pi-shopify_pay\"\u003eShop Pay\u003c/title\u003e\n      \u003cpath opacity=\".07\" d=\"M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z\" fill=\"#000\"\u003e\u003c/path\u003e\n      \u003cpath d=\"M35.889 0C37.05 0 38 .982 38 2.182v19.636c0 1.2-.95 2.182-2.111 2.182H2.11C.95 24 0 23.018 0 21.818V2.182C0 .982.95 0 2.111 0H35.89z\" fill=\"#5A31F4\"\u003e\u003c/path\u003e\n      \u003cpath d=\"M9.35 11.368c-1.017-.223-1.47-.31-1.47-.705 0-.372.306-.558.92-.558.54 0 .934.238 1.225.704a.079.079 0 00.104.03l1.146-.584a.082.082 0 00.032-.114c-.475-.831-1.353-1.286-2.51-1.286-1.52 0-2.464.755-2.464 1.956 0 1.275 1.15 1.597 2.17 1.82 1.02.222 1.474.31 1.474.705 0 .396-.332.582-.993.582-.612 0-1.065-.282-1.34-.83a.08.08 0 00-.107-.035l-1.143.57a.083.083 0 00-.036.111c.454.92 1.384 1.437 2.627 1.437 1.583 0 2.539-.742 2.539-1.98s-1.155-1.598-2.173-1.82v-.003zM15.49 8.855c-.65 0-1.224.232-1.636.646a.04.04 0 01-.069-.03v-2.64a.08.08 0 00-.08-.081H12.27a.08.08 0 00-.08.082v8.194a.08.08 0 00.08.082h1.433a.08.08 0 00.081-.082v-3.594c0-.695.528-1.227 1.239-1.227.71 0 1.226.521 1.226 1.227v3.594a.08.08 0 00.081.082h1.433a.08.08 0 00.081-.082v-3.594c0-1.51-.981-2.577-2.355-2.577zM20.753 8.62c-.778 0-1.507.24-2.03.588a.082.082 0 00-.027.109l.632 1.088a.08.08 0 00.11.03 2.5 2.5 0 011.318-.366c1.25 0 2.17.891 2.17 2.068 0 1.003-.736 1.745-1.669 1.745-.76 0-1.288-.446-1.288-1.077 0-.361.152-.657.548-.866a.08.08 0 00.032-.113l-.596-1.018a.08.08 0 00-.098-.035c-.799.299-1.359 1.018-1.359 1.984 0 1.46 1.152 2.55 2.76 2.55 1.877 0 3.227-1.313 3.227-3.195 0-2.018-1.57-3.492-3.73-3.492zM28.675 8.843c-.724 0-1.373.27-1.845.746-.026.027-.069.007-.069-.029v-.572a.08.08 0 00-.08-.082h-1.397a.08.08 0 00-.08.082v8.182a.08.08 0 00.08.081h1.433a.08.08 0 00.081-.081v-2.683c0-.036.043-.054.069-.03a2.6 2.6 0 001.808.7c1.682 0 2.993-1.373 2.993-3.157s-1.313-3.157-2.993-3.157zm-.271 4.929c-.956 0-1.681-.768-1.681-1.783s.723-1.783 1.681-1.783c.958 0 1.68.755 1.68 1.783 0 1.027-.713 1.783-1.681 1.783h.001z\" fill=\"#fff\"\u003e\u003c/path\u003e\n    \u003c/svg\u003e\n  \u003c/div\u003e\n\n\u003c/div\u003e"
+                                                                                                                                  },
+                                                                                                                     "blocks":  {
+
+                                                                                                                                }
+                                                                                                                 },
+                                                                                        "accordion_YkJ9dp":  {
+                                                                                                                 "type":  "accordion",
+                                                                                                                 "name":  "t:names.accordion",
+                                                                                                                 "disabled":  true,
+                                                                                                                 "settings":  {
+                                                                                                                                  "icon":  "caret",
+                                                                                                                                  "dividers":  true,
+                                                                                                                                  "type_preset":  "h5",
+                                                                                                                                  "inherit_color_scheme":  false,
+                                                                                                                                  "color_scheme":  "scheme-2",
+                                                                                                                                  "border":  "none",
+                                                                                                                                  "border_width":  2,
+                                                                                                                                  "border_opacity":  100,
+                                                                                                                                  "border_radius":  10,
+                                                                                                                                  "padding-block-start":  10,
+                                                                                                                                  "padding-block-end":  10,
+                                                                                                                                  "padding-inline-start":  10,
+                                                                                                                                  "padding-inline-end":  10
+                                                                                                                              },
+                                                                                                                 "blocks":  {
+                                                                                                                                "accordion_row_Y6tknh":  {
+                                                                                                                                                             "type":  "_accordion-row",
+                                                                                                                                                             "name":  "t:names.accordion_row",
+                                                                                                                                                             "settings":  {
+                                                                                                                                                                              "heading":  "PRODUCT DESCRIPTION",
+                                                                                                                                                                              "open_by_default":  false,
+                                                                                                                                                                              "icon":  "none",
+                                                                                                                                                                              "width":  20
+                                                                                                                                                                          },
+                                                                                                                                                             "blocks":  {
+                                                                                                                                                                            "product_description_wmLEMd":  {
+                                                                                                                                                                                                               "type":  "product-description",
+                                                                                                                                                                                                               "name":  "t:names.product_description",
+                                                                                                                                                                                                               "settings":  {
+                                                                                                                                                                                                                                "text":  "{{ closest.product.description }}",
+                                                                                                                                                                                                                                "width":  "fit-content",
+                                                                                                                                                                                                                                "max_width":  "normal",
+                                                                                                                                                                                                                                "alignment":  "left",
+                                                                                                                                                                                                                                "type_preset":  "paragraph",
+                                                                                                                                                                                                                                "font":  "var(--font-body--family)",
+                                                                                                                                                                                                                                "font_size":  "1rem",
+                                                                                                                                                                                                                                "line_height":  "normal",
+                                                                                                                                                                                                                                "letter_spacing":  "normal",
+                                                                                                                                                                                                                                "case":  "none",
+                                                                                                                                                                                                                                "wrap":  "pretty",
+                                                                                                                                                                                                                                "color":  "var(--color-foreground)",
+                                                                                                                                                                                                                                "background":  false,
+                                                                                                                                                                                                                                "background_color":  "#00000026",
+                                                                                                                                                                                                                                "corner_radius":  0,
+                                                                                                                                                                                                                                "padding-block-start":  0,
+                                                                                                                                                                                                                                "padding-block-end":  0,
+                                                                                                                                                                                                                                "padding-inline-start":  10,
+                                                                                                                                                                                                                                "padding-inline-end":  10
+                                                                                                                                                                                                                            },
+                                                                                                                                                                                                               "blocks":  {
+
+                                                                                                                                                                                                                          }
+                                                                                                                                                                                                           }
+                                                                                                                                                                        },
+                                                                                                                                                             "block_order":  [
+                                                                                                                                                                                 "product_description_wmLEMd"
+                                                                                                                                                                             ]
+                                                                                                                                                         },
+                                                                                                                                "accordion_row_AfteqB":  {
+                                                                                                                                                             "type":  "_accordion-row",
+                                                                                                                                                             "name":  "t:names.accordion_row",
+                                                                                                                                                             "settings":  {
+                                                                                                                                                                              "heading":  "SHIPPING POLICY",
+                                                                                                                                                                              "open_by_default":  false,
+                                                                                                                                                                              "icon":  "none",
+                                                                                                                                                                              "width":  20
+                                                                                                                                                                          },
+                                                                                                                                                             "blocks":  {
+                                                                                                                                                                            "text_zH3Htr":  {
+                                                                                                                                                                                                "type":  "text",
+                                                                                                                                                                                                "settings":  {
+                                                                                                                                                                                                                 "text":  "\u003ch1\u003eShipping Policy\u003c/h1\u003e\u003cp\u003eOrders are processed within \u003cstrong\u003e1–2 business days\u003c/strong\u003e after payment is confirmed. Once shipped, you\u0027ll receive a tracking number by email.\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eUS Shipping:\u003c/strong\u003e $3.99 for orders \u003cstrong\u003e$1–$49.99\u003c/strong\u003e\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eFree Shipping:\u003c/strong\u003e Orders \u003cstrong\u003e$50+\u003c/strong\u003e\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eEstimated Delivery:\u003c/strong\u003e 5–10 business days\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eAll orders include tracking. Delivery times are estimates and may be affected by holidays, weather, customs, or courier delays.\u003c/p\u003e\u003cp\u003eCustomers are responsible for any applicable customs duties, taxes, or import fees.\u003c/p\u003e\u003cp\u003eFor questions about your order, contact us at \u003ca href=\"mailto:support@novarabeauty.shop\"\u003e\u003cstrong\u003esupport@novarabeauty.shop\u003c/strong\u003e\u003c/a\u003e.\u003c/p\u003e",
+                                                                                                                                                                                                                 "width":  "100%",
+                                                                                                                                                                                                                 "max_width":  "normal",
+                                                                                                                                                                                                                 "alignment":  "left",
+                                                                                                                                                                                                                 "type_preset":  "rte",
+                                                                                                                                                                                                                 "font":  "var(--font-body--family)",
+                                                                                                                                                                                                                 "font_size":  "1rem",
+                                                                                                                                                                                                                 "line_height":  "normal",
+                                                                                                                                                                                                                 "letter_spacing":  "normal",
+                                                                                                                                                                                                                 "case":  "none",
+                                                                                                                                                                                                                 "wrap":  "pretty",
+                                                                                                                                                                                                                 "color":  "var(--color-foreground)",
+                                                                                                                                                                                                                 "background":  false,
+                                                                                                                                                                                                                 "background_color":  "#E85D75",
+                                                                                                                                                                                                                 "corner_radius":  0,
+                                                                                                                                                                                                                 "padding-block-start":  0,
+                                                                                                                                                                                                                 "padding-block-end":  0,
+                                                                                                                                                                                                                 "padding-inline-start":  0,
+                                                                                                                                                                                                                 "padding-inline-end":  0
+                                                                                                                                                                                                             },
+                                                                                                                                                                                                "blocks":  {
+
+                                                                                                                                                                                                           }
+                                                                                                                                                                                            }
+                                                                                                                                                                        },
+                                                                                                                                                             "block_order":  [
+                                                                                                                                                                                 "text_zH3Htr"
+                                                                                                                                                                             ]
+                                                                                                                                                         },
+                                                                                                                                "accordion_row_4d6fkL":  {
+                                                                                                                                                             "type":  "_accordion-row",
+                                                                                                                                                             "name":  "t:names.accordion_row",
+                                                                                                                                                             "settings":  {
+                                                                                                                                                                              "heading":  "30-DAY MONEY-BACK GUARANTEE",
+                                                                                                                                                                              "open_by_default":  false,
+                                                                                                                                                                              "icon":  "none",
+                                                                                                                                                                              "width":  20
+                                                                                                                                                                          },
+                                                                                                                                                             "blocks":  {
+                                                                                                                                                                            "text_zVJW6Q":  {
+                                                                                                                                                                                                "type":  "text",
+                                                                                                                                                                                                "settings":  {
+                                                                                                                                                                                                                 "text":  "\u003ch1\u003e30-Day Money-Back Guarantee\u003c/h1\u003e\u003cp\u003eWe offer a \u003cstrong\u003e30-day return policy\u003c/strong\u003e. You may request a return within 30 days of receiving your order.\u003c/p\u003e\u003cp\u003eTo be eligible, items must be \u003cstrong\u003eunused, in their original condition and packaging\u003c/strong\u003e, with proof of purchase.\u003c/p\u003e\u003cp\u003eTo start a return, contact us at \u003ca href=\"mailto:support@novarabeauty.shop\"\u003e\u003cstrong\u003esupport@novarabeauty.shop\u003c/strong\u003e\u003c/a\u003e. If your return is approved, we\u0027ll provide return instructions. Returns sent without prior authorization will not be accepted.\u003c/p\u003e\u003cp\u003ePlease inspect your order upon delivery. If your item is damaged, defective, or incorrect, contact us immediately so we can resolve the issue.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eNon-returnable items\u003c/strong\u003e include personalized products, gift cards, sale items, and certain personal care products.\u003c/p\u003e\u003cp\u003eIf your refund is approved, it will be issued to your original payment method within \u003cstrong\u003e10 business days\u003c/strong\u003e. If you haven\u0027t received your refund after \u003cstrong\u003e15 business days\u003c/strong\u003e, please contact \u003ca href=\"mailto:support@novarabeauty.shop\"\u003e\u003cstrong\u003esupport@novarabeauty.shop\u003c/strong\u003e\u003c/a\u003e.\u003c/p\u003e\u003cp\u003eCustomers in the \u003cstrong\u003eEuropean Union\u003c/strong\u003e have the right to cancel or return eligible orders within \u003cstrong\u003e14 days\u003c/strong\u003e, in accordance with applicable consumer protection laws.\u003c/p\u003e",
+                                                                                                                                                                                                                 "width":  "100%",
+                                                                                                                                                                                                                 "max_width":  "normal",
+                                                                                                                                                                                                                 "alignment":  "left",
+                                                                                                                                                                                                                 "type_preset":  "rte",
+                                                                                                                                                                                                                 "font":  "var(--font-body--family)",
+                                                                                                                                                                                                                 "font_size":  "1rem",
+                                                                                                                                                                                                                 "line_height":  "normal",
+                                                                                                                                                                                                                 "letter_spacing":  "normal",
+                                                                                                                                                                                                                 "case":  "none",
+                                                                                                                                                                                                                 "wrap":  "pretty",
+                                                                                                                                                                                                                 "color":  "var(--color-foreground)",
+                                                                                                                                                                                                                 "background":  false,
+                                                                                                                                                                                                                 "background_color":  "#00000026",
+                                                                                                                                                                                                                 "corner_radius":  0,
+                                                                                                                                                                                                                 "padding-block-start":  0,
+                                                                                                                                                                                                                 "padding-block-end":  0,
+                                                                                                                                                                                                                 "padding-inline-start":  0,
+                                                                                                                                                                                                                 "padding-inline-end":  0
+                                                                                                                                                                                                             },
+                                                                                                                                                                                                "blocks":  {
+
+                                                                                                                                                                                                           }
+                                                                                                                                                                                            }
+                                                                                                                                                                        },
+                                                                                                                                                             "block_order":  [
+                                                                                                                                                                                 "text_zVJW6Q"
+                                                                                                                                                                             ]
+                                                                                                                                                         }
+                                                                                                                            },
+                                                                                                                 "block_order":  [
+                                                                                                                                     "accordion_row_Y6tknh",
+                                                                                                                                     "accordion_row_AfteqB",
+                                                                                                                                     "accordion_row_4d6fkL"
+                                                                                                                                 ]
+                                                                                                             },
+                                                                                        "custom_liquid_rfjQQ4":  {
+                                                                                                                     "type":  "custom-liquid",
+                                                                                                                     "name":  "t:names.custom_liquid",
+                                                                                                                     "settings":  {
+                                                                                                                                      "custom_liquid":  "\u003cstyle\u003e\n.novara-accordion-single {\n  max-width: 750px;\n}\n\n.novara-accordion-single details {\n  border: 1px solid #eee;\n  border-radius: 10px;\n  background: #fff;\n  overflow: hidden;\n}\n\n.novara-accordion-single summary {\n  background: #E85D75;\n  list-style: none;\n  cursor: pointer;\n  padding: 14px 16px;\n  font-weight: 600;\n  font-size: 14px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.novara-accordion-single summary::after {\n  content: \u0027+\u0027;\n  font-size: 18px;\n}\n\n.novara-accordion-single details[open] summary::after {\n  content: \u0027−\u0027;\n}\n\n.novara-accordion-single .content {\n  padding: 14px 16px;\n  font-size: 13px;\n  color: #444;\n  line-height: 1.6;\n  border-top: 1px solid #eee;\n}\n\u003c/style\u003e\n\n\u003cdiv class=\"novara-accordion-single\"\u003e\n\n{% if product.metafields.custom.product_overview %}\n  \u003cdetails\u003e\n    \u003csummary\u003e Product Overview\u003c/summary\u003e\n    \u003cdiv class=\"content\"\u003e\n      {{ product.metafields.custom.product_overview }}\n    \u003c/div\u003e\n  \u003c/details\u003e\n{% endif %}\n\n\u003c/div\u003e"
+                                                                                                                                  },
+                                                                                                                     "blocks":  {
+
+                                                                                                                                }
+                                                                                                                 },
+                                                                                        "custom_liquid_nUNbBi":  {
+                                                                                                                     "type":  "custom-liquid",
+                                                                                                                     "name":  "t:names.custom_liquid",
+                                                                                                                     "settings":  {
+                                                                                                                                      "custom_liquid":  "\u003cstyle\u003e\n.novara-accordion-second {\n  max-width: 750px;\n  margin-top: -20px;\n}\n\n.novara-accordion-second details {\n  border: 1px solid #eee;\n  border-radius: 10px;\n  background: #fff;\n  overflow: hidden;\n}\n\n.novara-accordion-second summary {\n  background: #E85D75;\n  list-style: none;\n  cursor: pointer;\n  padding: 14px 16px;\n  font-weight: 600;\n  font-size: 14px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.novara-accordion-second summary::after {\n  content: \u0027+\u0027;\n  font-size: 18px;\n}\n\n.novara-accordion-second details[open] summary::after {\n  content: \u0027−\u0027;\n}\n\n.novara-accordion-second .content {\n  padding: 14px 16px;\n  font-size: 13px;\n  color: #444;\n  line-height: 1.6;\n  border-top: 1px solid #eee;\n}\n\u003c/style\u003e\n\n\u003cdiv class=\"novara-accordion-second\"\u003e\n\n{% if product.metafields.custom.how_works %}\n  \u003cdetails\u003e\n    \u003csummary\u003eWhat\u0027s in the Box\u003c/summary\u003e\n    \u003cdiv class=\"content\"\u003e\n      {{ product.metafields.custom.how_works }}\n    \u003c/div\u003e\n  \u003c/details\u003e\n{% endif %}\n\n\u003c/div\u003e"
+                                                                                                                                  },
+                                                                                                                     "blocks":  {
+
+                                                                                                                                }
+                                                                                                                 },
+                                                                                        "custom_liquid_DLJgmV":  {
+                                                                                                                     "type":  "custom-liquid",
+                                                                                                                     "name":  "t:names.custom_liquid",
+                                                                                                                     "settings":  {
+                                                                                                                                      "custom_liquid":  "\u003cstyle\u003e\n  .novara-accordion-third {\n    max-width: 750px;\n    margin-top: -20px;\n  }\n  .novara-accordion-third details {\n    border: 1px solid #eee;\n    border-radius: 10px;\n    background: #fff;\n    overflow: hidden;\n  }\n  .novara-accordion-third summary {\n    background: #E85D75;\n    list-style: none;\n    cursor: pointer;\n    padding: 14px 16px;\n    font-weight: 600;\n    font-size: 14px;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n  }\n  .novara-accordion-third summary::after {\n    content: \"+\";\n    font-size: 18px;\n  }\n  .novara-accordion-third details[open] summary::after {\n    content: \"−\";\n  }\n  .novara-accordion-third .content {\n    padding: 14px 16px;\n    font-size: 13px;\n    color: #444;\n    line-height: 1.6;\n    border-top: 1px solid #eee;\n  }\n  .novara-accordion-third .content p {\n    margin: 0 0 12px;\n  }\n\u003c/style\u003e\n\u003cdiv class=\"novara-accordion-third\"\u003e\n  {% if product.metafields.custom.how_to_use %}\n  \u003cdetails\u003e\n    \u003csummary\u003eHow To Use\u003c/summary\u003e\n    \u003cdiv class=\"content\"\u003e\n      {{ product.metafields.custom.how_to_use }}\n         {{ product.metafields.custom.manual }}\n    \u003c/div\u003e\n  \u003c/details\u003e\n  {% endif %}\n\u003c/div\u003e"
+                                                                                                                                  },
+                                                                                                                     "blocks":  {
+
+                                                                                                                                }
+                                                                                                                 },
+                                                                                        "custom_liquid_CnE7G8":  {
+                                                                                                                     "type":  "custom-liquid",
+                                                                                                                     "name":  "t:names.custom_liquid",
+                                                                                                                     "settings":  {
+                                                                                                                                      "custom_liquid":  "\u003cstyle\u003e\n.novara-accordion-fourth {\n  max-width: 750px;\n  margin-top: -20px;\n}\n\n.novara-accordion-fourth details {\n  border: 1px solid #eee;\n  border-radius: 10px;\n  background: #fff;\n  overflow: hidden;\n}\n\n.novara-accordion-fourth summary {\n  background: #E85D75;\n  list-style: none;\n  cursor: pointer;\n  padding: 14px 16px;\n  font-weight: 600;\n  font-size: 14px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.novara-accordion-fourth summary::after {\n  content: \u0027+\u0027;\n  font-size: 18px;\n}\n\n.novara-accordion-fourth details[open] summary::after {\n  content: \u0027−\u0027;\n}\n\n.novara-accordion-fourth .content {\n  padding: 14px 16px;\n  font-size: 13px;\n  color: #444;\n  line-height: 1.6;\n  border-top: 1px solid #eee;\n}\n\u003c/style\u003e\n\n\u003cdiv class=\"novara-accordion-fourth\"\u003e\n\n{% if product.metafields.custom.shipping_delivery %}\n  \u003cdetails\u003e\n    \u003csummary\u003eShipping \u0026 Delivery\u003c/summary\u003e\n    \u003cdiv class=\"content\"\u003e\n      {{ product.metafields.custom.shipping_delivery }}\n    \u003c/div\u003e\n  \u003c/details\u003e\n{% endif %}\n\n\u003c/div\u003e"
+                                                                                                                                  },
+                                                                                                                     "blocks":  {
+
+                                                                                                                                }
+                                                                                                                 },
+                                                                                        "custom_liquid_NJbLfK":  {
+                                                                                                                     "type":  "custom-liquid",
+                                                                                                                     "name":  "t:names.custom_liquid",
+                                                                                                                     "settings":  {
+                                                                                                                                      "custom_liquid":  "\u003cstyle\u003e\n.novara-accordion-fifth {\n  max-width: 750px;\n  margin-top: -20px;\n}\n\n.novara-accordion-fifth details {\n  border: 1px solid #eee;\n  border-radius: 10px;\n  background: #fff;\n  overflow: hidden;\n}\n\n.novara-accordion-fifth summary {\n  background: #E85D75;\n  list-style: none;\n  cursor: pointer;\n  padding: 14px 16px;\n  font-weight: 600;\n  font-size: 14px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.novara-accordion-fifth summary::after {\n  content: \u0027+\u0027;\n  font-size: 18px;\n}\n\n.novara-accordion-fifth details[open] summary::after {\n  content: \u0027−\u0027;\n}\n\n.novara-accordion-fifth .content {\n  padding: 14px 16px;\n  font-size: 13px;\n  color: #444;\n  line-height: 1.6;\n  border-top: 1px solid #eee;\n}\n\u003c/style\u003e\n\n\u003cdiv class=\"novara-accordion-fifth\"\u003e\n\n{% if product.metafields.custom.money_back_guarantee %}\n  \u003cdetails\u003e\n    \u003csummary\u003e30-Day Money Back Guarantee\u003c/summary\u003e\n    \u003cdiv class=\"content\"\u003e\n      {{ product.metafields.custom.money_back_guarantee }}\n    \u003c/div\u003e\n  \u003c/details\u003e\n{% endif %}\n\n\u003c/div\u003e"
+                                                                                                                                  },
+                                                                                                                     "blocks":  {
+
+                                                                                                                                }
+                                                                                                                 }
+                                                                                    },
+                                                                         "block_order":  [
+                                                                                             "group_icgrde",
+                                                                                             "custom_liquid_Yk6nrQ",
+                                                                                             "aov_ai_bundle_offer_volume_bNkLQe",
+                                                                                             "variant_picker_JFhHKz",
+                                                                                             "buy_buttons_eYQEYi",
+                                                                                             "custom_liquid_79iTVp",
+                                                                                             "custom_liquid_7Dhhad",
+                                                                                             "accordion_YkJ9dp",
+                                                                                             "custom_liquid_rfjQQ4",
+                                                                                             "custom_liquid_nUNbBi",
+                                                                                             "custom_liquid_DLJgmV",
+                                                                                             "custom_liquid_CnE7G8",
+                                                                                             "custom_liquid_NJbLfK"
+                                                                                         ]
+                                                                     }
+                                             },
+                                  "custom_css":  [
+                                                     "span.price-item--sale.price {color: #f99da6;}",
+                                                     ".slideshow-controls__thumbnails .slideshow-control {height: 70px; width: 70px;}",
+                                                     ".add-to-cart-button {font-weight: bold; font-size: 15px; text-transform: uppercase;}",
+                                                     "#more-payment-options-link {display: none;}",
+                                                     ".product-meta-description {font-weight: bold;}",
+                                                     ".compare-at-price {color: black; opacity: 1 !important;}"
+                                                 ],
+                                  "settings":  {
+                                                   "content_width":  "content-center-aligned",
+                                                   "desktop_media_position":  "left",
+                                                   "equal_columns":  true,
+                                                   "limit_details_width":  false,
+                                                   "gap":  40,
+                                                   "enable_sticky_add_to_cart":  true,
+                                                   "color_scheme":  "scheme-1",
+                                                   "padding-block-start":  0,
+                                                   "padding-block-end":  0
+                                               }
+                              },
+                     "custom_liquid_eek7Eg":  {
+                                                  "type":  "custom-liquid",
+                                                  "custom_css":  [
+
+                                                                 ],
+                                                  "name":  "t:names.custom_liquid",
+                                                  "settings":  {
+                                                                   "custom_liquid":  "{% assign videos = product.metafields.custom.product_videos.value %}\n\n{% if videos != blank %}\n\n\u003ch2 style=\"\ntext-align:center;\nfont-size:36px;\nfont-weight:700;\nline-height:1.2;\nmargin-bottom:25px;\n\"\u003e\nwhat \u003cem\u003eNovara\u003c/em\u003e users have to say!\n\u003c/h2\u003e\n\n\u003cdiv class=\"novara-video-grid\"\u003e\n\n{% for video in videos %}\n\n\u003cdiv class=\"novara-video-item\"\u003e\n\n  \u003cdiv class=\"video-wrapper\"\u003e\n\n    {{ video | media_tag:\n      autoplay: true,\n      loop: true,\n      muted: true,\n      controls: false,\n      playsinline: true\n    }}\n\n  \u003c/div\u003e\n\n\u003c/div\u003e\n\n{% endfor %}\n\n\u003c/div\u003e\n\n\u003c!-- Popup --\u003e\n\n\u003cdiv id=\"novara-video-modal\"\u003e\n\n  \u003cspan id=\"novara-close\"\u003e\u0026times;\u003c/span\u003e\n\n  \u003cvideo\n    id=\"novara-modal-video\"\n    controls\n    playsinline\n  \u003e\u003c/video\u003e\n\n\u003c/div\u003e\n\n\u003cstyle\u003e\n\n.novara-video-grid{\ndisplay:grid;\ngrid-template-columns:repeat(3,1fr);\ngap:12px;\nmax-width:1200px;\nmargin:auto;\n}\n\n.video-wrapper{\ncursor:pointer;\noverflow:hidden;\nborder-radius:10px;\n}\n\n.video-wrapper video{\nwidth:100%!important;\nheight:650px!important;\nobject-fit:cover!important;\ndisplay:block;\n}\n\n#novara-video-modal{\ndisplay:none;\nposition:fixed;\ntop:0;\nleft:0;\nwidth:100%;\nheight:100%;\nbackground:rgba(0,0,0,.92);\nz-index:9999;\njustify-content:center;\nalign-items:center;\n}\n\n#novara-modal-video{\nmax-width:90%;\nmax-height:90%;\nborder-radius:12px;\n}\n\n#novara-close{\nposition:absolute;\ntop:20px;\nright:30px;\ncolor:#fff;\nfont-size:40px;\ncursor:pointer;\n}\n\n@media(max-width:768px){\n\n.novara-video-grid{\ndisplay:flex;\noverflow-x:auto;\ngap:8px;\nscrollbar-width:none;\n}\n\n.novara-video-grid::-webkit-scrollbar{\ndisplay:none;\n}\n\n.novara-video-item{\nflex:0 0 110px;\n}\n\n.video-wrapper video{\nwidth:110px!important;\nheight:200px!important;\nobject-fit:cover!important;\n}\n\n}\n\n\u003c/style\u003e\n\n\u003cscript\u003e\n\ndocument.addEventListener(\"DOMContentLoaded\", function(){\n\nconst previews = document.querySelectorAll(\".video-wrapper video\");\n\nconst modal = document.getElementById(\"novara-video-modal\");\n\nconst modalVideo = document.getElementById(\"novara-modal-video\");\n\nconst closeBtn = document.getElementById(\"novara-close\");\n\npreviews.forEach(video =\u003e {\n\nvideo.muted = true;\nvideo.play();\n\nvideo.addEventListener(\"click\", function(){\n\nmodal.style.display = \"flex\";\n\nmodalVideo.src = video.currentSrc;\n\nmodalVideo.muted = false;\n\nmodalVideo.volume = 1;\n\nmodalVideo.play();\n\n});\n\n});\n\ncloseBtn.addEventListener(\"click\", function(){\n\nmodal.style.display = \"none\";\n\nmodalVideo.pause();\n\nmodalVideo.src = \"\";\n\n});\n\nmodal.addEventListener(\"click\", function(e){\n\nif(e.target === modal){\n\nmodal.style.display = \"none\";\n\nmodalVideo.pause();\n\nmodalVideo.src = \"\";\n\n}\n\n});\n\n});\n\n\u003c/script\u003e\n\n{% endif %}",
+                                                                   "color_scheme":  "",
+                                                                   "section_width":  "page-width",
+                                                                   "padding-block-start":  30,
+                                                                   "padding-block-end":  20
+                                                               }
+                                              },
+                     "custom_liquid_UCD9Vr":  {
+                                                  "type":  "custom-liquid",
+                                                  "name":  "t:names.custom_liquid",
+                                                  "settings":  {
+                                                                   "custom_liquid":  "{{ product.metafields.custom.text}}",
+                                                                   "color_scheme":  "",
+                                                                   "section_width":  "full-width",
+                                                                   "padding-block-start":  0,
+                                                                   "padding-block-end":  0
+                                                               }
+                                              },
+                     "custom_liquid_VA3TFL":  {
+                                                  "type":  "custom-liquid",
+                                                  "name":  "t:names.custom_liquid",
+                                                  "settings":  {
+                                                                   "custom_liquid":  "{{ product.metafields.custom.easy}}",
+                                                                   "color_scheme":  "",
+                                                                   "section_width":  "page-width",
+                                                                   "padding-block-start":  0,
+                                                                   "padding-block-end":  0
+                                                               }
+                                              },
+                     "custom_liquid_En4zDJ":  {
+                                                  "type":  "custom-liquid",
+                                                  "name":  "t:names.custom_liquid",
+                                                  "settings":  {
+                                                                   "custom_liquid":  "{{ product.metafields.custom.guaranteed}}",
+                                                                   "color_scheme":  "scheme-1",
+                                                                   "section_width":  "full-width",
+                                                                   "padding-block-start":  0,
+                                                                   "padding-block-end":  0
+                                                               }
+                                              },
+                     "custom_liquid_JaWqxV":  {
+                                                  "type":  "custom-liquid",
+                                                  "name":  "t:names.custom_liquid",
+                                                  "settings":  {
+                                                                   "custom_liquid":  "{{ product.metafields.custom.faq}}",
+                                                                   "color_scheme":  "",
+                                                                   "section_width":  "page-width",
+                                                                   "padding-block-start":  0,
+                                                                   "padding-block-end":  20
+                                                               }
+                                              },
+                     "trust_bar_GgLwEK":  {
+                                              "type":  "trust-bar",
+                                              "blocks":  {
+                                                             "stat_HQ8TMt":  {
+                                                                                 "type":  "stat",
+                                                                                 "settings":  {
+                                                                                                  "icon":  "customers",
+                                                                                                  "value":  "Join Our",
+                                                                                                  "label":  "Growing Community"
+                                                                                              }
+                                                                             },
+                                                             "stat_ncqfnY":  {
+                                                                                 "type":  "stat",
+                                                                                 "settings":  {
+                                                                                                  "icon":  "star",
+                                                                                                  "value":  "Top Rated",
+                                                                                                  "label":  "Average Rating"
+                                                                                              }
+                                                                             },
+                                                             "stat_m3pcfj":  {
+                                                                                 "type":  "stat",
+                                                                                 "settings":  {
+                                                                                                  "icon":  "return",
+                                                                                                  "value":  "30-Day",
+                                                                                                  "label":  "Money-Back Guarantee"
+                                                                                              }
+                                                                             },
+                                                             "stat_kAJQaQ":  {
+                                                                                 "type":  "stat",
+                                                                                 "settings":  {
+                                                                                                  "icon":  "shipping",
+                                                                                                  "value":  "Free",
+                                                                                                  "label":  "Shipping Over $50"
+                                                                                              }
+                                                                             }
+                                                         },
+                                              "block_order":  [
+                                                                  "stat_HQ8TMt",
+                                                                  "stat_ncqfnY",
+                                                                  "stat_m3pcfj",
+                                                                  "stat_kAJQaQ"
+                                                              ],
+                                              "name":  "Trust Bar",
+                                              "settings":  {
+                                                               "show_press":  false,
+                                                               "press_eyebrow":  "TRUSTED BY THOUSANDS"
+                                                           }
+                                          },
+                     "17812900873c27fdf9":  {
+                                                "type":  "_blocks",
+                                                "blocks":  {
+                                                               "custom_liquid_tAcpYn":  {
+                                                                                            "type":  "custom-liquid",
+                                                                                            "name":  "t:names.custom_liquid",
+                                                                                            "settings":  {
+                                                                                                             "custom_liquid":  ""
+                                                                                                         },
+                                                                                            "blocks":  {
+
+                                                                                                       }
+                                                                                        },
+                                                               "judge_me_reviews_review_widget_kUzXBh":  {
+                                                                                                             "type":  "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+                                                                                                             "settings":  {
+                                                                                                                              "review_data":  "real_data",
+                                                                                                                              "max_width":  1200,
+                                                                                                                              "show_shop_reviews":  false,
+                                                                                                                              "empty_state":  "empty_widget"
+                                                                                                                          }
+                                                                                                         }
+                                                           },
+                                                "block_order":  [
+                                                                    "custom_liquid_tAcpYn",
+                                                                    "judge_me_reviews_review_widget_kUzXBh"
+                                                                ],
+                                                "settings":  {
+                                                                 "content_direction":  "column",
+                                                                 "vertical_on_mobile":  true,
+                                                                 "horizontal_alignment":  "flex-start",
+                                                                 "vertical_alignment":  "center",
+                                                                 "align_baseline":  false,
+                                                                 "horizontal_alignment_flex_direction_column":  "flex-start",
+                                                                 "vertical_alignment_flex_direction_column":  "center",
+                                                                 "gap":  12,
+                                                                 "section_width":  "page-width",
+                                                                 "section_height":  "",
+                                                                 "section_height_custom":  50,
+                                                                 "color_scheme":  "",
+                                                                 "background_media":  "none",
+                                                                 "video_position":  "cover",
+                                                                 "background_image_position":  "cover",
+                                                                 "border":  "none",
+                                                                 "border_width":  1,
+                                                                 "border_opacity":  100,
+                                                                 "border_radius":  0,
+                                                                 "toggle_overlay":  false,
+                                                                 "overlay_color":  "#00000026",
+                                                                 "overlay_style":  "solid",
+                                                                 "gradient_direction":  "to top",
+                                                                 "padding-block-start":  0,
+                                                                 "padding-block-end":  0
+                                                             }
+                                            },
+                     "custom_faqs_aJEJ7p":  {
+                                                "type":  "custom-faqs",
+                                                "blocks":  {
+                                                               "faq_b6BWxX":  {
+                                                                                  "type":  "faq",
+                                                                                  "settings":  {
+                                                                                                   "title":  "How long will it take to receive my order?",
+                                                                                                   "answer":  "\u003cp\u003eWe process all orders within 1-2 business days. Once shipped, delivery typically takes 5-10 business days, depending on your location. You will receive a tracking number via email once your order is dispatched.\u003c/p\u003e"
+                                                                                               }
+                                                                              },
+                                                               "faq_Ntacet":  {
+                                                                                  "type":  "faq",
+                                                                                  "settings":  {
+                                                                                                   "title":  "How can I track my order?",
+                                                                                                   "answer":  "\u003cp\u003eOnce your order has shipped, we will send you a shipping confirmation email containing your tracking number and a direct link to track your package. You can also enter your tracking number on our \u0027Track Your Order\u0027 page on the website.\u003c/p\u003e"
+                                                                                               }
+                                                                              },
+                                                               "faq_8hGjLy":  {
+                                                                                  "type":  "faq",
+                                                                                  "settings":  {
+                                                                                                   "title":  "Are Novara Beauty products safe for all skin types?",
+                                                                                                   "answer":  "\u003cp\u003eOur devices are designed to be gentle and effective for most skin types. However, if you have sensitive skin, eczema, rosacea, or any other pre-existing skin condition, we always recommend consulting with a dermatologist before using any new skincare tool.\u003c/p\u003e"
+                                                                                               }
+                                                                              },
+                                                               "faq_dUdxDe":  {
+                                                                                  "type":  "faq",
+                                                                                  "settings":  {
+                                                                                                   "title":  "What is your return policy?",
+                                                                                                   "answer":  "\u003cp\u003eWe have a 30-day return policy. If you are not completely satisfied with your purchase, you may return the unused product in its original packaging within 30 days of the delivery date for a full refund or exchange.\u003c/p\u003e"
+                                                                                               }
+                                                                              },
+                                                               "faq_nGCXiF":  {
+                                                                                  "type":  "faq",
+                                                                                  "settings":  {
+                                                                                                   "title":  "How do I clean and maintain my Novara device?",
+                                                                                                   "answer":  "\u003cp\u003eCleaning instructions vary by product, so please refer to your device\u0027s user manual. Generally, you should wipe the device head with a soft, damp cloth or alcohol wipe after each use. Do not submerge the entire device in water unless it is explicitly stated as 100% waterproof.\u003c/p\u003e"
+                                                                                               }
+                                                                              },
+                                                               "faq_Jehw7p":  {
+                                                                                  "type":  "faq",
+                                                                                  "settings":  {
+                                                                                                   "title":  "What if I receive a defective or damaged item?",
+                                                                                                   "answer":  "\u003cp\u003eWe sincerely apologize if you receive a defective or damaged item. Please contact us immediately at \u003ca href=\"mailto:support@novarabeauty.shop\" title=\"mailto:support@novarabeauty.shop\"\u003esupport@novarabeauty.shop\u003c/a\u003e with photos or videos of the defect or damage. We will arrange for a replacement or issue a full refund, including shipping costs.\u003c/p\u003e"
+                                                                                               }
+                                                                              }
+                                                           },
+                                                "block_order":  [
+                                                                    "faq_b6BWxX",
+                                                                    "faq_Ntacet",
+                                                                    "faq_8hGjLy",
+                                                                    "faq_dUdxDe",
+                                                                    "faq_nGCXiF",
+                                                                    "faq_Jehw7p"
+                                                                ],
+                                                "name":  "Custom FAQs",
+                                                "settings":  {
+                                                                 "accent_color":  "#E85D75",
+                                                                 "subheading":  "FAQs",
+                                                                 "heading":  "Question?",
+                                                                 "highlight_text":  "Look here.",
+                                                                 "support_title":  "You have different questions?",
+                                                                 "support_text":  "Our team will answer all your questions. We ensure a quick response.",
+                                                                 "button_text":  "Contact us",
+                                                                 "button_link":  "mailto:support@novarabeauty.shop"
+                                                             }
+                                            },
+                     "product_recommendations_8FirtP":  {
+                                                            "type":  "product-recommendations",
+                                                            "blocks":  {
+                                                                           "text_McftHN":  {
+                                                                                               "type":  "text",
+                                                                                               "name":  "t:names.header",
+                                                                                               "settings":  {
+                                                                                                                "text":  "\u003ch2\u003eRelated products\u003c/h2\u003e",
+                                                                                                                "width":  "fit-content",
+                                                                                                                "max_width":  "normal",
+                                                                                                                "alignment":  "left",
+                                                                                                                "type_preset":  "h3",
+                                                                                                                "font":  "var(--font-body--family)",
+                                                                                                                "font_size":  "1rem",
+                                                                                                                "line_height":  "normal",
+                                                                                                                "letter_spacing":  "normal",
+                                                                                                                "case":  "none",
+                                                                                                                "wrap":  "pretty",
+                                                                                                                "color":  "var(--color-foreground)",
+                                                                                                                "background":  false,
+                                                                                                                "background_color":  "#00000026",
+                                                                                                                "corner_radius":  0,
+                                                                                                                "padding-block-start":  0,
+                                                                                                                "padding-block-end":  0,
+                                                                                                                "padding-inline-start":  0,
+                                                                                                                "padding-inline-end":  0
+                                                                                                            },
+                                                                                               "blocks":  {
+
+                                                                                                          }
+                                                                                           }
+                                                                       },
+                                                            "block_order":  [
+                                                                                "text_McftHN"
+                                                                            ],
+                                                            "name":  "t:names.product_recommendations",
+                                                            "settings":  {
+                                                                             "product":  "{{ closest.product }}",
+                                                                             "recommendation_type":  "related",
+                                                                             "layout_type":  "carousel",
+                                                                             "carousel_on_mobile":  false,
+                                                                             "max_products":  4,
+                                                                             "columns":  4,
+                                                                             "mobile_columns":  "2",
+                                                                             "columns_gap":  12,
+                                                                             "rows_gap":  24,
+                                                                             "icons_style":  "arrow",
+                                                                             "icons_shape":  "none",
+                                                                             "section_width":  "page-width",
+                                                                             "gap":  28,
+                                                                             "color_scheme":  "scheme-1",
+                                                                             "padding-block-start":  48,
+                                                                             "padding-block-end":  48
+                                                                         }
+                                                        },
+                     "custom_premium_newsletter_zFLVkB":  {
+                                                              "type":  "custom-premium-newsletter",
+                                                              "name":  "Premium Newsletter",
+                                                              "settings":  {
+                                                                               "image":  "shopify://shop_images/Beauty_devices_on_pedestal_202607031759.jpg",
+                                                                               "subheading":  "JOIN THE NOVARA GLOW CLUB",
+                                                                               "heading":  "Get 10% Off Your First Order",
+                                                                               "text":  "Exclusive offers, skincare tips, and early access to new launches.",
+                                                                               "input_placeholder":  "Enter your email address",
+                                                                               "button_text":  "JOIN NOW",
+                                                                               "page_bg_color":  "#ffffff",
+                                                                               "card_bg_color":  "#FAF7F5",
+                                                                               "text_color":  "#333333",
+                                                                               "button_color":  "#E85D75"
+                                                                           }
+                                                          }
+                 },
+    "order":  [
+                  "main",
+                  "custom_liquid_eek7Eg",
+                  "custom_liquid_UCD9Vr",
+                  "custom_liquid_VA3TFL",
+                  "custom_liquid_En4zDJ",
+                  "custom_liquid_JaWqxV",
+                  "trust_bar_GgLwEK",
+                  "17812900873c27fdf9",
+                  "custom_faqs_aJEJ7p",
+                  "product_recommendations_8FirtP",
+                  "custom_premium_newsletter_zFLVkB"
+              ]
+}
