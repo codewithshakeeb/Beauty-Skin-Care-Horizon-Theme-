@@ -220,13 +220,13 @@
     padding: 20px 22px 28px;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 16px 24px;
   }
 
   .promo__stat {
-    text-align: center;
+    text-align: left;
   }
 
   .promo__stat-divider {

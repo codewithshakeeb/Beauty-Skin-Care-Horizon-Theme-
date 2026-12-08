@@ -186,6 +186,26 @@ button[type='submit'],
   background: transparent;
 }
 
+/* Lock consistent header size on scroll-up and scroll-down */
+#header-component .header__row--top,
+#header-component[data-sticky-state='active'] .header__row--top,
+#header-component[data-sticky-state='idle'] .header__row--top {
+  padding-block: 10px !important;
+  min-height: 58px !important;
+  transition: none !important;
+}
+
+#header-component .header-logo__image,
+#header-component[data-sticky-state='active'] .header-logo__image {
+  max-height: 36px !important;
+  width: auto !important;
+  transition: none !important;
+}
+
+#header-component .header-actions__action:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
 .header-logo__text,
 .header-logo .h4 {
   font-family: var(--font-heading--family);
