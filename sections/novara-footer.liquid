@@ -1,36 +1,5 @@
 <footer class="novara-footer" id="novara-footer-{{ section.id }}">
   <div class="novara-footer__inner page-width">
-    <!-- TOP NEWSLETTER STRIP -->
-    <div class="novara-footer__newsletter">
-      <div class="novara-footer__nl-copy">
-        <p class="novara-footer__nl-eyebrow">{{ section.settings.nl_eyebrow | default: 'JOIN THE NOVARA GLOW CLUB' }}</p>
-        <h2 class="novara-footer__nl-heading">{{ section.settings.nl_heading | default: 'Get 10% Off Your First Order' }}</h2>
-      </div>
-
-      {%- form 'customer', class: 'novara-footer__nl-form' -%}
-        <input type="hidden" name="contact[tags]" value="newsletter,footer">
-        <label for="FooterNewsletter-{{ section.id }}" class="visually-hidden">Email address</label>
-        <div class="novara-footer__nl-controls">
-          <input
-            id="FooterNewsletter-{{ section.id }}"
-            type="email"
-            name="contact[email]"
-            class="novara-footer__nl-input"
-            value="{{ form.email }}"
-            placeholder="{{ section.settings.nl_placeholder | default: 'Enter your email address' }}"
-            autocomplete="email"
-            required
-          >
-          <button type="submit" class="novara-footer__nl-btn">
-            {{ section.settings.nl_button | default: 'JOIN NOW' }}
-          </button>
-        </div>
-        {%- if form.posted_successfully? -%}
-          <p class="novara-footer__nl-success">Thanks for subscribing! Check your inbox for your 10% welcome code.</p>
-        {%- endif -%}
-      {%- endform -%}
-    </div>
-
     <!-- 4-COLUMN GRID -->
     <div class="novara-footer__grid">
       <!-- Column 1: Brand Wordmark + Bio -->
