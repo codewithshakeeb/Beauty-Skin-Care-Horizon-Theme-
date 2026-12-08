@@ -125,6 +125,21 @@ button[type='submit'],
 }
 
 /* ==========================================================================
+   ANNOUNCEMENT BAR & HEADER CONTRAST FIX
+   ========================================================================== */
+.announcement-bar {
+  background: #E85D75 !important;
+}
+
+#ann-text,
+.announcement-bar p {
+  color: #FFFFFF !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* ==========================================================================
    STICKY HEADER GLASSMORPHIC BAR & OVERLAP FIX
    ========================================================================== */
 .header-section {
@@ -699,11 +714,12 @@ button[type='submit'],
    PRODUCT DETAIL PAGE (PDP) — LUXURY CRO REDESIGN & BUG FIXES
    ========================================================================== */
 
-/* 0. Fix 2-Column Grid Horizontal Overflow */
+/* 0. Fix 2-Column Grid Horizontal Overflow & Restore Left Gallery */
 .product-information__grid {
   display: grid !important;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
   gap: clamp(2rem, 4vw, 3.5rem) !important;
+  align-items: start !important;
   max-width: 1320px !important;
   margin-inline: auto !important;
   padding-inline: clamp(1rem, 3vw, 2.5rem) !important;
@@ -711,14 +727,33 @@ button[type='submit'],
   overflow-x: clip;
 }
 
+.product-information__media {
+  grid-column: 1 / 2 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+.product-details {
+  grid-column: 2 / 3 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
 @media screen and (max-width: 989px) {
   .product-information__grid {
     grid-template-columns: minmax(0, 1fr) !important;
   }
+
+  .product-information__media,
+  .product-details {
+    grid-column: 1 / -1 !important;
+  }
 }
 
-.product-information__media,
-.product-details,
 .product-details > *,
 .product-details .group-block,
 .product-details .buy-buttons-block,
