@@ -33,9 +33,11 @@
   --color-star-gold: #D4A853;
 }
 
-/* Smooth scroll offset for sticky header */
+/* Smooth scroll offset for sticky header & global horizontal overflow lock */
 html {
   scroll-padding-top: 90px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 section[id],
@@ -49,8 +51,31 @@ body {
   line-height: 1.6;
   color: var(--color-dark);
   background-color: var(--color-bg-page);
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+#header-group,
+#MainContent,
+footer,
+.shopify-section {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.categories__slider-wrap,
+.categories__track,
+.ugc__slider-outer,
+.ugc__track,
+.resource-list,
+.hero__container,
+.promo__inner,
+.ba__inner {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Editorial Type Scale (Libre Bodoni Medium 500) */
