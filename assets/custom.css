@@ -1,0 +1,355 @@
+/* ==========================================================================
+   NOVARA BEAUTY — EDITORIAL LUXURY & HOLIDAY EDIT DESIGN SYSTEM
+   Palette: Blush (#F7A6B8), Rose (#E85D75), Dark (#1F1F1F), Soft (#FAF7F5)
+   Typography: Inherits directly from Shopify Theme Settings (--font-heading--family / --font-body--family)
+   ========================================================================== */
+
+:root {
+  /* Inherit backend-selected fonts everywhere */
+  --font-heading-family: var(--font-heading--family);
+  --font-body-family: var(--font-body--family);
+
+  /* Brand 3-Color Palette + Neutrals (WCAG AA Compliant) */
+  --color-blush: #F7A6B8;
+  --color-blush-tint: rgba(247, 166, 184, 0.16);
+  --color-blush-surface: rgba(247, 166, 184, 0.22);
+  --color-rose: #E85D75;
+  --color-rose-hover: #D44861;
+  --color-dark: #1F1F1F;
+  --color-muted: #6B6265;
+  --color-bg-page: #FFFFFF;
+  --color-bg-soft: #FAF7F5;
+  --color-border-subtle: #EAE2E5;
+  --color-star-gold: #D4A853;
+}
+
+/* Smooth scroll offset for sticky header */
+html {
+  scroll-padding-top: 90px;
+}
+
+section[id],
+.shopify-section[id] {
+  scroll-margin-top: 90px;
+}
+
+body {
+  font-family: var(--font-body--family);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-dark);
+  background-color: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial Type Scale (preserving backend font family) */
+h1,
+.h1 {
+  font-family: var(--font-heading--family);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-dark);
+}
+
+h2,
+.h2 {
+  font-family: var(--font-heading--family);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--color-dark);
+}
+
+h3,
+.h3 {
+  font-family: var(--font-heading--family);
+  color: var(--color-dark);
+}
+
+/* Tabular numbers for all prices */
+product-price,
+.price,
+.compare-at-price,
+.product-card__price,
+[class*='price'] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navigation Links & Buttons */
+.menu-list__link,
+.header__menu-item,
+.button,
+.button-secondary,
+button[type='submit'],
+.hero__btn-primary,
+.hero__btn-video,
+.promo__btn,
+.faq-contact-btn,
+.premium-submit-btn {
+  font-family: var(--font-body--family);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Primary Buttons */
+.button,
+.button-primary {
+  background-color: var(--color-rose);
+  color: #FFFFFF;
+  border-color: var(--color-rose);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover,
+.button-primary:hover {
+  background-color: var(--color-rose-hover);
+  border-color: var(--color-rose-hover);
+}
+
+/* ==========================================================================
+   STICKY HEADER GLASSMORPHIC BAR & OVERLAP FIX
+   ========================================================================== */
+.header-section {
+  border-bottom: 1px solid rgba(31, 31, 31, 0.08);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.header-section:has(> #header-component[data-sticky-state='active']),
+#header-component[data-sticky-state='active'] {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(31, 31, 31, 0.05);
+}
+
+.header__row--top {
+  background: transparent;
+}
+
+.header-logo__text,
+.header-logo .h4 {
+  font-family: var(--font-heading--family);
+  color: var(--color-dark);
+  letter-spacing: 0.08em;
+}
+
+/* Consistent Section Rhythm on Homepage */
+#MainContent > .shopify-section:not(:first-child):not(.hero-section) > section {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+/* ==========================================================================
+   BASE44 PRODUCT CARD REPLICATION (4-COL DESKTOP / 2-COL MOBILE)
+   ========================================================================== */
+.product-grid__item,
+.resource-list__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-grid__item .product-card,
+.resource-list__item .product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex: 1 1 auto;
+  gap: 10px;
+}
+
+/* 1:1 Image Container */
+.product-card .card-gallery,
+.product-card__gallery,
+.product-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  background-color: var(--color-bg-soft);
+  overflow: hidden;
+  border: 1px solid rgba(31, 31, 31, 0.05);
+}
+
+.product-card .card-gallery img,
+.product-card__gallery img,
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .card-gallery img,
+.product-card:hover .product-card__gallery img,
+.product-card:hover .product-card__media img {
+  transform: scale(1.04);
+}
+
+/* Dual Top Corner Pills (12px inset) */
+.novara-card-pill {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  font-family: var(--font-body--family);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  padding: 5px 10px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.novara-card-pill--discount {
+  left: 12px;
+  background-color: var(--color-rose);
+  color: #FFFFFF;
+}
+
+.novara-card-pill--tag {
+  right: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-blush);
+  color: var(--color-dark);
+}
+
+/* Product Title (1-2 line clamp) */
+.product-card .product-title,
+.product-card .product-title a,
+.product-card__content h3 {
+  font-family: var(--font-heading--family);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--color-dark);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Rating Row (Gold Stars + Muted Count) */
+.product-card .jdgm-prev-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body--family);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.product-card .jdgm-star {
+  color: var(--color-star-gold) !important;
+}
+
+.product-card .jdgm-prev-badge__text {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Price & Savings Row */
+.product-card product-price {
+  width: 100%;
+}
+
+.product-card product-price [ref='priceContainer'],
+.product-card .price__sale,
+.product-card .price__regular {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.product-card .price__sale-prices {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.product-card .price,
+.product-card .price-item--sale {
+  font-family: var(--font-body--family);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-dark);
+}
+
+.product-card .compare-at-price,
+.product-card .price-item--regular {
+  font-family: var(--font-body--family);
+  font-size: 13px;
+  color: #8A8285;
+  text-decoration: line-through;
+}
+
+.novara-card-save {
+  font-family: var(--font-body--family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-rose);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Full-width AJAX ADD TO BAG Pill Button */
+.novara-card-add-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-top: 6px;
+  width: 100%;
+}
+
+.novara-card-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2D9DC;
+  color: var(--color-dark);
+  font-family: var(--font-body--family);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.novara-card-add-btn:hover:not(:disabled) {
+  background-color: var(--color-rose);
+  border-color: var(--color-rose);
+  color: #FFFFFF;
+}
+
+.novara-card-add-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.novara-card-add-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}

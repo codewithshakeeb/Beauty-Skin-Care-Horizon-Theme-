@@ -1,0 +1,193 @@
+/* =========================================================
+   SHOP BY CATEGORIES
+   ========================================================= */
+
+.categories {
+  padding: 60px 40px;
+}
+
+.categories__heading {
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 32px;
+}
+
+/* Desktop: plain grid, no slider wrap needed */
+.categories__slider-wrap {
+  position: relative;
+}
+
+.categories__track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* Arrow buttons — hidden on desktop */
+.categories__btn {
+  display: none;
+}
+
+/* ---------- CARD ---------- */
+.categories__card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFF0F3;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.categories__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+
+.categories__image-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.categories__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.categories__card:hover .categories__image {
+  transform: scale(1.05);
+}
+
+.categories__placeholder {
+  width: 100%;
+  height: 100%;
+  background: #f3d9dd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.categories__placeholder-svg { width: 50%; height: 50%; opacity: 0.4; }
+
+.categories__info {
+  text-align: center;
+  padding: 14px 10px 18px;
+}
+
+.categories__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 4px;
+}
+
+.categories__count {
+  font-size: 12px;
+  color: #444444;
+  font-weight: 600;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+@media screen and (max-width: 989px) {
+  .categories { padding: 50px 24px; }
+  .categories__track { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+
+/* =========================================================
+   MOBILE — slider with arrow buttons
+   ========================================================= */
+@media screen and (max-width: 749px) {
+
+  .categories {
+    padding: 40px 0;
+  }
+
+  .categories__heading {
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  /* Wrapper holds arrows + track together */
+  .categories__slider-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Track: horizontal scroll, no scrollbar */
+  .categories__track {
+    display: flex;
+    grid-template-columns: unset;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding: 8px 20px 8px;
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* IE */
+    scroll-behavior: smooth;
+    flex: 1;
+  }
+
+  /* Hide scrollbar on webkit */
+  .categories__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Each card fixed width */
+  .categories__card {
+    flex: 0 0 44%;
+    scroll-snap-align: start;
+    border-radius: 12px;
+  }
+
+  /* ---------- ARROW BUTTONS ---------- */
+  .categories__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    cursor: pointer;
+    color: #1a1a1a;
+    flex-shrink: 0;
+    z-index: 2;
+    transition: background 0.2s, transform 0.2s;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .categories__btn:active {
+    background: #f3d9dd;
+    transform: translateY(-50%) scale(0.95);
+  }
+
+  .categories__btn--prev {
+    left: 4px;
+  }
+
+  .categories__btn--next {
+    right: 4px;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .categories__card {
+    flex: 0 0 52%;
+  }
+}

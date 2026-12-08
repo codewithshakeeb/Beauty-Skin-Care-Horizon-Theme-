@@ -1,0 +1,617 @@
+{% comment %} {{ 'hero-banner.css' | asset_url | stylesheet_tag }} {% endcomment %}
+
+<section
+  class="hero"
+  style="--hero-bg-start: {{ section.settings.bg_color_start }}; --hero-bg-end: {{ section.settings.bg_color_end }};"
+>
+  <div class="hero__container page-width">
+    <!-- LEFT: TEXT CONTENT -->
+    <div class="hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading_line1 != blank or section.settings.heading_line2 != blank -%}
+        <h1 class="hero__heading">
+          {%- if section.settings.heading_line1 != blank -%}
+            <span class="hero__heading-line1">{{ section.settings.heading_line1 }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_line2 != blank -%}
+            <span class="hero__heading-line2">{{ section.settings.heading_line2 }}</span>
+          {%- endif -%}
+        </h1>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <div class="hero__description">{{ section.settings.description }}</div>
+      {%- endif -%}
+
+      <div class="hero__buttons">
+        {%- if section.settings.button_text != blank -%}
+          <a href="{{ section.settings.button_link | default: '#' }}" class="hero__btn-primary">
+            {{ section.settings.button_text }}
+            <span class="hero__btn-arrow">→</span>
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.video_text != blank -%}
+          <button type="button" class="hero__btn-video" id="watchVideoBtn">
+            <span class="hero__play-icon">▶</span>
+            {{ section.settings.video_text }}
+          </button>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_features -%}
+        <div class="hero__features">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'feature' -%}
+              <div class="hero__feature" {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != blank -%}
+                  <span class="hero__feature-icon">{{ block.settings.icon }}</span>
+                {%- endif -%}
+                <div class="hero__feature-text">
+                  <p class="hero__feature-title">{{ block.settings.title }}</p>
+                  <p class="hero__feature-subtitle">{{ block.settings.subtitle }}</p>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- RIGHT: IMAGE -->
+    <div class="hero__media">
+      {%- if section.settings.hero_image != blank -%}
+        {%- assign hero_img = section.settings.hero_image -%}
+        <img
+          src="{{ hero_img | image_url: width: 800 }}"
+          srcset="{{ hero_img | image_url: width: 400 }} 400w, {{ hero_img | image_url: width: 600 }} 600w, {{ hero_img | image_url: width: 800 }} 800w"
+          sizes="(max-width: 749px) 100vw, 50vw"
+          alt="{{ hero_img.alt | default: section.settings.heading_line1 | escape }}"
+          width="800"
+          height="686"
+          class="hero__image"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        >
+      {%- else -%}
+        <div class="hero__image-placeholder">
+          {{ 'image' | placeholder_svg_tag: 'hero__placeholder-svg' }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEO POPUP - REEL STYLE ===== -->
+<div class="video-popup" id="videoPopup">
+  <div class="video-popup__overlay" id="videoPopupOverlay"></div>
+  
+  <div class="video-popup__container">
+    <!-- Close Button -->
+    <button class="video-popup__close" id="videoPopupClose" aria-label="Close video">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Reel Style Video -->
+    <div class="video-popup__reel">
+      <div class="video-popup__reel-inner">
+        <video
+          id="heroVideo"
+          class="video-popup__video"
+          controls
+          playsinline
+          preload="metadata"
+          {% if section.settings.hero_image != blank %}
+            poster="{{ section.settings.hero_image | image_url: width: 800 }}"
+          {% endif %}
+        >
+          <source src="https://cdn.shopify.com/videos/c/o/v/2144acaa04c74ea78c7337473c32e1d3.mp4" type="video/mp4">
+          {%- if section.settings.hero_image != blank -%}
+            <img
+              src="{{ section.settings.hero_image | image_url: width: 800 }}"
+              alt="{{ section.settings.heading_line1 | escape }}"
+              width="800"
+              height="686"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </video>
+        
+        <!-- Reel Overlay Elements -->
+        <div class="video-popup__reel-overlay">
+          <div class="video-popup__reel-gradient"></div>
+          
+          <!-- Like Button -->
+          <button class="video-popup__reel-action video-popup__reel-like" aria-label="Like">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span class="video-popup__reel-count">2.4K</span>
+          </button>
+          
+          <!-- Comment Button -->
+          <button class="video-popup__reel-action video-popup__reel-comment" aria-label="Comment">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span class="video-popup__reel-count">156</span>
+          </button>
+          
+          <!-- Share Button -->
+          <button class="video-popup__reel-action video-popup__reel-share" aria-label="Share">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            <span class="video-popup__reel-count">Share</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* =========================================================
+     HERO BUTTON FIXES
+     ========================================================= */
+  .hero__btn-video {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #1F1F1F;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    background: transparent;
+    border: 1.5px solid #1F1F1F !important;
+    border-radius: 999px;
+    outline: none !important;
+    cursor: pointer;
+    padding: 11px 22px;
+    font-family: inherit;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  .hero__btn-video:hover {
+    color: #E85D75;
+    border-color: #E85D75 !important;
+    background: rgba(247, 166, 184, 0.16);
+  }
+
+  .hero__btn-video:focus {
+    outline: none !important;
+    border: none !important;
+  }
+
+  .hero__btn-video .hero__play-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-size: 11px;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.2s;
+    border: none !important;
+    outline: none !important;
+  }
+
+  .hero__btn-video:hover .hero__play-icon {
+    background: #e85d75;
+    color: #fff;
+    transform: scale(1.05);
+  }
+
+  /* =========================================================
+     VIDEO POPUP - REEL STYLE
+     ========================================================= */
+  .video-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-popup--active {
+    display: flex;
+    animation: videoPopupFadeIn 0.35s ease;
+  }
+
+  .video-popup__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .video-popup__container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+  }
+
+  .video-popup__close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background 0.25s, transform 0.25s;
+    z-index: 10;
+    line-height: 1;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .video-popup__close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.08);
+  }
+
+  .video-popup__close svg {
+    display: block;
+    stroke: #fff;
+  }
+
+  .video-popup__reel {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    position: relative;
+  }
+
+  .video-popup__reel-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .video-popup__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: none;
+    outline: none;
+    background: #000;
+  }
+
+  .video-popup__reel-overlay {
+    position: absolute;
+    bottom: 20px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    z-index: 5;
+    padding: 8px;
+  }
+
+  .video-popup__reel-gradient {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .video-popup__reel-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 4px;
+    transition: transform 0.2s ease;
+    z-index: 2;
+    position: relative;
+  }
+
+  .video-popup__reel-action:hover {
+    transform: scale(1.1);
+  }
+
+  .video-popup__reel-action svg {
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  }
+
+  .video-popup__reel-count {
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media screen and (max-width: 599px) {
+    .video-popup__container {
+      padding: 12px;
+    }
+    
+    .video-popup__reel {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+    
+    .video-popup__close {
+      top: 16px;
+      right: 16px;
+      padding: 8px;
+    }
+    
+    .video-popup__close svg {
+      width: 22px;
+      height: 22px;
+    }
+    
+    .video-popup__reel-action svg {
+      width: 24px;
+      height: 24px;
+    }
+    
+    .video-popup__reel-overlay {
+      bottom: 16px;
+      right: 8px;
+      gap: 14px;
+    }
+    
+    .video-popup__reel-count {
+      font-size: 10px;
+    }
+  }
+
+  @media screen and (min-width: 600px) and (max-width: 989px) {
+    .video-popup__reel {
+      max-width: 340px;
+    }
+  }
+
+  @keyframes videoPopupFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .video-popup--active {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var videoBtn = document.getElementById('watchVideoBtn');
+    var popup = document.getElementById('videoPopup');
+    var closeBtn = document.getElementById('videoPopupClose');
+    var overlay = document.getElementById('videoPopupOverlay');
+    var video = document.getElementById('heroVideo');
+
+    function openPopup() {
+      popup.classList.add('video-popup--active');
+      document.body.style.overflow = 'hidden';
+      video.load();
+      video.play().catch(function(e) {
+        // Autoplay blocked
+      });
+    }
+
+    function closePopup() {
+      popup.classList.remove('video-popup--active');
+      document.body.style.overflow = '';
+      video.pause();
+      video.currentTime = 0;
+    }
+
+    if (videoBtn) {
+      videoBtn.addEventListener('click', openPopup);
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closePopup);
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', closePopup);
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && popup.classList.contains('video-popup--active')) {
+        closePopup();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_start",
+      "label": "Background gradient start",
+      "default": "#fde6e9"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_end",
+      "label": "Background gradient end",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "NEW COLLECTION"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading line 1",
+      "default": "Experience Radiant,"
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Heading line 2",
+      "default": "Flawless Skin Every Day."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Reveal a smoother, healthier complexion with our advanced, gentle skincare essentials.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Unlock Your Glow"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "video_text",
+      "label": "Video button text",
+      "default": "Watch Video"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "header",
+      "content": "Features"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "Show features row",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji)",
+          "default": "✓"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Deep Hydration"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Hydrates and Nourishes"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,507 @@
+{% style %}
+  .custom-faq-section {
+    --accent-color: {{ section.settings.accent_color }};
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: inherit;
+  }
+
+  .faq-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .faq-header h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5B4D52;
+    margin-bottom: 10px;
+  }
+
+  .faq-header h2 {
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-weight: 600;
+    color: #1F1F1F;
+    margin: 0;
+  }
+
+  .faq-header h2 span {
+    color: var(--accent-color, #E85D75);
+    font-style: italic;
+  }
+
+  .faq-main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .faq-main-content {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  /* Accordion Styles */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .faq-item {
+    border-radius: 14px;
+    overflow: hidden;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    background-color: #FAF7F5;
+    border: 1px solid #EAE2E5;
+  }
+
+  .faq-item.active {
+    background-color: rgba(247, 166, 184, 0.16);
+    border: 1.5px solid #E85D75;
+    color: #1F1F1F;
+    box-shadow: 0 8px 24px rgba(31, 31, 31, 0.05);
+  }
+
+  .faq-question {
+    width: 100%;
+    text-align: left;
+    padding: 20px 22px;
+    background-color: transparent;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    color: #1F1F1F;
+    font-family: inherit;
+  }
+
+  .faq-item:not(.active) .faq-question {
+    border-bottom: none;
+  }
+
+  .faq-item.active .faq-question {
+    color: #1F1F1F;
+    font-weight: 600;
+  }
+
+  .faq-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 1px solid #E5D8DD;
+    color: #1F1F1F;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .faq-item.active .faq-icon {
+    background-color: #E85D75;
+    border-color: #E85D75;
+    color: #FFFFFF;
+    transform: none;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    margin: 0 22px !important;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #1F1F1F;
+  }
+
+  .faq-item:not(.active) .faq-answer {
+    color: #1F1F1F;
+  }
+
+  .faq-item.active .faq-answer {
+    margin-bottom: 20px !important;
+  }
+
+  /* Support Box Styles */
+  .faq-support-box {
+    background-color: rgba(247, 166, 184, 0.22);
+    border: 1px solid #F7A6B8;
+    color: #1F1F1F;
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: fit-content;
+  }
+
+  @media (min-width: 990px) {
+    .faq-support-box {
+      position: sticky;
+      top: 100px;
+    }
+  }
+
+  .faq-support-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #E85D75;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .faq-support-box svg {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    fill: #FFFFFF;
+  }
+
+  .faq-support-box h3 {
+    font-family: var(--font-heading--family);
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    color: #1F1F1F;
+  }
+
+  .faq-support-box p {
+    font-size: 14px;
+    margin: 0 0 24px 0;
+    line-height: 1.6;
+    color: #1F1F1F;
+  }
+
+  .faq-contact-btn {
+    background-color: #E85D75;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .faq-contact-btn:hover {
+    background-color: #D44861;
+    transform: translateY(-1px);
+  }
+
+  /* Features Row */
+  .faq-features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    border-top: 1px solid #eaeaea;
+    padding-top: 40px;
+    padding-bottom: 20px;
+  }
+
+  .faq-feature-icon .placeholder-svg {
+    width: 40px;
+    height: 40px;
+    background-color: #ffffffff;
+    border-radius: 5px;
+  }
+
+  @media (min-width: 768px) {
+    .faq-features {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .faq-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .faq-feature-icon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .faq-feature-text h5 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    color: #1a1a1a;
+  }
+
+  .faq-feature-text p {
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+  }
+{% endstyle %}
+
+<div class="custom-faq-section" id="faq-section-{{ section.id }}">
+  <div class="faq-header">
+    <h4>{{ section.settings.subheading }}</h4>
+    <h2>
+      {{ section.settings.heading }}
+      <span>{{ section.settings.highlight_text }}</span>
+    </h2>
+  </div>
+
+  <div class="faq-main-content">
+    <!-- Left Column: Accordions -->
+    <div class="faq-list">
+      {% for block in section.blocks %}
+        {% if block.type == 'faq' %}
+          <div class="faq-item {% if forloop.first %}active{% endif %}" {{ block.shopify_attributes }}>
+            <button class="faq-question">
+              {{ block.settings.title }}
+              <span class="faq-icon">
+                {%- if forloop.first %}-{% else %}+{% endif -%}
+              </span>
+            </button>
+            <div
+              class="faq-answer"
+              {% if forloop.first %}
+                style="max-height: 500px;"
+              {% endif %}
+            >
+              {{ block.settings.answer }}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Right Column: Support Box -->
+    <div class="faq-support-box">
+      <!-- Simple Chat Icon -->
+      <div class="faq-support-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/>
+          <circle cx="7" cy="10" r="1.5"/><circle cx="12" cy="10" r="1.5"/><circle cx="17" cy="10" r="1.5"/>
+        </svg>
+      </div>
+
+      <h3>{{ section.settings.support_title }}</h3>
+      <p>{{ section.settings.support_text }}</p>
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link }}" class="faq-contact-btn">{{ section.settings.button_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Bottom Row: Features -->
+  <div class="faq-features">
+    {% for block in section.blocks %}
+      {% if block.type == 'feature' %}
+        <div class="faq-feature-item" {{ block.shopify_attributes }}>
+          <div class="faq-feature-icon">
+            {% if block.settings.icon %}
+              {{ block.settings.icon | image_url: width: 100 | image_tag: alt: block.settings.title }}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </div>
+
+          <div class="faq-feature-text">
+            <h5>{{ block.settings.title }}</h5>
+            <p>{{ block.settings.subtitle }}</p>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+    {%- if section.blocks.size > 0 -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'faq' -%}
+                {
+                  "@type": "Question",
+                  "name": {{ block.settings.title | json }},
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": {{ block.settings.answer | strip_html | json }}
+                  }
+                }{%- unless forloop.last -%},{%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.getElementById('faq-section-{{ section.id }}');
+    const faqItems = section.querySelectorAll('.faq-item');
+
+    faqItems.forEach((item) => {
+      const questionBtn = item.querySelector('.faq-question');
+      const answerDiv = item.querySelector('.faq-answer');
+      const iconSpan = item.querySelector('.faq-icon');
+
+      questionBtn.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+
+        // Close all other faqs first
+        faqItems.forEach((otherItem) => {
+          otherItem.classList.remove('active');
+          otherItem.querySelector('.faq-answer').style.maxHeight = null;
+          otherItem.querySelector('.faq-icon').textContent = '+';
+        });
+
+        // Toggle current faq
+        if (!isActive) {
+          item.classList.add('active');
+          answerDiv.style.maxHeight = answerDiv.scrollHeight + 'px';
+          iconSpan.textContent = '-';
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Custom FAQs",
+  "settings": [
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Theme Color (Green)",
+      "default": "#1B4332"
+    },
+    {
+      "type": "header",
+      "content": "Headings"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "FAQs"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Question?"
+    },
+    {
+      "type": "text",
+      "id": "highlight_text",
+      "label": "Highlight Text",
+      "default": "Look here."
+    },
+    {
+      "type": "header",
+      "content": "Support Box (Right Side)"
+    },
+    {
+      "type": "text",
+      "id": "support_title",
+      "label": "Box Title",
+      "default": "You have different questions?"
+    },
+    {
+      "type": "textarea",
+      "id": "support_text",
+      "label": "Box Text",
+      "default": "Our team will answer all your questions. We ensure a quick response."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Question",
+          "default": "What types of products do you offer?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Bottom Feature",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Feature Icon (Image)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Free shipping for order above $50"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom FAQs",
+      "blocks": [
+        { "type": "faq" },
+        { "type": "faq" },
+        { "type": "faq" },
+        { "type": "faq" },
+        { "type": "feature" },
+        { "type": "feature" },
+        { "type": "feature" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,396 @@
+{% comment %} {{ 'ugc-videos.css' | asset_url | stylesheet_tag }} {% endcomment %}
+
+<section class="ugc">
+  <div class="ugc__head page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ugc__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subtitle != blank -%}
+      <p class="ugc__subtitle">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="ugc__slider-outer page-width">
+    <!-- PREV -->
+    <button class="ugc__arrow ugc__arrow--prev" id="ugcPrev-{{ section.id }}" aria-label="Previous">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+
+    <!-- TRACK -->
+    <div class="ugc__track" id="ugcTrack-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'video' -%}
+          <div class="ugc__slide" {{ block.shopify_attributes }}>
+            <!-- PHONE FRAME -->
+            <div class="ugc__phone">
+              <div class="ugc__phone-notch"></div>
+              <div class="ugc__phone-screen">
+                {%- if block.settings.video_url != blank -%}
+                  {%- comment -%} Video with poster and lazy loading {%- endcomment -%}
+                  <video
+                    class="ugc__video"
+                    muted
+                    playsinline
+                    loop
+                    preload="none"
+                    {% if block.settings.video_poster != blank %}
+                      poster="{{ block.settings.video_poster | image_url: width: 400 }}"
+                    {% endif %}
+                    data-src="{{ block.settings.video_url }}"
+                  >
+                    {%- if block.settings.video_poster != blank -%}
+                      <img
+                        src="{{ block.settings.video_poster | image_url: width: 400 }}"
+                        alt="{{ block.settings.customer_name | default: 'Customer video' | escape }}"
+                        width="400"
+                        height="711"
+                        loading="lazy"
+                      >
+                    {%- endif -%}
+                  </video>
+
+                {%- elsif block.settings.video_file != blank -%}
+                  <video
+                    class="ugc__video"
+                    muted
+                    playsinline
+                    loop
+                    preload="none"
+                    {% if block.settings.video_poster != blank %}
+                      poster="{{ block.settings.video_poster | image_url: width: 400 }}"
+                    {% endif %}
+                    data-src="{{ block.settings.video_file }}"
+                  >
+                    {%- if block.settings.video_poster != blank -%}
+                      <img
+                        src="{{ block.settings.video_poster | image_url: width: 400 }}"
+                        alt="{{ block.settings.customer_name | default: 'Customer video' | escape }}"
+                        width="400"
+                        height="711"
+                        loading="lazy"
+                      >
+                    {%- endif -%}
+                  </video>
+
+                {%- else -%}
+                  <!-- Placeholder when no video uploaded -->
+                  <div class="ugc__placeholder">
+                    <svg viewBox="0 0 48 48" fill="none" width="40" height="40">
+                      <circle cx="24" cy="24" r="20" stroke="#E85D75" stroke-width="2"/>
+                      <polygon points="20,16 34,24 20,32" fill="#E85D75"/>
+                    </svg>
+                    <p>Upload Video</p>
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.customer_name != blank -%}
+                  <div class="ugc__overlay">
+                    <div class="ugc__customer">
+                      <span class="ugc__customer-name">{{ block.settings.customer_name }}</span>
+                      {%- if block.settings.verified -%}
+                        <span class="ugc__verified">✓ Verified</span>
+                      {%- endif -%}
+                    </div>
+                    {%- if block.settings.caption != blank -%}
+                      <p class="ugc__caption">{{ block.settings.caption }}</p>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+            <!-- END PHONE -->
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- NEXT -->
+    <button class="ugc__arrow ugc__arrow--next" id="ugcNext-{{ section.id }}" aria-label="Next">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- DOTS -->
+  <div class="ugc__dots" id="ugcDots-{{ section.id }}"></div>
+</section>
+
+<script>
+  (function () {
+    var sectionId = '{{ section.id }}';
+    var track = document.getElementById('ugcTrack-' + sectionId);
+    var prev = document.getElementById('ugcPrev-' + sectionId);
+    var next = document.getElementById('ugcNext-' + sectionId);
+    var dotsWrap = document.getElementById('ugcDots-' + sectionId);
+
+    if (!track) return;
+
+    var slides = track.querySelectorAll('.ugc__slide');
+    var total = slides.length;
+    var current = 0;
+
+    /* Build dots */
+    slides.forEach(function (_, i) {
+      var dot = document.createElement('button');
+      dot.className = 'ugc__dot' + (i === 0 ? ' ugc__dot--active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.addEventListener('click', function () {
+        goTo(i);
+      });
+      dotsWrap.appendChild(dot);
+    });
+
+    function getVisible() {
+      if (window.innerWidth < 600) return 1;
+      if (window.innerWidth < 900) return 2;
+      return 4;
+    }
+
+    function getSlideWidth() {
+      if (!slides[0]) return 0;
+      return slides[0].offsetWidth + parseInt(getComputedStyle(track).gap || 24);
+    }
+
+    function goTo(index) {
+      var vis = getVisible();
+      var max = Math.max(0, total - vis);
+      current = Math.max(0, Math.min(index, max));
+      track.scrollTo({ left: current * getSlideWidth(), behavior: 'smooth' });
+      updateDots();
+      updateArrows();
+      // Play video when slide becomes active
+      playCurrentVideo();
+    }
+
+    function updateDots() {
+      var dots = dotsWrap.querySelectorAll('.ugc__dot');
+      dots.forEach(function (d, i) {
+        d.classList.toggle('ugc__dot--active', i === current);
+      });
+    }
+
+    function updateArrows() {
+      var vis = getVisible();
+      prev.disabled = current === 0;
+      next.disabled = current >= total - vis;
+    }
+
+    /* --- VIDEO LAZY LOAD --- */
+    function playCurrentVideo() {
+      var allVideos = track.querySelectorAll('.ugc__video');
+      // Pause all videos first
+      allVideos.forEach(function (v) {
+        v.pause();
+      });
+
+      // Get current visible slide
+      var vis = getVisible();
+      var start = current;
+      var end = Math.min(current + vis, total);
+
+      for (var i = start; i < end; i++) {
+        var slide = slides[i];
+        if (!slide) continue;
+        var video = slide.querySelector('.ugc__video');
+        if (!video) continue;
+
+        // If video has data-src and no src, load it
+        if (video.dataset.src && !video.src) {
+          video.src = video.dataset.src;
+          video.load();
+        }
+
+        // Play video
+        video.play().catch(function (e) {
+          // Autoplay blocked - user needs to interact
+          console.log('Video autoplay blocked, waiting for user interaction');
+        });
+      }
+    }
+
+    /* Lazy load first visible videos on load */
+    function setupLazyLoad() {
+      var sectionEl = track.closest('.ugc');
+      var hasLoaded = false;
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !hasLoaded) {
+              hasLoaded = true;
+              var vis = getVisible();
+              for (var i = 0; i < Math.min(vis, total); i++) {
+                var slide = slides[i];
+                if (!slide) continue;
+                var video = slide.querySelector('.ugc__video');
+                if (!video || !video.dataset.src || video.src) continue;
+                video.src = video.dataset.src;
+                video.load();
+                video.play().catch(function (e) {});
+              }
+              observer.disconnect();
+            }
+          });
+        },
+        { rootMargin: '200px' }
+      );
+
+      observer.observe(sectionEl);
+
+      var allVideos = track.querySelectorAll('.ugc__video');
+      allVideos.forEach(function (video) {
+        if (video.dataset.src && !video.src) {
+          video.addEventListener('mouseenter', function () {
+            if (!this.src && this.dataset.src) {
+              this.src = this.dataset.src;
+              this.load();
+              this.play().catch(function (e) {});
+            }
+          });
+        }
+      });
+    }
+
+    prev.addEventListener('click', function () {
+      goTo(current - 1);
+      // User interaction - now we can play videos
+      playCurrentVideo();
+    });
+
+    next.addEventListener('click', function () {
+      goTo(current + 1);
+      playCurrentVideo();
+    });
+
+    /* Sync dots on scroll (touch swipe) */
+    track.addEventListener('scroll', function () {
+      var sw = getSlideWidth();
+      if (sw > 0) {
+        current = Math.round(track.scrollLeft / sw);
+        updateDots();
+        updateArrows();
+      }
+    });
+
+    /* Handle visibility change - pause when tab not visible */
+    document.addEventListener('visibilitychange', function () {
+      var allVideos = track.querySelectorAll('.ugc__video');
+      if (document.hidden) {
+        allVideos.forEach(function (v) {
+          v.pause();
+        });
+      } else {
+        playCurrentVideo();
+      }
+    });
+
+    /* Handle resize */
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        updateArrows();
+      }, 200);
+    });
+
+    // Initialize
+    updateArrows();
+    setupLazyLoad();
+
+    // Play videos on first user interaction (for mobile)
+    document.addEventListener(
+      'touchstart',
+      function () {
+        // User touched screen, try playing current videos
+        setTimeout(playCurrentVideo, 100);
+      },
+      { once: true }
+    );
+
+    document.addEventListener(
+      'click',
+      function () {
+        // User clicked, try playing current videos
+        setTimeout(playCurrentVideo, 100);
+      },
+      { once: true }
+    );
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "UGC Videos",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Trusted By Our Customers" },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Real women, real results — see what our community is saying about Novara Beauty devices."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Customer Video",
+      "settings": [
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video URL (mp4 link)",
+          "info": "Paste a direct .mp4 URL, or use the file field below"
+        },
+        {
+          "type": "text",
+          "id": "video_file",
+          "label": "Video file URL (from Files)",
+          "info": "Go to Content → Files, upload your .mp4, then paste the URL here"
+        },
+        {
+          "type": "image_picker",
+          "id": "video_poster",
+          "label": "Poster Image (thumbnail)",
+          "info": "Recommended: 400x800px JPG or WEBP, under 50KB"
+        },
+        { "type": "text", "id": "customer_name", "label": "Customer name", "default": "@customer" },
+        { "type": "text", "id": "caption", "label": "Short caption", "default": "Love my results! 💕" },
+        { "type": "checkbox", "id": "verified", "label": "Show verified badge", "default": true }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "UGC Videos",
+      "blocks": [
+        { "type": "video", "settings": { "customer_name": "@sarah_m", "caption": "Best facial brush ever! 💕" } },
+        { "type": "video", "settings": { "customer_name": "@jess_beauty", "caption": "My skin is glowing! ✨" } },
+        { "type": "video", "settings": { "customer_name": "@alina_k", "caption": "Worth every penny! 🙌" } },
+        { "type": "video", "settings": { "customer_name": "@maya_r", "caption": "Obsessed with this device 😍" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

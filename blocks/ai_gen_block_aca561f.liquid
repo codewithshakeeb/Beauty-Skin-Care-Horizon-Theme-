@@ -1,0 +1,279 @@
+{% doc %}
+  @prompt
+    Add a free shipping progress bar at the top of the cart drawer. The bar should:
+    - Show progress toward a $50 free shipping threshold
+    - Dynamically update in real time as items are added or removed from the cart
+    - Display a message like "Add $X more to get FREE shipping!" when the threshold is not yet met
+    - Show a celebratory message like "🎉 You've unlocked FREE shipping!" when the cart total reaches or exceeds $50
+    - Use a pink/rose accent color for the progress bar fill
+    - Be styled cleanly to fit at the very top of the cart drawer, above the product list
+    - Be responsive and work on mobile
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-free-shipping-bar-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background-color: {{ block.settings.background_color }};
+    border-bottom: 1px solid {{ block.settings.border_color }};
+  }
+
+  .ai-free-shipping-bar__content-{{ ai_gen_id }} {
+    max-width: 100%;
+  }
+
+  .ai-free-shipping-bar__message-{{ ai_gen_id }} {
+    font-size: {{ block.settings.message_font_size }}px;
+    color: {{ block.settings.text_color }};
+    margin-bottom: 8px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .ai-free-shipping-bar__message-{{ ai_gen_id }}.ai-free-shipping-bar__message--success-{{ ai_gen_id }} {
+    color: {{ block.settings.success_text_color }};
+  }
+
+  .ai-free-shipping-bar__track-{{ ai_gen_id }} {
+    width: 100%;
+    height: {{ block.settings.bar_height }}px;
+    background-color: {{ block.settings.track_color }};
+    border-radius: {{ block.settings.bar_border_radius }}px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ai-free-shipping-bar__fill-{{ ai_gen_id }} {
+    height: 100%;
+    background-color: {{ block.settings.fill_color }};
+    border-radius: {{ block.settings.bar_border_radius }}px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-free-shipping-bar-{{ ai_gen_id }} {
+      padding: 12px;
+    }
+
+    .ai-free-shipping-bar__message-{{ ai_gen_id }} {
+      font-size: {{ block.settings.message_font_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<free-shipping-progress-{{ ai_gen_id }}
+  class="ai-free-shipping-bar-{{ ai_gen_id }}"
+  data-threshold="{{ block.settings.free_shipping_threshold }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-free-shipping-bar__content-{{ ai_gen_id }}">
+    <div
+      class="ai-free-shipping-bar__message-{{ ai_gen_id }}"
+      data-message-element
+    >
+      {{ block.settings.default_message }}
+    </div>
+    <div class="ai-free-shipping-bar__track-{{ ai_gen_id }}">
+      <div
+        class="ai-free-shipping-bar__fill-{{ ai_gen_id }}"
+        data-progress-fill
+      ></div>
+    </div>
+  </div>
+</free-shipping-progress-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FreeShippingProgress{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.threshold = parseFloat(this.dataset.threshold) * 100;
+        this.messageElement = this.querySelector('[data-message-element]');
+        this.progressFill = this.querySelector('[data-progress-fill]');
+        this.defaultMessage = '{{ block.settings.default_message }}';
+        this.almostThereMessage = '{{ block.settings.almost_there_message }}';
+        this.successMessage = '{{ block.settings.success_message }}';
+      }
+
+      connectedCallback() {
+        this.updateProgress();
+        
+        document.addEventListener('cart:updated', () => this.updateProgress());
+        document.addEventListener('cart:refresh', () => this.updateProgress());
+      }
+
+      async updateProgress() {
+        try {
+          const response = await fetch('/cart.js');
+          const cart = await response.json();
+          const cartTotal = cart.total_price;
+          
+          this.renderProgress(cartTotal);
+        } catch (error) {
+          console.error('Error fetching cart:', error);
+        }
+      }
+
+      renderProgress(cartTotal) {
+        const remaining = this.threshold - cartTotal;
+        const percentage = Math.min((cartTotal / this.threshold) * 100, 100);
+        
+        this.progressFill.style.width = percentage + '%';
+        
+        if (remaining <= 0) {
+          this.messageElement.textContent = this.successMessage;
+          this.messageElement.classList.add('ai-free-shipping-bar__message--success-{{ ai_gen_id }}');
+        } else {
+          const remainingFormatted = this.formatMoney(remaining);
+          let message = this.defaultMessage;
+          
+          if (percentage >= 75) {
+            message = this.almostThereMessage;
+          }
+          
+          message = message.replace('[amount]', remainingFormatted);
+          
+          this.messageElement.textContent = message;
+          this.messageElement.classList.remove('ai-free-shipping-bar__message--success-{{ ai_gen_id }}');
+        }
+      }
+
+      formatMoney(cents) {
+        const amount = (cents / 100).toFixed(2);
+        return '{{ cart.currency.symbol }}' + amount;
+      }
+    }
+
+    customElements.define('free-shipping-progress-{{ ai_gen_id }}', FreeShippingProgress{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Free shipping progress",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Threshold"
+    },
+    {
+      "type": "range",
+      "id": "free_shipping_threshold",
+      "label": "Free shipping threshold",
+      "min": 10,
+      "max": 500,
+      "step": 5,
+      "unit": "$",
+      "default": 50,
+      "info": "Set the cart total required for free shipping"
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "default_message",
+      "label": "Default message",
+      "default": "Add [amount] more to get FREE shipping!",
+      "info": "Use [amount] to show remaining amount"
+    },
+    {
+      "type": "text",
+      "id": "almost_there_message",
+      "label": "Almost there message",
+      "default": "You're almost there! Add [amount] more for FREE shipping!",
+      "info": "Shown when cart is 75% to threshold. Use [amount] for remaining amount"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "🎉 You've unlocked FREE shipping!"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "message_font_size",
+      "label": "Message font size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Progress bar height",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "bar_border_radius",
+      "label": "Progress bar radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "success_text_color",
+      "label": "Success text",
+      "default": "#f7a6b8"
+    },
+    {
+      "type": "color",
+      "id": "track_color",
+      "label": "Progress track",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "fill_color",
+      "label": "Progress fill",
+      "default": "#f7a6b8"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Free shipping progress"
+    }
+  ]
+}
+{% endschema %}

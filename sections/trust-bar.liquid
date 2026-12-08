@@ -1,0 +1,144 @@
+{{ 'trust-bar.css' | asset_url | stylesheet_tag }}
+
+<section class="tbar">
+  <div class="tbar__inner ">
+
+    <!-- TOP: PRESS LOGOS -->
+    {%- if section.settings.show_press -%}
+      <div class="tbar__press-wrap">
+        {%- if section.settings.press_eyebrow != blank -%}
+          <p class="tbar__eyebrow">{{ section.settings.press_eyebrow }}</p>
+        {%- endif -%}
+        <div class="tbar__press-row">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'logo' -%}
+              <div class="tbar__logo-item" {{ block.shopify_attributes }}>
+                {%- if block.settings.logo_image != blank -%}
+                  {%- assign logo_src = block.settings.logo_image | image_url: width: 200 -%}
+                  <img
+                    src="{{ logo_src }}"
+                    alt="{{ block.settings.logo_name | escape }}"
+                    class="tbar__logo-img"
+                    loading="lazy"
+                    width="200"
+                    height="{{ block.settings.logo_image.height }}"
+                  >
+                {%- else -%}
+                  <span class="tbar__logo-text">{{ block.settings.logo_name }}</span>
+                {%- endif -%}
+              </div>
+              {%- unless forloop.last -%}
+                <div class="tbar__logo-divider"></div>
+              {%- endunless -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="tbar__separator"></div>
+    {%- endif -%}
+
+    <!-- BOTTOM: TRUST STATS -->
+    <div class="tbar__stats-row">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <div class="tbar__stat" {{ block.shopify_attributes }}>
+            <div class="tbar__stat-icon">
+              {%- if block.settings.icon == 'customers' -%}
+                <svg viewBox="0 0 40 40" fill="none"><circle cx="15" cy="13" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M5 32c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="27" cy="13" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M31 32c0-4.4-2.7-8.1-6.5-9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              {%- elsif block.settings.icon == 'star' -%}
+                <svg viewBox="0 0 40 40" fill="none"><path d="M20 6l3.5 10.5H34l-9 6.5 3.5 10.5-9-6.5-9 6.5 3.5-10.5-9-6.5h10.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              {%- elsif block.settings.icon == 'return' -%}
+                <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" stroke="currentColor" stroke-width="1.8"/><path d="M14 20a6 6 0 1 0 6-6h-3m0 0l3-3m-3 3l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {%- elsif block.settings.icon == 'shipping' -%}
+                <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="13" width="22" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M26 18h5l4 6v5h-9V18z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="11" cy="31" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="30" cy="31" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+              {%- elsif block.settings.icon == 'shield' -%}
+                <svg viewBox="0 0 40 40" fill="none"><path d="M20 5l13 5v10c0 8-5.5 14.5-13 17C12.5 34.5 7 28 7 20V10l13-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 21l4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {%- elsif block.settings.icon == 'leaf' -%}
+                <svg viewBox="0 0 40 40" fill="none"><path d="M10 30C10 30 13 16 28 10C28 10 30 22 18 29" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 30l7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              {%- else -%}
+                <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.8"/><path d="M20 13v7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              {%- endif -%}
+            </div>
+            <div class="tbar__stat-text">
+              <span class="tbar__stat-value">{{ block.settings.value }}</span>
+              <span class="tbar__stat-label">{{ block.settings.label }}</span>
+            </div>
+          </div>
+          {%- unless forloop.last -%}
+            <div class="tbar__stat-divider"></div>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_press",
+      "label": "Show press logos section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "press_eyebrow",
+      "label": "Press section eyebrow",
+      "default": "TRUSTED BY THOUSANDS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Press Logo",
+      "settings": [
+        { "type": "image_picker", "id": "logo_image", "label": "Logo image (optional)" },
+        { "type": "text", "id": "logo_name", "label": "Publication name (text fallback)", "default": "VOGUE" }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Trust Stat",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "customers", "label": "👥 Customers"     },
+            { "value": "star",      "label": "⭐ Star / Rating"  },
+            { "value": "return",    "label": "↩ Return / Refund" },
+            { "value": "shipping",  "label": "🚚 Shipping"       },
+            { "value": "shield",    "label": "🛡 Shield / Trust"  },
+            { "value": "leaf",      "label": "🌿 Natural"         }
+          ],
+          "default": "customers"
+        },
+        { "type": "text", "id": "value", "label": "Value (bold)",  "default": "10,000+"          },
+        { "type": "text", "id": "label", "label": "Label (small)", "default": "Happy Customers"   }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Trust Bar",
+      "blocks": [
+        { "type": "logo", "settings": { "logo_name": "VOGUE"   } },
+        { "type": "logo", "settings": { "logo_name": "allure"  } },
+        { "type": "logo", "settings": { "logo_name": "BYRDIE"  } },
+        { "type": "logo", "settings": { "logo_name": "GLAMOUR" } },
+        { "type": "logo", "settings": { "logo_name": "BAZAAR"  } },
+        { "type": "stat", "settings": { "icon": "customers", "value": "10,000+", "label": "Happy Customers"        } },
+        { "type": "stat", "settings": { "icon": "star",      "value": "4.8/5",   "label": "Average Rating"         } },
+        { "type": "stat", "settings": { "icon": "return",    "value": "30-Day",  "label": "Money-Back Guarantee"   } },
+        { "type": "stat", "settings": { "icon": "shipping",  "value": "Free",    "label": "Shipping Over $50"      } }
+      ]
+    }
+  ]
+}
+{% endschema %}

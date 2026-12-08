@@ -1,0 +1,146 @@
+{{ 'features-bar.css' | asset_url | stylesheet_tag }}
+
+<section class="fbar">
+  <div class="fbar__inner page-width">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'feature' -%}
+        <div class="fbar__item" {{ block.shopify_attributes }}>
+          <div class="fbar__icon">
+            {%- if block.settings.icon == 'glow' -%}
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 6v4M24 38v4M6 24h4M38 24h4M10.5 10.5l2.8 2.8M34.7 34.7l2.8 2.8M10.5 37.5l2.8-2.8M34.7 13.3l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            {%- elsif block.settings.icon == 'device' -%}
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="8" width="28" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
+                <path d="M18 20h12M18 26h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="24" cy="34" r="2" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            {%- elsif block.settings.icon == 'safe' -%}
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 6l14 5v11c0 9-6 16-14 20C16 38 10 31 10 22V11L24 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M17 24l4.5 4.5L31 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- elsif block.settings.icon == 'skin' -%}
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="24" cy="26" rx="12" ry="14" stroke="currentColor" stroke-width="2"/>
+                <path d="M17 18c0-4 3.1-8 7-8s7 4 7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 26c0 2.2 1.8 4 4 4s4-1.8 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            {%- elsif block.settings.icon == 'led' -%}
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="22" r="8" stroke="currentColor" stroke-width="2"/>
+                <path d="M24 6v4M24 38v4M8 22h4M36 22h4M12.7 10.7l2.8 2.8M32.5 30.5l2.8 2.8M12.7 33.3l2.8-2.8M32.5 13.5l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 34h6l-1 6h-4l-1-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            {%- elsif block.settings.icon == 'leaf' -%}
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 36C12 36 14 18 32 12C32 12 34 26 20 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 36l8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            {%- elsif block.settings.icon == 'drop' -%}
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 8C24 8 12 20 12 28a12 12 0 0024 0C36 20 24 8 24 8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M18 30a6 5 0 006 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            {%- else -%}
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/>
+                <path d="M24 16v8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+          <div class="fbar__text">
+            <p class="fbar__title">{{ block.settings.title }}</p>
+            <p class="fbar__desc">{{ block.settings.description }}</p>
+          </div>
+        </div>
+        {%- unless forloop.last -%}
+          <div class="fbar__divider"></div>
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features Bar",
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "glow",   "label": "✦ Glow / Sparkle" },
+            { "value": "device", "label": "📱 Device / Tech" },
+            { "value": "safe",   "label": "🛡 Safe / Shield" },
+            { "value": "skin",   "label": "💆 Skin / Face" },
+            { "value": "led",    "label": "💡 LED / Light" },
+            { "value": "leaf",   "label": "🌿 Natural / Leaf" },
+            { "value": "drop",   "label": "💧 Hydrate / Drop" }
+          ],
+          "default": "glow"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "SALON-QUALITY RESULTS"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Professional-grade beauty tech for at-home use."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Features Bar",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "glow",
+            "title": "SALON-QUALITY GLOW",
+            "description": "Professional beauty devices that help brighten skin and enhance your natural radiance."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "led",
+            "title": "ADVANCED TECHNOLOGY",
+            "description": "Ionic, LED, RF, and EMS technology engineered for real, visible results at home."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "safe",
+            "title": "SAFE & TESTED",
+            "description": "Dermatologist-approved tools designed for all skin types with safety-first engineering."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "CLEAN & CONSCIOUS",
+            "description": "Cruelty-free, non-toxic, and built for the modern woman who values clean beauty."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

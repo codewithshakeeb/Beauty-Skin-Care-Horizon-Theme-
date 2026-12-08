@@ -1,0 +1,187 @@
+{{ 'before-after.css' | asset_url | stylesheet_tag }}
+
+<section class="ba" style="--ba-bg: {{ section.settings.bg_color }}; --ba-accent: {{ section.settings.accent_color }};">
+  <div class="ba__inner page-width">
+    <!-- LEFT: TEXT -->
+    <div class="ba__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ba__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      <h2 class="ba__heading">
+        <span class="ba__heading-normal">{{ section.settings.heading_line1 }}</span>
+        <span class="ba__heading-accent">{{ section.settings.heading_line2 }}</span>
+      </h2>
+
+      {%- if section.settings.description != blank -%}
+        <p class="ba__desc">{{ section.settings.description }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.btn_text != blank -%}
+        <a href="{{ section.settings.btn_link | default: '#' }}" class="ba__btn">
+          {{ section.settings.btn_text }}
+          <span>→</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <!-- RIGHT: BEFORE / AFTER IMAGES -->
+    <div class="ba__compare">
+      <div class="ba__img-wrap ba__img-wrap--before">
+        <span class="ba__label">BEFORE</span>
+        {%- if section.settings.before_image != blank -%}
+          {%- assign before_img = section.settings.before_image -%}
+          {%- assign before_300 = before_img | image_url: width: 300, format: 'webp' -%}
+          {%- assign before_500 = before_img | image_url: width: 500, format: 'webp' -%}
+          {%- assign before_700 = before_img | image_url: width: 700, format: 'webp' -%}
+          <img
+            src="{{ before_500 }}"
+            srcset="{{ before_300 }} 300w, {{ before_500 }} 500w, {{ before_700 }} 700w"
+            sizes="(max-width: 749px) 50vw, 25vw"
+            alt="Before using {{ section.settings.product_name }}"
+            class="ba__img"
+            loading="lazy"
+            width="500"
+            height="500"
+            decoding="async"
+          >
+        {%- else -%}
+          <div class="ba__placeholder">
+            {{ 'image' | placeholder_svg_tag: 'ba__placeholder-svg' }}
+            <p>Before Image</p>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- DIVIDER ARROW -->
+      <div class="ba__divider">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+
+      <div class="ba__img-wrap ba__img-wrap--after">
+        <span class="ba__label ba__label--after">AFTER</span>
+        {%- if section.settings.after_image != blank -%}
+          {%- assign after_img = section.settings.after_image -%}
+          {%- assign after_300 = after_img | image_url: width: 300, format: 'webp' -%}
+          {%- assign after_500 = after_img | image_url: width: 500, format: 'webp' -%}
+          {%- assign after_700 = after_img | image_url: width: 700, format: 'webp' -%}
+          <img
+            src="{{ after_500 }}"
+            srcset="{{ after_300 }} 300w, {{ after_500 }} 500w, {{ after_700 }} 700w"
+            sizes="(max-width: 749px) 50vw, 25vw"
+            alt="After using {{ section.settings.product_name }}"
+            class="ba__img"
+            loading="lazy"
+            width="500"
+            height="500"
+            decoding="async"
+          >
+        {%- else -%}
+          <div class="ba__placeholder">
+            {{ 'image' | placeholder_svg_tag: 'ba__placeholder-svg' }}
+            <p>After Image</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Before & After",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#fde6e9"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent / heading color",
+      "default": "#e85d75"
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Skin Care Results"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading line 1 (dark)",
+      "default": "Real Results."
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Heading line 2 (accent/pink)",
+      "default": "Visible Glow."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Our Silicone Facial Cleansing Brush works in harmony with your skin to deeply cleanse, massage, and visibly improve skin texture — results you can see and feel."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "SEE MORE RESULTS"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Before & After Images"
+    },
+    {
+      "type": "text",
+      "id": "product_name",
+      "label": "Product name (for alt text)",
+      "default": "Novara Beauty Silicone Facial Cleansing Brush"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Before image"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "After image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before & After"
+    }
+  ]
+}
+{% endschema %}

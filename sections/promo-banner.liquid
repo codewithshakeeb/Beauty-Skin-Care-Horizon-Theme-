@@ -1,0 +1,166 @@
+{{ 'promo-banner.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="promo"
+  style="--promo-bg: {{ section.settings.bg_color }}; --promo-accent: {{ section.settings.accent_color }};"
+>
+  <div class="promo__wrap page-width">
+    <div class="promo__inner">
+      <!-- LEFT: TEXT -->
+      <div class="promo__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="promo__eyebrow">
+            {{ section.settings.eyebrow }}
+            <svg class="promo__eyebrow-icon" viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+              <path d="M10 1l1.8 5.5H18l-4.9 3.6 1.9 5.8L10 12.5l-5 3.4 1.9-5.8L2 6.5h6.2z"/>
+            </svg>
+          </p>
+        {%- endif -%}
+
+        <h2 class="promo__heading">
+          <span class="promo__heading-normal">{{ section.settings.heading_line1 }}</span>
+          <span class="promo__heading-mixed">
+            <em class="promo__heading-accent">{{ section.settings.heading_accent_word }}</em>
+            {{ section.settings.heading_line2_rest }}
+          </span>
+        </h2>
+
+        {%- if section.settings.description != blank -%}
+          <p class="promo__desc">{{ section.settings.description }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.btn_text != blank -%}
+          <a href="{{ section.settings.btn_link | default: '#' }}" class="promo__btn">
+            {{ section.settings.btn_text }}
+            <span>→</span>
+          </a>
+        {%- endif -%}
+      </div>
+
+      <!-- CENTER: IMAGE -->
+      <div class="promo__image-wrap">
+        {%- if section.settings.promo_image != blank -%}
+          {%- assign promo_img = section.settings.promo_image -%}
+
+          {%- comment -%} WEBP versions with proper sizes {%- endcomment -%}
+          {%- assign img_400 = promo_img | image_url: width: 400, format: 'webp' -%}
+          {%- assign img_600 = promo_img | image_url: width: 600, format: 'webp' -%}
+          {%- assign img_800 = promo_img | image_url: width: 800, format: 'webp' -%}
+          {%- assign img_alt = section.settings.image_alt | default: section.settings.heading_line1 -%}
+
+          <img
+            src="{{ img_800 }}"
+            srcset="{{ img_400 }} 400w, {{ img_600 }} 600w, {{ img_800 }} 800w"
+            sizes="(max-width: 749px) 100vw, 40vw"
+            alt="{{ img_alt | escape }}"
+            width="800"
+            height="507"
+            class="promo__image"
+            loading="lazy"
+            decoding="async"
+          >
+        {%- else -%}
+          <div class="promo__img-placeholder">
+            {{ 'product-1' | placeholder_svg_tag: 'promo__placeholder-svg' }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- RIGHT: STATS -->
+      <div class="promo__stats">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'stat' -%}
+            <div class="promo__stat" {{ block.shopify_attributes }}>
+              <p class="promo__stat-number">{{ block.settings.number }}</p>
+              <p class="promo__stat-label">{{ block.settings.label }}</p>
+              {%- if block.settings.show_stars -%}
+                <div class="promo__stars" aria-label="{{ block.settings.star_count }} out of 5 stars">
+                  {%- assign star_count = block.settings.star_count | round -%}
+                  {%- for i in (1..5) -%}
+                    {%- if i <= star_count -%}
+                      <svg viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 1l2.4 7.3H20l-6.2 4.5 2.4 7.3L10 15.6l-6.2 4.5 2.4-7.3L0 8.3h7.6z"/>
+                      </svg>
+                    {%- else -%}
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <path d="M10 1l2.4 7.3H20l-6.2 4.5 2.4 7.3L10 15.6l-6.2 4.5 2.4-7.3L0 8.3h7.6z"/>
+                      </svg>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+            {%- unless forloop.last -%}<div class="promo__stat-divider"></div>{%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo Banner",
+  "settings": [
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#fde6e9" },
+    { "type": "color", "id": "accent_color", "label": "Accent / pink", "default": "#e85d75" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Glow Every Day" },
+    { "type": "text", "id": "heading_line1", "label": "Heading line 1", "default": "Beauty Tech That" },
+    { "type": "text", "id": "heading_accent_word", "label": "Accent word (pink)", "default": "Loves" },
+    { "type": "text", "id": "heading_line2_rest", "label": "Rest of line 2", "default": "You Back" },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Flat 20% off on our best-selling beauty devices. Limited time offer!"
+    },
+    { "type": "text", "id": "btn_text", "label": "Button text", "default": "Shop Now" },
+    { "type": "url", "id": "btn_link", "label": "Button link" },
+    { "type": "header", "content": "Center Image" },
+    { "type": "image_picker", "id": "promo_image", "label": "Product / promo image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number / value", "default": "10K+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Happy Customers" },
+        { "type": "checkbox", "id": "show_stars", "label": "Show stars?", "default": false },
+        {
+          "type": "select",
+          "id": "star_count",
+          "label": "Star rating",
+          "options": [
+            { "value": "1", "label": "1 star" },
+            { "value": "2", "label": "2 stars" },
+            { "value": "3", "label": "3 stars" },
+            { "value": "4", "label": "4 stars" },
+            { "value": "5", "label": "5 stars" }
+          ],
+          "default": "5"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Promo Banner",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": { "number": "10K+", "label": "Happy Customers", "show_stars": false }
+        },
+        {
+          "type": "stat",
+          "settings": { "number": "4.8", "label": "Average Rating", "show_stars": true, "star_count": "5" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
