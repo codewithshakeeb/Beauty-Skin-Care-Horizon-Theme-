@@ -58,13 +58,17 @@
       <!-- Base Layer: AFTER Image -->
       <div class="ba-slider__layer ba-slider__layer--after">
         {%- if section.settings.after_image != blank -%}
+          {%- liquid
+            assign default_after_alt = 'After using ' | append: section.settings.product_name
+            assign after_alt = section.settings.after_image.alt | default: default_after_alt | escape
+          -%}
           {{
             section.settings.after_image
             | image_url: width: 1000
             | image_tag:
               widths: '400, 600, 800, 1000',
               sizes: '(max-width: 989px) 100vw, 45vw',
-              alt: section.settings.after_image.alt | default: 'After using ' | append: section.settings.product_name,
+              alt: after_alt,
               class: 'ba-slider__img',
               loading: 'lazy',
               decoding: 'async'
@@ -80,13 +84,17 @@
       <!-- Top Clipped Layer: BEFORE Image -->
       <div class="ba-slider__layer ba-slider__layer--before">
         {%- if section.settings.before_image != blank -%}
+          {%- liquid
+            assign default_before_alt = 'Before using ' | append: section.settings.product_name
+            assign before_alt = section.settings.before_image.alt | default: default_before_alt | escape
+          -%}
           {{
             section.settings.before_image
             | image_url: width: 1000
             | image_tag:
               widths: '400, 600, 800, 1000',
               sizes: '(max-width: 989px) 100vw, 45vw',
-              alt: section.settings.before_image.alt | default: 'Before using ' | append: section.settings.product_name,
+              alt: before_alt,
               class: 'ba-slider__img',
               loading: 'lazy',
               decoding: 'async'
