@@ -739,6 +739,16 @@ button[type='submit'],
 }
 
 @media screen and (max-width: 749px) {
+  .novara-card {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .novara-card__body {
+    min-width: 0;
+    padding-top: 10px;
+  }
+
   .novara-card__pill {
     font-size: 9px;
     padding: 4px 8px;
@@ -754,7 +764,36 @@ button[type='submit'],
   }
 
   .novara-card__title {
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .novara-card__price-row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-bottom: 10px;
+  }
+
+  .novara-card__prices {
+    gap: 6px;
+  }
+
+  .novara-card__price {
+    font-size: 14.5px;
+  }
+
+  .novara-card__compare {
+    font-size: 12px;
+  }
+
+  .novara-card__save {
+    display: none;
+  }
+
+  .novara-card__add-btn {
+    height: 40px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
   }
 }
 
