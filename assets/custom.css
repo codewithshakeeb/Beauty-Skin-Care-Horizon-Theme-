@@ -5,9 +5,19 @@
    ========================================================================== */
 
 :root {
-  /* Inherit backend-selected fonts everywhere */
-  --font-heading-family: var(--font-heading--family);
-  --font-body-family: var(--font-body--family);
+  /* Typography: Libre Bodoni (Headings) + Plus Jakarta Sans (Body/UI) */
+  --font-heading-family: 'Libre Bodoni', Georgia, serif;
+  --font-body-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --font-heading--family: var(--font-heading-family);
+  --font-subheading--family: var(--font-body-family);
+  --font-body--family: var(--font-body-family);
+  --font-accent--family: var(--font-heading-family);
+
+  --font-h1--family: var(--font-heading-family);
+  --font-h2--family: var(--font-heading-family);
+  --font-h3--family: var(--font-heading-family);
+  --font-paragraph--family: var(--font-body-family);
 
   /* Brand 3-Color Palette + Neutrals (WCAG AA Compliant) */
   --color-blush: #F7A6B8;
@@ -43,28 +53,33 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Editorial Type Scale (preserving backend font family) */
+/* Editorial Type Scale (Libre Bodoni Medium 500) */
 h1,
 .h1 {
-  font-family: var(--font-heading--family);
+  font-family: var(--font-heading-family);
+  font-weight: 500;
   font-size: clamp(2.25rem, 4.5vw, 3.75rem);
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--color-dark);
 }
 
 h2,
 .h2 {
-  font-family: var(--font-heading--family);
+  font-family: var(--font-heading-family);
+  font-weight: 500;
   font-size: clamp(1.75rem, 3vw, 2.75rem);
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--color-dark);
 }
 
 h3,
 .h3 {
-  font-family: var(--font-heading--family);
+  font-family: var(--font-heading-family);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--color-dark);
 }
 
