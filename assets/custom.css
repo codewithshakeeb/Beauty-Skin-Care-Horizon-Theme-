@@ -172,7 +172,8 @@ button[type='submit'],
 .product-card__gallery,
 .product-card__media {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1 / 1 !important;
+  --gallery-aspect-ratio: 1 !important;
   border-radius: 14px;
   background-color: var(--color-bg-soft);
   overflow: hidden;
@@ -240,7 +241,8 @@ button[type='submit'],
 }
 
 /* Rating Row (Gold Stars + Muted Count) */
-.product-card .jdgm-prev-badge {
+.product-card .jdgm-prev-badge,
+.product-card .rating-wrapper {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -249,11 +251,13 @@ button[type='submit'],
   color: var(--color-muted);
 }
 
-.product-card .jdgm-star {
+.product-card .jdgm-star,
+.product-card .rating-stars svg {
   color: var(--color-star-gold) !important;
 }
 
-.product-card .jdgm-prev-badge__text {
+.product-card .jdgm-prev-badge__text,
+.product-card .rating-count {
   font-size: 13px;
   color: var(--color-muted);
 }
@@ -264,8 +268,8 @@ button[type='submit'],
 }
 
 .product-card product-price [ref='priceContainer'],
-.product-card .price__sale,
-.product-card .price__regular {
+.product-card .price__sale:not(.price__hidden),
+.product-card .price__regular:not(.price__hidden) {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -352,4 +356,31 @@ button[type='submit'],
   width: 15px;
   height: 15px;
   flex-shrink: 0;
+}
+
+/* Uniform 4-Column Desktop / 2-Column Mobile Grid Rhythm */
+.resource-list--grid {
+  row-gap: 28px !important;
+  column-gap: 24px !important;
+}
+
+@media screen and (max-width: 749px) {
+  .resource-list--grid {
+    row-gap: 20px !important;
+    column-gap: 14px !important;
+  }
+
+  .novara-card-pill {
+    font-size: 9px;
+    padding: 4px 8px;
+    top: 8px;
+  }
+
+  .novara-card-pill--discount {
+    left: 8px;
+  }
+
+  .novara-card-pill--tag {
+    right: 8px;
+  }
 }

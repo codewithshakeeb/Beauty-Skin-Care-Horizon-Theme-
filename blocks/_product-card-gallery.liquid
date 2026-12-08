@@ -17,6 +17,11 @@
       elsif tags_lower contains 'best' or tags_lower contains 'featured'
         assign corner_tag = 'BEST SELLER'
       endif
+
+      assign discount_prefix = 'SAVE '
+      if tags_lower contains 'holiday'
+        assign discount_prefix = 'HOLIDAY SAVE '
+      endif
     -%}
 
     {%- if product.available == false -%}
@@ -25,7 +30,7 @@
       </span>
     {%- elsif discount_pct > 0 -%}
       <span class="novara-card-pill novara-card-pill--discount">
-        SAVE {{ discount_pct }}%
+        {{ discount_prefix }}{{ discount_pct }}%
       </span>
     {%- endif -%}
 
