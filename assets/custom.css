@@ -812,6 +812,8 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   .product-details {
     position: sticky;
     top: 100px;
+    max-width: 540px;
+    width: 100%;
   }
 }
 
@@ -890,17 +892,105 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 }
 
 /* Clean Regular Intro + 3 Benefit Bullets */
+.product-meta-description,
+.product-meta-description *,
 .novara-pdp-intro,
 .novara-pdp-intro p,
 .novara-pdp-intro strong,
 .novara-pdp-intro b {
   font-family: var(--font-body-family);
-  font-size: 15px;
+  font-size: 15px !important;
   font-weight: 400 !important;
-  color: #4A4245;
-  line-height: 1.6;
+  color: #4A4245 !important;
+  line-height: 1.6 !important;
   margin: 0 0 10px;
   overflow-wrap: break-word;
+}
+
+.novara-pdp-bullets li {
+  font-size: 13.5px;
+}
+
+/* Christmas Sale Live + Countdown Timer Card */
+.novara-xmas-box {
+  background: linear-gradient(135deg, #FFF6F8 0%, rgba(247, 166, 184, 0.16) 100%);
+  border: 1px solid #F7A6B8;
+  border-left: 3.5px solid var(--color-rose);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 14px 16px;
+  margin-block: 12px 16px;
+}
+
+.novara-xmas-box__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.novara-xmas-box__pill {
+  background: var(--color-rose);
+  color: #FFFFFF;
+  font-family: var(--font-body-family);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.novara-xmas-box__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.novara-xmas-box__ends {
+  font-family: var(--font-body-family);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #5B4D52;
+  margin-right: 2px;
+}
+
+.novara-xmas-box__unit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  background: #FFFFFF;
+  border: 1px solid rgba(247, 166, 184, 0.8);
+  border-radius: 8px;
+  padding: 4px 7px;
+  line-height: 1;
+}
+
+.novara-xmas-box__unit strong {
+  font-family: var(--font-body-family);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.novara-xmas-box__unit em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-rose);
+}
+
+.novara-xmas-box__note {
+  font-family: var(--font-body-family);
+  font-size: 12.5px;
+  color: #4A4245;
+  margin: 8px 0 0;
+  line-height: 1.4;
 }
 
 .novara-pdp-bullets {
@@ -1076,6 +1166,11 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding-block: 14px !important;
+}
+
+.product-details accordion-custom .details-content > * {
+  max-width: 100% !important;
+  width: 100% !important;
 }
 
 .product-details accordion-custom .details-content,
