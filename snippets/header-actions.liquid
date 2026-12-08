@@ -217,6 +217,35 @@
                 </button>
               </div>
 
+              {%- liquid
+                assign free_shipping_threshold = 5000
+                assign cart_total = cart.total_price | default: 0
+                assign remaining = free_shipping_threshold | minus: cart_total
+                assign progress_pct = cart_total | times: 100 | divided_by: free_shipping_threshold
+                if progress_pct > 100
+                  assign progress_pct = 100
+                endif
+              -%}
+              <div class="novara-cart-shipping" data-shipping-threshold="5000">
+                <p class="novara-cart-shipping__text">
+                  {%- if remaining > 0 -%}
+                    Add <strong>{{ remaining | money }}</strong> more for <strong>Free Shipping</strong> ($50+ orders)
+                  {%- else -%}
+                    🎉 You've unlocked <strong>Free Shipping</strong> ($50+ orders)!
+                  {%- endif -%}
+                </p>
+                <div
+                  class="novara-cart-shipping__bar"
+                  role="progressbar"
+                  aria-label="Free shipping progress"
+                  aria-valuenow="{{ progress_pct }}"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <span class="novara-cart-shipping__fill" style="width: {{ progress_pct }}%;"></span>
+                </div>
+              </div>
+
               <scroll-hint
                 class="cart-drawer__content"
                 aria-label="{{ 'accessibility.cart' | t }}"
