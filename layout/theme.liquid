@@ -192,5 +192,65 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
+
+    <script>
+      (function () {
+        if (window.__novaraCardAddInit) return;
+        window.__novaraCardAddInit = true;
+
+        document.addEventListener('click', async function (e) {
+          const btn = e.target.closest('[data-novara-add]');
+          if (!btn || btn.disabled) return;
+
+          const variantId = btn.getAttribute('data-variant-id');
+          if (!variantId) return;
+
+          const labelEl = btn.querySelector('[data-novara-add-label]');
+          const originalText = labelEl ? labelEl.textContent.trim() : 'ADD TO BAG';
+
+          btn.disabled = true;
+          if (labelEl) labelEl.textContent = 'ADDING...';
+
+          try {
+            const res = await fetch('/cart/add.js', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({ id: Number(variantId), quantity: 1 })
+            });
+
+            if (!res.ok) throw new Error('Add to bag failed');
+
+            const cartRes = await fetch('/cart.js', { headers: { 'Accept': 'application/json' } });
+            const cart = await cartRes.json();
+
+            document.dispatchEvent(
+              new CustomEvent('cart:update', {
+                bubbles: true,
+                detail: { resource: cart, sourceId: 'novara-card', data: { itemCount: cart.item_count } }
+              })
+            );
+
+            const drawer = document.querySelector('cart-drawer-component, cart-drawer');
+            if (drawer && typeof drawer.open === 'function') {
+              drawer.open();
+            }
+
+            btn.classList.add('is-added');
+            if (labelEl) labelEl.textContent = 'ADDED ✓';
+            setTimeout(() => {
+              btn.classList.remove('is-added');
+              if (labelEl) labelEl.textContent = originalText;
+              btn.disabled = false;
+            }, 1400);
+          } catch (err) {
+            if (labelEl) labelEl.textContent = originalText;
+            btn.disabled = false;
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -21,7 +21,13 @@
   "
 >
   <div class="section-resource-list__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="novara-section-eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
     {%- content_for 'block', type: '_product-list-content', id: 'static-header' -%}
+    {%- if section.settings.subtitle != blank -%}
+      <p class="novara-section-subtitle">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
   </div>
 
   {% capture list_items %}
@@ -102,6 +108,17 @@
       "type": "collection",
       "id": "collection",
       "label": "t:settings.collection"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Section eyebrow",
+      "default": "HOLIDAY EDIT"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Section subtitle"
     },
     {
       "type": "select",

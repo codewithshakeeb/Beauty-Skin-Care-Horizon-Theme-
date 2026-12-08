@@ -384,3 +384,298 @@ button[type='submit'],
     right: 8px;
   }
 }
+
+/* ==========================================================================
+   COLLECTION / PRODUCT-LIST SECTION HEADERS (BASE44 EDITORIAL STYLE)
+   ========================================================================== */
+.section-resource-list__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.novara-section-eyebrow {
+  font-family: var(--font-body--family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-rose);
+  margin: 0 0 6px;
+}
+
+.section-resource-list__header h2 {
+  font-family: var(--font-heading--family);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  color: var(--color-dark);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.novara-section-subtitle {
+  font-family: var(--font-body--family);
+  font-size: 14px;
+  color: #5B4D52;
+  max-width: 520px;
+  margin: 8px 0 0;
+  line-height: 1.55;
+}
+
+.section-resource-list__header .link,
+.section-resource-list__header a.button,
+.section-resource-list__header a.button-secondary {
+  font-family: var(--font-body--family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-resource-list__header .link:hover,
+.section-resource-list__header a.button:hover {
+  color: var(--color-rose);
+  background: transparent;
+}
+
+.section-resource-list__header .link::after {
+  content: '→';
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   BASE44 EDITORIAL PRODUCT CARD (.novara-card) — 1:1 SITEWIDE
+   ========================================================================== */
+.novara-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.novara-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #F5EFE8;
+}
+
+.novara-card__img-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.novara-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.novara-card__img--secondary {
+  opacity: 0;
+}
+
+.novara-card:hover .novara-card__img--secondary {
+  opacity: 1;
+}
+
+.novara-card:hover .novara-card__img {
+  transform: scale(1.04);
+}
+
+.novara-card__pill {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  font-family: var(--font-body--family);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.novara-card__pill--discount {
+  left: 12px;
+  background: var(--color-rose);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.novara-card__pill--tag {
+  right: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-blush);
+  color: var(--color-dark);
+  font-weight: 600;
+}
+
+.novara-card__body {
+  padding: 14px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.novara-card__title {
+  font-family: var(--font-heading--family);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-dark);
+  line-height: 1.3;
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.novara-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.novara-card__title a:hover {
+  color: var(--color-rose);
+}
+
+.novara-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  margin-bottom: 10px;
+  font-family: var(--font-body--family);
+  font-size: 13px;
+  color: #6E6669;
+}
+
+.novara-card__rating .jdgm-star {
+  color: var(--color-star-gold) !important;
+}
+
+.novara-card__rating-count {
+  font-size: 13px;
+  color: #6E6669;
+}
+
+.novara-card__price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+
+.novara-card__prices {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.novara-card__price {
+  font-family: var(--font-body--family);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.novara-card__compare {
+  font-family: var(--font-body--family);
+  font-size: 13px;
+  color: #8E8588;
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.novara-card__save {
+  font-family: var(--font-body--family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-rose);
+  white-space: nowrap;
+}
+
+.novara-card__add-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #E2D9DC;
+  color: var(--color-dark);
+  font-family: var(--font-body--family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.novara-card__add-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.novara-card__add-btn:hover:not(:disabled),
+.novara-card__add-btn.is-added {
+  background: var(--color-rose);
+  border-color: var(--color-rose);
+  color: #FFFFFF;
+}
+
+.novara-card__add-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media screen and (max-width: 749px) {
+  .novara-card__pill {
+    font-size: 9px;
+    padding: 4px 8px;
+    top: 8px;
+  }
+
+  .novara-card__pill--discount {
+    left: 8px;
+  }
+
+  .novara-card__pill--tag {
+    right: 8px;
+  }
+
+  .novara-card__title {
+    font-size: 15px;
+  }
+}
