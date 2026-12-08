@@ -1395,3 +1395,183 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   margin: 10px 0 0;
   line-height: 1.4;
 }
+
+/* ==========================================================================
+   HEADER WORDMARK, DESKTOP MEGA-DROPDOWN & MOBILE MENU DRAWER
+   ========================================================================== */
+.header-logo__text,
+.header-logo .h4,
+.header-logo a {
+  color: var(--color-rose) !important;
+}
+
+/* Desktop Categories Mega-Dropdown */
+.mega-menu__content,
+.header-menu__submenu {
+  background: #FFFFFF !important;
+  padding: 24px 32px !important;
+  border-top: 1px solid rgba(247, 166, 184, 0.35) !important;
+  border-bottom: 1px solid rgba(247, 166, 184, 0.35) !important;
+  box-shadow: 0 18px 40px rgba(31, 31, 31, 0.08) !important;
+}
+
+.mega-menu__link--with-image,
+.mega-menu__collection-card {
+  border-radius: 14px;
+  padding: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.mega-menu__link--with-image:hover,
+.mega-menu__collection-card:hover {
+  background-color: #FFF6F8;
+}
+
+.mega-menu__link--with-image img,
+.mega-menu__collection-card img {
+  border-radius: 12px !important;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.mega-menu__link--with-image .mega-menu__link-title,
+.mega-menu__collection-card .mega-menu__link-title {
+  font-family: var(--font-heading-family) !important;
+  font-weight: 500 !important;
+  font-size: 15px !important;
+  color: var(--color-dark) !important;
+  margin-top: 8px;
+  display: block;
+}
+
+.mega-menu__link--with-image .mega-menu__link-title::after,
+.mega-menu__collection-card .mega-menu__link-title::after {
+  content: 'Shop →';
+  display: block;
+  font-family: var(--font-body-family);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-rose);
+  margin-top: 2px;
+}
+
+/* Mobile Menu Drawer (< 990px) */
+.menu-drawer {
+  height: 100dvh !important;
+  width: min(88vw, 380px) !important;
+  max-width: 100vw !important;
+  z-index: 9999 !important;
+  background: #FFFFFF !important;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+}
+
+.novara-drawer-topbar {
+  padding: 16px 20px;
+  border-bottom: 1px solid #EFE7EA;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.novara-drawer-brand {
+  font-family: var(--font-heading-family);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  color: var(--color-rose);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.novara-drawer-close {
+  position: static !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 50% !important;
+  background: #FAF7F5 !important;
+  color: var(--color-dark) !important;
+  border: 1px solid #EAE2E5 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.novara-drawer-close:hover {
+  background: var(--color-rose) !important;
+  border-color: var(--color-rose) !important;
+  color: #FFFFFF !important;
+}
+
+.menu-drawer__navigation {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 20px !important;
+}
+
+.menu-drawer__utility-links {
+  padding: 14px 20px 20px !important;
+  border-top: 1px solid #EFE7EA;
+  background: #FAF7F5;
+}
+
+.novara-drawer-promo {
+  font-family: var(--font-body-family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-rose);
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   HERO DESKTOP / MOBILE MEDIA & FEATURE WRAP FIX
+   ========================================================================== */
+.hero__media {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(31, 31, 31, 0.08);
+}
+
+.hero__image--desktop {
+  display: block;
+}
+
+.hero__image--mobile {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .hero__image--desktop {
+    display: none;
+  }
+
+  .hero__image--mobile {
+    display: block;
+  }
+
+  .hero__features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .hero__feature {
+    white-space: normal;
+  }
+
+  .hero__feature-title,
+  .hero__feature-subtitle {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+}

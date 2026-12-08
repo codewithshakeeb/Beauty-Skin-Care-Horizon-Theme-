@@ -224,18 +224,36 @@
                 'Content-Type': 'application/json',
                 'Accept': 'application/json'
               },
-              body: JSON.stringify({ id: Number(variantId), quantity: 1 })
+              body: JSON.stringify({
+                id: Number(variantId),
+                quantity: 1,
+                sections: ['cart-drawer', 'cart-icon-bubble'],
+                sections_url: window.location.pathname
+              })
             });
 
             if (!res.ok) throw new Error('Add to bag failed');
+            const data = await res.json();
 
-            const cartRes = await fetch('/cart.js', { headers: { 'Accept': 'application/json' } });
-            const cart = await cartRes.json();
+            if (data.sections) {
+              const drawerInner = document.querySelector('[data-hydration-key="cart-drawer-inner"]');
+              if (drawerInner && data.sections['cart-drawer']) {
+                const doc = new DOMParser().parseFromString(data.sections['cart-drawer'], 'text/html');
+                const nextInner = doc.querySelector('[data-hydration-key="cart-drawer-inner"]');
+                if (nextInner) drawerInner.innerHTML = nextInner.innerHTML;
+              }
+              const bubbleWrap = document.querySelector('[data-testid="cart-drawer-trigger"]');
+              if (bubbleWrap && data.sections['cart-icon-bubble']) {
+                const bDoc = new DOMParser().parseFromString(data.sections['cart-icon-bubble'], 'text/html');
+                const nextBubble = bDoc.querySelector('[data-testid="cart-drawer-trigger"], .cart-bubble');
+                if (nextBubble) bubbleWrap.innerHTML = nextBubble.innerHTML;
+              }
+            }
 
             document.dispatchEvent(
               new CustomEvent('cart:update', {
                 bubbles: true,
-                detail: { resource: cart, sourceId: 'novara-card', data: { itemCount: cart.item_count } }
+                detail: { resource: data, sourceId: 'novara-card', data: { sections: data.sections || {} } }
               })
             );
 
@@ -250,7 +268,7 @@
               btn.classList.remove('is-added');
               if (labelEl) labelEl.textContent = originalText;
               btn.disabled = false;
-            }, 1400);
+            }, 1200);
           } catch (err) {
             if (labelEl) labelEl.textContent = originalText;
             btn.disabled = false;

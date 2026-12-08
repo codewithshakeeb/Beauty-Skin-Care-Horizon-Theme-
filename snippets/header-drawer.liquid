@@ -73,16 +73,19 @@
         color-{{ block_settings.color_scheme }}
       "
     >
-      <button
-        class="button close-button menu-drawer__close-button"
-        type="button"
-        aria-label="{{ 'actions.close' | t }}"
-        on:click="/close"
-      >
-        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-          {{- 'icon-close.svg' | inline_asset_content -}}
-        </span>
-      </button>
+      <div class="novara-drawer-topbar">
+        <a href="{{ routes.root_url }}" class="novara-drawer-brand">NOVARA</a>
+        <button
+          class="button close-button menu-drawer__close-button novara-drawer-close"
+          type="button"
+          aria-label="{{ 'actions.close' | t }}"
+          on:click="/close"
+        >
+          <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+            {{- 'icon-close.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
       <nav
         class="menu-drawer__navigation"
         style="
@@ -576,6 +579,7 @@
         class="menu-drawer__utility-links menu-drawer__animated-element"
         style="--menu-drawer-animation-index: {{ linklist.links.size }};"
       >
+        <div class="novara-drawer-promo">Holiday Glow Event: Up to 30% Off</div>
         {% liquid
           assign show_language = section.settings.show_language
           if localization.available_languages.size <= 1

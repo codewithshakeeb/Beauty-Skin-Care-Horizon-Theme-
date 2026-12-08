@@ -38,11 +38,9 @@
       </div>
 
       <!-- CENTER: IMAGE -->
-      <div class="promo__image-wrap">
-        {%- if section.settings.promo_image != blank -%}
-          {%- assign promo_img = section.settings.promo_image -%}
-
-          {%- comment -%} WEBP versions with proper sizes {%- endcomment -%}
+      {%- assign promo_img = section.settings.promo_image | default: collections['skincare-devices'].products.first.featured_image | default: collections.all.products.first.featured_image -%}
+      {%- if promo_img != blank -%}
+        <div class="promo__image-wrap">
           {%- assign img_400 = promo_img | image_url: width: 400, format: 'webp' -%}
           {%- assign img_600 = promo_img | image_url: width: 600, format: 'webp' -%}
           {%- assign img_800 = promo_img | image_url: width: 800, format: 'webp' -%}
@@ -59,12 +57,8 @@
             loading="lazy"
             decoding="async"
           >
-        {%- else -%}
-          <div class="promo__img-placeholder">
-            {{ 'product-1' | placeholder_svg_tag: 'promo__placeholder-svg' }}
-          </div>
-        {%- endif -%}
-      </div>
+        </div>
+      {%- endif -%}
 
       <!-- RIGHT: STATS -->
       <div class="promo__stats">

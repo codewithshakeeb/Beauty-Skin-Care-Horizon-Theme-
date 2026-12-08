@@ -15,49 +15,48 @@
     <div class="categories__track" id="catTrack-{{ section.id }}">
       {%- for block in section.blocks -%}
         {%- if block.type == 'category' -%}
-          {%- assign coll = block.settings.collection -%}
+          {%- liquid
+            assign coll = block.settings.collection
+            assign cat_img = block.settings.custom_image
+            if cat_img == blank and coll != blank
+              assign cat_img = coll.featured_image | default: coll.image | default: coll.products.first.featured_image
+            endif
+            if cat_img == blank
+              assign cat_img = collections.all.products[forloop.index0].featured_image
+            endif
+            assign cat_title = block.settings.title | default: coll.title | default: 'Skincare Devices'
+            assign cat_subtitle = block.settings.custom_count
+            if cat_subtitle == blank and coll != blank
+              assign cat_subtitle = coll.all_products_count | append: ' Products'
+            endif
+          -%}
           <a
-            href="{%- if coll != blank -%}{{ coll.url }}{%- else -%}{{ block.settings.custom_link | default: '#' }}{%- endif -%}"
+            href="{%- if coll != blank -%}{{ coll.url }}{%- else -%}{{ block.settings.custom_link | default: '/collections/all' }}{%- endif -%}"
             class="categories__card"
             {{ block.shopify_attributes }}
           >
-            <div class="categories__image-wrap">
-              {%- if block.settings.custom_image != blank -%}
-                <img
-                  src="{{ block.settings.custom_image | image_url: width: 400 }}"
-                  srcset="{{ block.settings.custom_image | image_url: width: 300 }} 300w,
-                          {{ block.settings.custom_image | image_url: width: 400 }} 400w"
-                  sizes="(max-width: 749px) 44vw, 220px"
-                  alt="{{ block.settings.title | default: coll.title | escape }}"
-                  loading="lazy"
-                  class="categories__image"
-                >
-              {%- elsif coll != blank and coll.image -%}
-                <img
-                  src="{{ coll.image | image_url: width: 400 }}"
-                  srcset="{{ coll.image | image_url: width: 300 }} 300w,
-                          {{ coll.image | image_url: width: 400 }} 400w"
-                  sizes="(max-width: 749px) 44vw, 220px"
-                  alt="{{ block.settings.title | default: coll.title | escape }}"
-                  loading="lazy"
-                  class="categories__image"
-                >
-              {%- else -%}
-                <div class="categories__placeholder">
-                  {{ 'collection-1' | placeholder_svg_tag: 'categories__placeholder-svg' }}
-                </div>
-              {%- endif -%}
-            </div>
+            {%- if cat_img != blank -%}
+              <div class="categories__image-wrap">
+                {{
+                  cat_img
+                  | image_url: width: 600
+                  | image_tag:
+                    widths: '300, 450, 600',
+                    sizes: '(max-width: 749px) 62vw, 240px',
+                    alt: cat_title,
+                    loading: 'lazy',
+                    decoding: 'async',
+                    class: 'categories__image'
+                }}
+              </div>
+            {%- endif -%}
 
             <div class="categories__info">
-              <p class="categories__title">{{ block.settings.title | default: coll.title }}</p>
-              <p class="categories__count">
-                {%- if block.settings.custom_count != blank -%}
-                  {{ block.settings.custom_count }}
-                {%- elsif coll != blank -%}
-                  {{ coll.all_products_count }} Products
-                {%- endif -%}
-              </p>
+              <p class="categories__title">{{ cat_title }}</p>
+              {%- if cat_subtitle != blank -%}
+                <p class="categories__count">{{ cat_subtitle }}</p>
+              {%- endif -%}
+              <span class="categories__explore">Explore →</span>
             </div>
           </a>
         {%- endif -%}

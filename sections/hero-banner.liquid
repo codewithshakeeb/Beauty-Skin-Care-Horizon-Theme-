@@ -61,28 +61,43 @@
       {%- endif -%}
     </div>
 
-    <!-- RIGHT: IMAGE -->
-    <div class="hero__media">
-      {%- if section.settings.hero_image != blank -%}
-        {%- assign hero_img = section.settings.hero_image -%}
-        <img
-          src="{{ hero_img | image_url: width: 800 }}"
-          srcset="{{ hero_img | image_url: width: 400 }} 400w, {{ hero_img | image_url: width: 600 }} 600w, {{ hero_img | image_url: width: 800 }} 800w"
-          sizes="(max-width: 749px) 100vw, 50vw"
-          alt="{{ hero_img.alt | default: section.settings.heading_line1 | escape }}"
-          width="800"
-          height="686"
-          class="hero__image"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        >
-      {%- else -%}
-        <div class="hero__image-placeholder">
-          {{ 'image' | placeholder_svg_tag: 'hero__placeholder-svg' }}
-        </div>
-      {%- endif -%}
-    </div>
+    <!-- RIGHT: IMAGE (Desktop & Mobile Responsive Pickers) -->
+    {%- liquid
+      assign desktop_img = section.settings.desktop_image | default: section.settings.hero_image | default: collections['skincare-devices'].products.first.featured_image | default: collections.all.products.first.featured_image
+      assign mobile_img = section.settings.mobile_image | default: desktop_img
+    -%}
+    {%- if desktop_img != blank or mobile_img != blank -%}
+      <div class="hero__media">
+        {%- if desktop_img != blank -%}
+          <img
+            src="{{ desktop_img | image_url: width: 1000 }}"
+            srcset="{{ desktop_img | image_url: width: 500 }} 500w, {{ desktop_img | image_url: width: 800 }} 800w, {{ desktop_img | image_url: width: 1000 }} 1000w"
+            sizes="(max-width: 767px) 100vw, 50vw"
+            alt="{{ desktop_img.alt | default: section.settings.heading_line1 | escape }}"
+            width="1000"
+            height="850"
+            class="hero__image hero__image--desktop"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          >
+        {%- endif -%}
+        {%- if mobile_img != blank -%}
+          <img
+            src="{{ mobile_img | image_url: width: 800 }}"
+            srcset="{{ mobile_img | image_url: width: 400 }} 400w, {{ mobile_img | image_url: width: 600 }} 600w, {{ mobile_img | image_url: width: 800 }} 800w"
+            sizes="100vw"
+            alt="{{ mobile_img.alt | default: section.settings.heading_line1 | escape }}"
+            width="800"
+            height="1000"
+            class="hero__image hero__image--mobile"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          >
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -557,8 +572,18 @@
     },
     {
       "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Hero Image (16:9 / Landscape)"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Hero Image (4:5 / Portrait — optional fallback to Desktop)"
+    },
+    {
+      "type": "image_picker",
       "id": "hero_image",
-      "label": "Hero image"
+      "label": "Legacy Hero image (fallback)"
     },
     {
       "type": "header",
