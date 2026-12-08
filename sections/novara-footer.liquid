@@ -1,0 +1,394 @@
+<footer class="novara-footer" id="novara-footer-{{ section.id }}">
+  <div class="novara-footer__inner page-width">
+    <!-- TOP NEWSLETTER STRIP -->
+    <div class="novara-footer__newsletter">
+      <div class="novara-footer__nl-copy">
+        <p class="novara-footer__nl-eyebrow">{{ section.settings.nl_eyebrow | default: 'JOIN THE NOVARA GLOW CLUB' }}</p>
+        <h2 class="novara-footer__nl-heading">{{ section.settings.nl_heading | default: 'Get 10% Off Your First Order' }}</h2>
+      </div>
+
+      {%- form 'customer', class: 'novara-footer__nl-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,footer">
+        <label for="FooterNewsletter-{{ section.id }}" class="visually-hidden">Email address</label>
+        <div class="novara-footer__nl-controls">
+          <input
+            id="FooterNewsletter-{{ section.id }}"
+            type="email"
+            name="contact[email]"
+            class="novara-footer__nl-input"
+            value="{{ form.email }}"
+            placeholder="{{ section.settings.nl_placeholder | default: 'Enter your email address' }}"
+            autocomplete="email"
+            required
+          >
+          <button type="submit" class="novara-footer__nl-btn">
+            {{ section.settings.nl_button | default: 'JOIN NOW' }}
+          </button>
+        </div>
+        {%- if form.posted_successfully? -%}
+          <p class="novara-footer__nl-success">Thanks for subscribing! Check your inbox for your 10% welcome code.</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+
+    <!-- 4-COLUMN GRID -->
+    <div class="novara-footer__grid">
+      <!-- Column 1: Brand Wordmark + Bio -->
+      <div class="novara-footer__col novara-footer__col--brand">
+        <a href="{{ routes.root_url }}" class="novara-footer__logo-link" aria-label="{{ shop.name }}">
+          {%- if settings.logo != blank -%}
+            {{
+              settings.logo
+              | image_url: width: 320
+              | image_tag:
+                class: 'novara-footer__logo-img',
+                alt: shop.name,
+                loading: 'lazy',
+                width: 160,
+                height: 40
+            }}
+          {%- else -%}
+            <span class="novara-footer__wordmark">NOVARA</span>
+          {%- endif -%}
+        </a>
+        <p class="novara-footer__bio">
+          {{ section.settings.bio | default: 'Novara Beauty creates premium skincare devices that make self-care effortless. From facial cleansing brushes to pedicure &amp; smoothing tools, every product is designed to help you look and feel your best—without the complexity.' }}
+        </p>
+      </div>
+
+      <!-- Column 2: Shop -->
+      <div class="novara-footer__col">
+        <h3 class="novara-footer__heading">Shop</h3>
+        <ul class="novara-footer__links">
+          <li><a href="{{ routes.root_url }}">Home</a></li>
+          <li><a href="/collections/all?sort_by=best-selling">Best Sellers</a></li>
+          <li><a href="/collections/skincare-devices">Skincare Devices</a></li>
+          <li><a href="/pages/track-order">Track Order</a></li>
+          <li><a href="/pages/story">Our Story</a></li>
+          <li><a href="/pages/contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Support -->
+      <div class="novara-footer__col">
+        <h3 class="novara-footer__heading">Support</h3>
+        <ul class="novara-footer__links">
+          <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a></li>
+          <li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms of Service</a></li>
+          <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping Policy</a></li>
+          <li><a href="/pages/30-day-money-back">30-Day Money-Back Guarantee</a></li>
+          <li><a href="/#MainContent">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact Info -->
+      <div class="novara-footer__col">
+        <h3 class="novara-footer__heading">Contact Info</h3>
+        <div class="novara-footer__contact">
+          <p><strong>LLC Name:</strong> Novara</p>
+          <p><strong>Business Address:</strong> 5343 Rishley Run Way, Mount Dora, FL 32757-8017, United States</p>
+          <p><strong>Phone:</strong> <a href="tel:+13468374392">+1 (346) 837-4392</a></p>
+          <p><strong>Email:</strong> <a href="mailto:support@novarabeauty.shop">support@novarabeauty.shop</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM LEGAL & PAYMENT BAR -->
+    <div class="novara-footer__bottom">
+      <p class="novara-footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} Novara Beauty. All Rights Reserved.
+      </p>
+
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <div class="novara-footer__payments" aria-label="Accepted payment methods">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'novara-footer__pay-icon' }}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% style %}
+  .novara-footer {
+    background: #FFF6F8;
+    border-top: 1px solid rgba(247, 166, 184, 0.5);
+    padding-block: clamp(3rem, 5vw, 4.5rem) 2rem;
+    color: #1F1F1F;
+    font-family: var(--font-body-family);
+  }
+
+  .novara-footer__inner {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  /* Newsletter Strip */
+  .novara-footer__newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 2.25rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(247, 166, 184, 0.45);
+  }
+
+  .novara-footer__nl-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #E85D75;
+    margin: 0 0 4px;
+  }
+
+  .novara-footer__nl-heading {
+    font-family: var(--font-heading-family);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    color: #1F1F1F;
+    margin: 0;
+  }
+
+  .novara-footer__nl-form {
+    flex: 1 1 360px;
+    max-width: 460px;
+  }
+
+  .novara-footer__nl-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .novara-footer__nl-input {
+    flex: 1;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1px solid #F7A6B8;
+    background: #FFFFFF;
+    padding: 0 18px;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    color: #1F1F1F;
+    outline: none;
+  }
+
+  .novara-footer__nl-input:focus {
+    border-color: #E85D75;
+  }
+
+  .novara-footer__nl-btn {
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 9999px;
+    border: none;
+    background: #E85D75;
+    color: #FFFFFF;
+    font-family: var(--font-body-family);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+
+  .novara-footer__nl-btn:hover {
+    background: #1F1F1F;
+  }
+
+  .novara-footer__nl-success {
+    font-size: 12.5px;
+    color: #E85D75;
+    font-weight: 600;
+    margin: 8px 0 0;
+  }
+
+  /* 4-Column Desktop Grid */
+  .novara-footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .novara-footer__logo-link {
+    display: inline-block;
+    text-decoration: none;
+    margin-bottom: 14px;
+  }
+
+  .novara-footer__logo-img {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+
+  .novara-footer__wordmark {
+    font-family: var(--font-heading-family);
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: 0.08em;
+    color: #E85D75;
+    line-height: 1;
+  }
+
+  .novara-footer__bio {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #4A4245;
+    max-width: 300px;
+    margin: 0;
+  }
+
+  .novara-footer__heading {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-family: var(--font-heading-family);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #E85D75;
+  }
+
+  .novara-footer__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .novara-footer__links a {
+    font-size: 14px;
+    color: #1F1F1F;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .novara-footer__links a:hover {
+    color: #E85D75;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .novara-footer__contact {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1F1F1F;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .novara-footer__contact p {
+    margin: 0;
+  }
+
+  .novara-footer__contact a {
+    color: #E85D75;
+    text-decoration: none;
+  }
+
+  .novara-footer__contact a:hover {
+    text-decoration: underline;
+  }
+
+  /* Bottom Legal & Payment Bar */
+  .novara-footer__bottom {
+    border-top: 1px solid rgba(247, 166, 184, 0.4);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .novara-footer__copyright {
+    font-size: 13px;
+    color: #5B4D52;
+    margin: 0;
+  }
+
+  .novara-footer__payments {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .novara-footer__pay-icon {
+    height: 24px;
+    width: auto;
+  }
+
+  @media screen and (max-width: 989px) {
+    .novara-footer__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 639px) {
+    .novara-footer__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .novara-footer__nl-controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Novara Editorial Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "nl_eyebrow",
+      "label": "Newsletter eyebrow",
+      "default": "JOIN THE NOVARA GLOW CLUB"
+    },
+    {
+      "type": "text",
+      "id": "nl_heading",
+      "label": "Newsletter heading",
+      "default": "Get 10% Off Your First Order"
+    },
+    {
+      "type": "text",
+      "id": "nl_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "nl_button",
+      "label": "Submit button text",
+      "default": "JOIN NOW"
+    },
+    {
+      "type": "textarea",
+      "id": "bio",
+      "label": "Brand bio",
+      "default": "Novara Beauty creates premium skincare devices that make self-care effortless. From facial cleansing brushes to pedicure & smoothing tools, every product is designed to help you look and feel your best—without the complexity."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Novara Editorial Footer"
+    }
+  ]
+}
+{% endschema %}
