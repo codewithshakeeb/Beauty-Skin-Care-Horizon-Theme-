@@ -1,29 +1,28 @@
 /* =========================================================
-   BEFORE & AFTER SECTION (OPTIMIZED)
+   BEFORE & AFTER INTERACTIVE COMPARISON SECTION
+   Palette: #F7A6B8 (Blush), #E85D75 (Rose), #1F1F1F (Dark), #FAF7F5 (Soft)
    ========================================================= */
 
 .ba {
-  padding: 48px 40px;
-  background: var(--ba-bg, #FAF7F5);
+  padding: clamp(2.5rem, 5vw, 4.5rem) 20px;
+  background: var(--ba-bg, #FFFFFF);
 }
 
 .ba__inner {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 48px;
+  gap: clamp(2rem, 5vw, 4.5rem);
   max-width: 1200px;
   margin: 0 auto;
-  background: #FFF0F3;
+  background: #FAF7F5;
+  border: 1px solid rgba(247, 166, 184, 0.35);
   border-radius: 24px;
-  padding: 48px 40px;
-  box-shadow: 0 4px 32px rgba(232, 93, 117, 0.07);
-  /* Optimize for performance */
-  contain: layout style paint;
+  padding: clamp(2rem, 4.5vw, 3.75rem);
 }
 
 /* =========================================================
-   LEFT — TEXT
+   LEFT — EDITORIAL COPY & STATS
    ========================================================= */
 .ba__content {
   display: flex;
@@ -33,243 +32,280 @@
 }
 
 .ba__eyebrow {
-  font-size: 12px;
+  font-family: var(--font-body--family);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ba-accent, #333333);
+  color: var(--ba-accent, #E85D75);
   margin: 0;
 }
 
 .ba__heading {
-  font-size: clamp(32px, 3.5vw, 42px);
-  line-height: 1.15;
+  font-family: var(--font-heading--family);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   margin: 0;
   display: flex;
   flex-direction: column;
-  /* Optimize for text rendering */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .ba__heading-normal {
-  color: #1a1a1a;
+  color: #1F1F1F;
 }
 
 .ba__heading-accent {
   color: var(--ba-accent, #E85D75);
+  font-style: italic;
 }
 
 .ba__desc {
-  font-size: 15px;
-  line-height: 1.7;
-  color: #6b5b5f;
+  font-family: var(--font-body--family);
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4A4245;
   margin: 0;
-  max-width: 340px;
+  max-width: 460px;
 }
 
+/* Optional 3-Column Mini-Stats */
+.ba__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 460px;
+  padding-top: 20px;
+  margin-top: 6px;
+  border-top: 1px solid rgba(31, 31, 31, 0.1);
+}
+
+.ba__stat-value {
+  font-family: var(--font-heading--family);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #1F1F1F;
+  margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ba__stat-label {
+  font-family: var(--font-body--family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6B6265;
+  margin: 0;
+}
+
+/* Solid Pill CTA */
 .ba__btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: transparent;
-  color: var(--ba-accent, #E85D75);
-  border: 2px solid var(--ba-accent, #E85D75);
-  padding: 13px 24px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  background: #1F1F1F;
+  color: #FFFFFF;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-family: var(--font-body--family);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
   margin-top: 8px;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
-  will-change: transform, background, color;
-  /* Optimize for button */
+  transition: background-color 0.2s ease, transform 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .ba__btn:hover {
   background: var(--ba-accent, #E85D75);
-  color: #fff;
+  color: #FFFFFF;
   transform: translateY(-2px);
 }
 
 /* =========================================================
-   RIGHT — BEFORE / AFTER IMAGES
+   RIGHT — INTERACTIVE STACKED COMPARISON SLIDER
    ========================================================= */
-.ba__compare {
-  display: flex;
-  align-items: center;
-  gap: 0;
+.ba-slider {
   position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 560px;
   border-radius: 18px;
   overflow: hidden;
-  /* Optimize for image rendering */
-  contain: layout style paint;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  background: #EFE7DD;
+  cursor: ew-resize;
+  box-shadow: 0 12px 32px rgba(31, 31, 31, 0.08);
 }
 
-.ba__img-wrap {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  border-radius: 0;
-}
-
-.ba__img-wrap--before {
-  border-radius: 18px 0 0 18px;
-}
-
-.ba__img-wrap--after {
-  border-radius: 0 18px 18px 0;
-}
-
-.ba__img {
+.ba-slider__layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 300px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ba-slider__layer--before {
+  clip-path: inset(0 calc(100% - var(--slider-pos, 50%)) 0 0);
+  will-change: clip-path;
+}
+
+.ba-slider__img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
-  /* Optimize for image rendering */
-  will-change: transform;
-  backface-visibility: hidden;
-  image-rendering: auto;
 }
 
-/* BEFORE / AFTER Labels */
-.ba__label {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  background: rgba(0,0,0,0.45);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 5px 10px;
-  border-radius: 999px;
-  z-index: 2;
-  /* Optimize for text */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.ba__label--after {
-  left: auto;
-  right: 14px;
-}
-
-/* Center divider arrow */
-.ba__divider {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 40px;
-  height: 40px;
-  background: #fff;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
-  color: #1a1a1a;
-  z-index: 3;
-  flex-shrink: 0;
-  /* Optimize for animation */
-  will-change: transform;
-}
-
-/* Placeholder (when no image uploaded) */
-.ba__placeholder {
+.ba-slider__placeholder {
   width: 100%;
-  height: 300px;
-  background: #f3d9dd;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  background: #EFE7DD;
+  color: #6B6265;
+  font-family: var(--font-body--family);
+  font-size: 13px;
 }
 
-.ba__placeholder-svg { 
-  width: 48px; 
-  height: 48px; 
-  opacity: 0.3; 
+.ba-slider__placeholder--after {
+  background: #E8DDE0;
 }
 
-.ba__placeholder p { 
-  font-size: 12px; 
-  color: #b08080; 
-  margin: 0; 
+.ba-slider__placeholder svg {
+  width: 48px;
+  height: 48px;
+  opacity: 0.45;
+}
+
+/* Corner Badges */
+.ba-slider__badge {
+  position: absolute;
+  top: 14px;
+  z-index: 3;
+  font-family: var(--font-body--family);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.ba-slider__badge--before {
+  left: 14px;
+  background: #FFFFFF;
+  color: #1F1F1F;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ba-slider__badge--after {
+  right: 14px;
+  background: #E85D75;
+  color: #FFFFFF;
+}
+
+/* Vertical 2px Divider Line */
+.ba-slider__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--slider-pos, 50%);
+  width: 2px;
+  background: #FFFFFF;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.18);
+  z-index: 4;
+}
+
+/* Centered Circular Handle */
+.ba-slider__handle {
+  position: absolute;
+  top: 50%;
+  left: var(--slider-pos, 50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #F7A6B8;
+  box-shadow: 0 4px 16px rgba(31, 31, 31, 0.18);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1F1F1F;
+  cursor: ew-resize;
+  z-index: 5;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.ba-slider.is-dragging .ba-slider__handle {
+  color: #E85D75;
+  border-color: #E85D75;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.ba-slider__handle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Accessible Range Input (Keyboard + Screen Reader Support) */
+.ba-slider__range {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ba-slider:has(.ba-slider__range:focus-visible) .ba-slider__handle {
+  outline: 2px solid #E85D75;
+  outline-offset: 3px;
 }
 
 /* =========================================================
-   TABLET
+   MOBILE & TABLET (< 990px)
    ========================================================= */
 @media screen and (max-width: 989px) {
-  .ba { padding: 32px 24px; }
+  .ba {
+    padding: 36px 16px;
+  }
 
   .ba__inner {
     grid-template-columns: 1fr;
-    padding: 32px 28px;
     gap: 28px;
+    padding: 28px 20px;
+    border-radius: 20px;
   }
 
-  .ba__desc { max-width: 100%; }
-
-  .ba__img {
-    height: 260px;
-  }
-}
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-@media screen and (max-width: 749px) {
-  .ba { padding: 20px 16px; }
-
-  .ba__inner {
-    padding: 24px 20px;
-    border-radius: 18px;
-    gap: 22px;
+  .ba__stats {
+    gap: 12px;
   }
 
-  .ba__heading {
-    font-size: clamp(26px, 8vw, 34px);
-  }
-
-  .ba__desc {
-    font-size: 14px;
-  }
-
-  .ba__btn {
-    font-size: 12px;
-    padding: 11px 20px;
-  }
-
-  .ba__img {
-    height: 180px;
-  }
-
-  .ba__divider {
-    width: 32px;
-    height: 32px;
-  }
-
-  .ba__label {
-    font-size: 9px;
-    padding: 4px 8px;
-  }
-}
-
-/* =========================================================
-   REDUCED MOTION — accessibility
-   ========================================================= */
-@media (prefers-reduced-motion: reduce) {
-  .ba__btn {
-    transition: none !important;
-  }
-  .ba__btn:hover {
-    transform: none !important;
+  .ba-slider {
+    max-height: 460px;
   }
 }

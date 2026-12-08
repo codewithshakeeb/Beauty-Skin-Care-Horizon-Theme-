@@ -1,102 +1,199 @@
 {{ 'before-after.css' | asset_url | stylesheet_tag }}
 
-<section class="ba" style="--ba-bg: {{ section.settings.bg_color }}; --ba-accent: {{ section.settings.accent_color }};">
+{%- assign initial_pos = section.settings.initial_position | default: 50 -%}
+{%- assign stat_blocks = section.blocks | where: 'type', 'stat' -%}
+
+<section
+  class="ba"
+  id="before-after-{{ section.id }}"
+  style="--ba-bg: {{ section.settings.bg_color | default: '#FFFFFF' }}; --ba-accent: {{ section.settings.accent_color | default: '#E85D75' }};"
+>
   <div class="ba__inner page-width">
-    <!-- LEFT: TEXT -->
+    <!-- LEFT: TEXT & STATS -->
     <div class="ba__content">
       {%- if section.settings.eyebrow != blank -%}
         <p class="ba__eyebrow">{{ section.settings.eyebrow }}</p>
       {%- endif -%}
 
       <h2 class="ba__heading">
-        <span class="ba__heading-normal">{{ section.settings.heading_line1 }}</span>
-        <span class="ba__heading-accent">{{ section.settings.heading_line2 }}</span>
+        {%- if section.settings.heading_line1 != blank -%}
+          <span class="ba__heading-normal">{{ section.settings.heading_line1 }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading_line2 != blank -%}
+          <span class="ba__heading-accent">{{ section.settings.heading_line2 }}</span>
+        {%- endif -%}
       </h2>
 
       {%- if section.settings.description != blank -%}
         <p class="ba__desc">{{ section.settings.description }}</p>
       {%- endif -%}
 
+      {%- if stat_blocks.size > 0 -%}
+        <div class="ba__stats">
+          {%- for block in stat_blocks -%}
+            {%- if block.settings.value != blank or block.settings.label != blank -%}
+              <div class="ba__stat" {{ block.shopify_attributes }}>
+                <p class="ba__stat-value">{{ block.settings.value }}</p>
+                <p class="ba__stat-label">{{ block.settings.label }}</p>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
       {%- if section.settings.btn_text != blank -%}
         <a href="{{ section.settings.btn_link | default: '#' }}" class="ba__btn">
           {{ section.settings.btn_text }}
-          <span>→</span>
+          <span aria-hidden="true">→</span>
         </a>
       {%- endif -%}
     </div>
 
-    <!-- RIGHT: BEFORE / AFTER IMAGES -->
-    <div class="ba__compare">
-      <div class="ba__img-wrap ba__img-wrap--before">
-        <span class="ba__label">BEFORE</span>
-        {%- if section.settings.before_image != blank -%}
-          {%- assign before_img = section.settings.before_image -%}
-          {%- assign before_300 = before_img | image_url: width: 300, format: 'webp' -%}
-          {%- assign before_500 = before_img | image_url: width: 500, format: 'webp' -%}
-          {%- assign before_700 = before_img | image_url: width: 700, format: 'webp' -%}
-          <img
-            src="{{ before_500 }}"
-            srcset="{{ before_300 }} 300w, {{ before_500 }} 500w, {{ before_700 }} 700w"
-            sizes="(max-width: 749px) 50vw, 25vw"
-            alt="Before using {{ section.settings.product_name }}"
-            class="ba__img"
-            loading="lazy"
-            width="500"
-            height="500"
-            decoding="async"
-          >
+    <!-- RIGHT: INTERACTIVE BEFORE / AFTER SLIDER -->
+    <div
+      class="ba-slider"
+      data-ba-slider
+      style="--slider-pos: {{ initial_pos }}%;"
+    >
+      <!-- Base Layer: AFTER Image -->
+      <div class="ba-slider__layer ba-slider__layer--after">
+        {%- if section.settings.after_image != blank -%}
+          {{
+            section.settings.after_image
+            | image_url: width: 1000
+            | image_tag:
+              widths: '400, 600, 800, 1000',
+              sizes: '(max-width: 989px) 100vw, 45vw',
+              alt: section.settings.after_image.alt | default: 'After using ' | append: section.settings.product_name,
+              class: 'ba-slider__img',
+              loading: 'lazy',
+              decoding: 'async'
+          }}
         {%- else -%}
-          <div class="ba__placeholder">
-            {{ 'image' | placeholder_svg_tag: 'ba__placeholder-svg' }}
-            <p>Before Image</p>
+          <div class="ba-slider__placeholder ba-slider__placeholder--after">
+            {{ 'lifestyle-2' | placeholder_svg_tag }}
+            <span>{{ section.settings.after_label | default: 'AFTER' }}</span>
           </div>
         {%- endif -%}
       </div>
 
-      <!-- DIVIDER ARROW -->
-      <div class="ba__divider">
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <polyline points="9 18 15 12 9 6"></polyline>
+      <!-- Top Clipped Layer: BEFORE Image -->
+      <div class="ba-slider__layer ba-slider__layer--before">
+        {%- if section.settings.before_image != blank -%}
+          {{
+            section.settings.before_image
+            | image_url: width: 1000
+            | image_tag:
+              widths: '400, 600, 800, 1000',
+              sizes: '(max-width: 989px) 100vw, 45vw',
+              alt: section.settings.before_image.alt | default: 'Before using ' | append: section.settings.product_name,
+              class: 'ba-slider__img',
+              loading: 'lazy',
+              decoding: 'async'
+          }}
+        {%- else -%}
+          <div class="ba-slider__placeholder ba-slider__placeholder--before">
+            {{ 'lifestyle-1' | placeholder_svg_tag }}
+            <span>{{ section.settings.before_label | default: 'BEFORE' }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Corner Badges -->
+      <span class="ba-slider__badge ba-slider__badge--before">
+        {{ section.settings.before_label | default: 'BEFORE' }}
+      </span>
+      <span class="ba-slider__badge ba-slider__badge--after">
+        {{ section.settings.after_label | default: 'AFTER' }}
+      </span>
+
+      <!-- Vertical 2px White Divider & Centered Handle -->
+      <div class="ba-slider__divider" aria-hidden="true"></div>
+      <div class="ba-slider__handle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="8 7 3 12 8 17"></polyline>
+          <polyline points="16 7 21 12 16 17"></polyline>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
         </svg>
       </div>
 
-      <div class="ba__img-wrap ba__img-wrap--after">
-        <span class="ba__label ba__label--after">AFTER</span>
-        {%- if section.settings.after_image != blank -%}
-          {%- assign after_img = section.settings.after_image -%}
-          {%- assign after_300 = after_img | image_url: width: 300, format: 'webp' -%}
-          {%- assign after_500 = after_img | image_url: width: 500, format: 'webp' -%}
-          {%- assign after_700 = after_img | image_url: width: 700, format: 'webp' -%}
-          <img
-            src="{{ after_500 }}"
-            srcset="{{ after_300 }} 300w, {{ after_500 }} 500w, {{ after_700 }} 700w"
-            sizes="(max-width: 749px) 50vw, 25vw"
-            alt="After using {{ section.settings.product_name }}"
-            class="ba__img"
-            loading="lazy"
-            width="500"
-            height="500"
-            decoding="async"
-          >
-        {%- else -%}
-          <div class="ba__placeholder">
-            {{ 'image' | placeholder_svg_tag: 'ba__placeholder-svg' }}
-            <p>After Image</p>
-          </div>
-        {%- endif -%}
-      </div>
+      <!-- Accessible Range Input -->
+      <input
+        type="range"
+        min="5"
+        max="95"
+        value="{{ initial_pos }}"
+        aria-label="Before and after skin comparison slider"
+        class="ba-slider__range"
+        data-ba-range
+      >
     </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    const sectionEl = document.getElementById('before-after-{{ section.id }}');
+    if (!sectionEl) return;
+
+    const slider = sectionEl.querySelector('[data-ba-slider]');
+    const rangeInput = sectionEl.querySelector('[data-ba-range]');
+    if (!slider || !rangeInput) return;
+
+    let isDragging = false;
+    let rafId = null;
+
+    function clamp(val) {
+      return Math.min(95, Math.max(5, val));
+    }
+
+    function setPosition(pct) {
+      const clamped = clamp(pct);
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        slider.style.setProperty('--slider-pos', clamped.toFixed(2) + '%');
+        rangeInput.value = Math.round(clamped);
+        rangeInput.setAttribute('aria-valuenow', Math.round(clamped));
+      });
+    }
+
+    function updateFromClientX(clientX) {
+      const rect = slider.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setPosition(pct);
+    }
+
+    slider.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      isDragging = true;
+      slider.classList.add('is-dragging');
+      slider.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    });
+
+    slider.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      updateFromClientX(e.clientX);
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      slider.classList.remove('is-dragging');
+      if (e.pointerId !== undefined && slider.hasPointerCapture(e.pointerId)) {
+        slider.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    slider.addEventListener('pointerup', endDrag);
+    slider.addEventListener('pointercancel', endDrag);
+
+    rangeInput.addEventListener('input', () => {
+      setPosition(parseFloat(rangeInput.value));
+    });
+  })();
+</script>
 
 {% schema %}
 {
@@ -109,14 +206,14 @@
     {
       "type": "color",
       "id": "bg_color",
-      "label": "Background color",
-      "default": "#fde6e9"
+      "label": "Outer section background",
+      "default": "#FFFFFF"
     },
     {
       "type": "color",
       "id": "accent_color",
-      "label": "Accent / heading color",
-      "default": "#e85d75"
+      "label": "Accent / Rose color",
+      "default": "#E85D75"
     },
     {
       "type": "header",
@@ -126,31 +223,31 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow label",
-      "default": "Skin Care Results"
+      "default": "SEE THE DIFFERENCE IN 4 WEEKS"
     },
     {
       "type": "text",
       "id": "heading_line1",
       "label": "Heading line 1 (dark)",
-      "default": "Real Results."
+      "default": "Transform Your Skin."
     },
     {
       "type": "text",
       "id": "heading_line2",
-      "label": "Heading line 2 (accent/pink)",
-      "default": "Visible Glow."
+      "label": "Heading line 2 (rose accent)",
+      "default": "Transform Your Routine."
     },
     {
       "type": "textarea",
       "id": "description",
       "label": "Description",
-      "default": "Our Silicone Facial Cleansing Brush works in harmony with your skin to deeply cleanse, massage, and visibly improve skin texture — results you can see and feel."
+      "default": "One Brush. Zero Guesswork. Our Silicone Facial Cleansing Brush provides a deep-clean feel by lifting away visible dirt, excess oil, and buildup more effectively than washing by hand for a visibly smoother, brighter-looking complexion."
     },
     {
       "type": "text",
       "id": "btn_text",
       "label": "Button text",
-      "default": "SEE MORE RESULTS"
+      "default": "DISCOVER THE COLLECTION"
     },
     {
       "type": "url",
@@ -159,7 +256,7 @@
     },
     {
       "type": "header",
-      "content": "Before & After Images"
+      "content": "Before & After Slider"
     },
     {
       "type": "text",
@@ -176,6 +273,49 @@
       "type": "image_picker",
       "id": "after_image",
       "label": "After image"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Before badge label",
+      "default": "BEFORE"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "After badge label",
+      "default": "AFTER"
+    },
+    {
+      "type": "range",
+      "id": "initial_position",
+      "label": "Initial slider position",
+      "min": 5,
+      "max": 95,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Result Stat",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Stat value",
+          "default": "94%"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Stat label",
+          "default": "SMOOTHER TEXTURE"
+        }
+      ]
     }
   ],
   "presets": [
