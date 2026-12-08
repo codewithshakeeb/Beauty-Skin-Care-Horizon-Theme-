@@ -696,8 +696,37 @@ button[type='submit'],
 }
 
 /* ==========================================================================
-   PRODUCT DETAIL PAGE (PDP) — LUXURY CRO REDESIGN
+   PRODUCT DETAIL PAGE (PDP) — LUXURY CRO REDESIGN & BUG FIXES
    ========================================================================== */
+
+/* 0. Fix 2-Column Grid Horizontal Overflow */
+.product-information__grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+  gap: clamp(2rem, 4vw, 3.5rem) !important;
+  max-width: 1320px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(1rem, 3vw, 2.5rem) !important;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+@media screen and (max-width: 989px) {
+  .product-information__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+.product-information__media,
+.product-details,
+.product-details > *,
+.product-details .group-block,
+.product-details .buy-buttons-block,
+.product-details .product-form-buttons {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
 
 /* 1. Gallery Container, Discount Pill, Green Arrow Override, Thumbnails */
 media-gallery slideshow-component,
@@ -722,8 +751,8 @@ media-gallery .product-media-container:hover img {
 
 .novara-pdp-discount-pill {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  top: 14px;
+  left: 14px;
   z-index: 6;
   background-color: var(--color-rose);
   color: #FFFFFF;
@@ -738,7 +767,12 @@ media-gallery .product-media-container:hover img {
   pointer-events: none;
 }
 
-/* Kill Green Arrows (#00A88F) on Product Gallery */
+/* Kill Green Arrows (#00A88F / mix-blend-mode: difference) on Product Gallery */
+media-gallery slideshow-arrows {
+  mix-blend-mode: normal !important;
+  padding-inline: 12px !important;
+}
+
 media-gallery slideshow-arrows .slideshow-control {
   width: 38px !important;
   height: 38px !important;
@@ -750,6 +784,7 @@ media-gallery slideshow-arrows .slideshow-control {
   color: #1F1F1F !important;
   box-shadow: 0 4px 12px rgba(31, 31, 31, 0.08) !important;
   padding: 0 !important;
+  margin: 0 !important;
   opacity: 1 !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
 }
@@ -856,13 +891,16 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 
 /* Clean Regular Intro + 3 Benefit Bullets */
 .novara-pdp-intro,
-.novara-pdp-intro p {
+.novara-pdp-intro p,
+.novara-pdp-intro strong,
+.novara-pdp-intro b {
   font-family: var(--font-body-family);
   font-size: 15px;
   font-weight: 400 !important;
   color: #4A4245;
   line-height: 1.6;
   margin: 0 0 10px;
+  overflow-wrap: break-word;
 }
 
 .novara-pdp-bullets {
@@ -947,8 +985,16 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   border-color: var(--color-dark) !important;
 }
 
+.product-details .shopify-payment-button,
+.product-details shopify-accelerated-checkout {
+  width: 100%;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+  min-height: 48px !important;
+}
+
 .product-details .shopify-payment-button__button--unbranded {
-  height: 46px !important;
+  height: 48px !important;
   border-radius: 9999px !important;
   background: #FFFFFF !important;
   border: 1.5px solid var(--color-dark) !important;
@@ -998,27 +1044,55 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   margin: 0;
 }
 
-/* 3. PDP Accordions (Matching FAQ Style) */
+/* 3. PDP Accordions (Remove Pink Box & Force High-Contrast Dark Text) */
+.product-details .accordion {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  width: 100%;
+}
+
 .product-details accordion-custom {
   display: block;
-  background: #FAF7F5;
-  border: 1px solid #EAE2E5;
-  border-radius: 14px;
-  padding: 0 18px;
-  margin-bottom: 10px;
+  background: #FAF7F5 !important;
+  border: 1px solid #EAE2E5 !important;
+  border-radius: 14px !important;
+  padding: 4px 20px !important;
+  margin-bottom: 10px !important;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .product-details accordion-custom:has(details[open]) {
-  background: #FFF6F8;
-  border: 1.5px solid var(--color-rose);
+  background: #FFF6F8 !important;
+  border: 1.5px solid var(--color-rose) !important;
 }
 
 .product-details accordion-custom .details__header {
-  color: var(--color-dark);
+  color: #1F1F1F !important;
   font-family: var(--font-body-family);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-block: 14px !important;
+}
+
+.product-details accordion-custom .details-content,
+.product-details accordion-custom .details-content *,
+.product-details accordion-custom .accordion__content,
+.product-details accordion-custom .accordion__content * {
+  color: #1F1F1F !important;
+  font-family: var(--font-body-family);
+}
+
+.product-details accordion-custom .details-content p,
+.product-details accordion-custom .details-content li,
+.product-details accordion-custom .accordion__content p,
+.product-details accordion-custom .accordion__content li {
+  color: #4A4245 !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
 }
 
 /* 4. Mobile Sticky Add-to-Bag Bar (< 768px) */
