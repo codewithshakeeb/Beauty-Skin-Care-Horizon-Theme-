@@ -1084,13 +1084,13 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 
 /* Christmas Sale Live + Countdown Timer Card */
 .novara-xmas-box {
-  background: linear-gradient(135deg, #FFF6F8 0%, rgba(247, 166, 184, 0.16) 100%);
-  border: 1px solid #F7A6B8;
-  border-left: 3.5px solid var(--color-rose);
-  border-radius: 14px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF6F8 100%);
+  border: 1px solid rgba(247, 166, 184, 0.7);
+  border-radius: 16px;
   overflow: hidden;
-  padding: 14px 16px;
+  padding: 14px 18px;
   margin-block: 12px 16px;
+  box-shadow: 0 6px 20px rgba(31, 31, 31, 0.04);
 }
 
 .novara-xmas-box__top {
@@ -1109,7 +1109,7 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 9999px;
   line-height: 1;
   white-space: nowrap;
@@ -1125,25 +1125,28 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   font-family: var(--font-body-family);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: #5B4D52;
-  margin-right: 2px;
+  margin-right: 3px;
 }
 
 .novara-xmas-box__unit {
   display: inline-flex;
   align-items: baseline;
+  justify-content: center;
   gap: 2px;
+  min-width: 34px;
   background: #FFFFFF;
-  border: 1px solid rgba(247, 166, 184, 0.8);
-  border-radius: 8px;
-  padding: 4px 7px;
+  border: 1px solid rgba(247, 166, 184, 0.65);
+  border-radius: 9px;
+  padding: 5px 7px;
   line-height: 1;
+  box-shadow: 0 2px 6px rgba(31, 31, 31, 0.03);
 }
 
 .novara-xmas-box__unit strong {
   font-family: var(--font-body-family);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--color-dark);
   font-variant-numeric: tabular-nums;
@@ -1151,16 +1154,18 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 
 .novara-xmas-box__unit em {
   font-style: normal;
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 9.5px;
+  font-weight: 700;
   color: var(--color-rose);
 }
 
 .novara-xmas-box__note {
   font-family: var(--font-body-family);
-  font-size: 12.5px;
-  color: #4A4245;
-  margin: 8px 0 0;
+  font-size: 12px;
+  color: #5B4D52;
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid rgba(247, 166, 184, 0.35);
   line-height: 1.4;
 }
 
@@ -1992,31 +1997,38 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  background: rgba(247, 166, 184, 0.14);
-  border: 1px solid #F7A6B8;
-  border-left: 3px solid #E85D75;
-  border-radius: 14px;
+  gap: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(247, 166, 184, 0.7);
+  border-radius: 16px;
   padding: 10px 16px;
-  margin-block: 4px 18px;
+  margin-block: 4px 20px;
   max-width: 100%;
   box-sizing: border-box;
+  box-shadow: 0 6px 20px rgba(31, 31, 31, 0.04);
 }
 
 .hero__countdown-label {
   font-family: var(--font-body-family);
   font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #E85D75;
+  color: #1F1F1F;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero__countdown-label::first-letter {
+  color: var(--color-rose);
 }
 
 .hero__countdown-units {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-wrap: nowrap;
 }
 
@@ -2025,18 +2037,17 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 42px;
-  background: #FFFFFF;
-  border: 1px solid rgba(247, 166, 184, 0.75);
-  border-radius: 9px;
-  padding: 5px 8px;
-  box-shadow: 0 2px 6px rgba(31, 31, 31, 0.04);
+  min-width: 44px;
+  background: #FFF6F8;
+  border: 1px solid rgba(247, 166, 184, 0.55);
+  border-radius: 10px;
+  padding: 6px 8px;
   box-sizing: border-box;
 }
 
 .hero__countdown-num {
   font-family: var(--font-body-family);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.1;
   color: #1F1F1F;
@@ -2046,15 +2057,15 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 .hero__countdown-unit-label {
   font-family: var(--font-body-family);
   font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   color: #E85D75;
   margin-top: 2px;
   line-height: 1;
 }
 
 .hero__countdown-sep {
-  color: #F7A6B8;
+  color: #D4B8C0;
   font-weight: 700;
   font-size: 14px;
   line-height: 1;
@@ -2069,11 +2080,11 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   }
 
   .hero__countdown-unit {
-    min-width: 38px;
-    padding: 4px 6px;
+    min-width: 40px;
+    padding: 5px 6px;
   }
 
   .hero__countdown-num {
-    font-size: 14px;
+    font-size: 14.5px;
   }
 }
