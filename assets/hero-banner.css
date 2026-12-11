@@ -15,12 +15,12 @@
    ========================================================= */
 .hero__container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.08fr;
   align-items: center;
-  gap: 40px;
+  gap: clamp(2rem, 5vw, 4rem);
   max-width: 1280px;
   margin: 0 auto;
-  padding: 140px 40px 60px;
+  padding: clamp(2.5rem, 4.5vw, 3.75rem) 40px;
 }
 
 /* ---------- TEXT SIDE ---------- */
@@ -181,14 +181,21 @@
 .hero__media {
   position: relative;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
   /* Optimize for image rendering */
   contain: layout style paint;
 }
 
+.hero__picture {
+  width: 100%;
+  display: block;
+}
+
 .hero__image {
   width: 100%;
-  max-width: 560px;
+  max-width: 100%;
   height: auto;
   object-fit: contain;
   border-radius: 0;
@@ -251,14 +258,14 @@
    ========================================================= */
 @media screen and (max-width: 749px) {
   .hero {
-    padding-top: 120px !important;
-    padding-bottom: 0;
+    padding-top: 24px !important;
+    padding-bottom: 24px;
   }
 
   .hero__container {
     grid-template-columns: 1fr;
-    padding: 16px 20px 0;
-    gap: 20px;
+    padding: 0 20px;
+    gap: 24px;
   }
 
   .hero__content { order: 0; }
@@ -302,18 +309,17 @@
   }
 
   .hero__media {
-    width: calc(100% + 40px);
-    margin-left: -20px;
-    margin-right: -20px;
+    width: 100%;
+    margin: 0;
+    justify-content: center;
   }
 
   .hero__image {
     width: 100%;
     max-width: 100%;
+    height: auto;
     border-radius: 0;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: center top;
+    object-fit: contain;
   }
 
   .hero__badge {
