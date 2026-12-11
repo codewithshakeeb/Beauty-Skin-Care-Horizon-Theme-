@@ -19,8 +19,8 @@
       endif
 
       assign discount_prefix = 'SAVE '
-      if tags_lower contains 'holiday'
-        assign discount_prefix = 'HOLIDAY SAVE '
+      if tags_lower contains 'holiday' or tags_lower contains 'christmas'
+        assign discount_prefix = 'CHRISTMAS SAVE '
       endif
     -%}
 
