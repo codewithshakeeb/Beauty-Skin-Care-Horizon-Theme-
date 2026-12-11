@@ -69,6 +69,16 @@
     {{ card_image }}
     <div class="collection-card__content layout-panel-flex--column">
       {{ children }}
+      {%- if template.name == 'list-collections' and collection != blank -%}
+        <div class="novara-collection-card__meta">
+          <span class="novara-collection-card__count">
+            {{ collection.all_products_count }} {{ collection.all_products_count | pluralize: 'Product', 'Products' }}
+          </span>
+          <span class="novara-collection-card__cta">
+            Explore <span aria-hidden="true">→</span>
+          </span>
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>
