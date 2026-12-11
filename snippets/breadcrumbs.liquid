@@ -2,40 +2,46 @@
   <nav class="novara-breadcrumbs" aria-label="Breadcrumb">
     <ol class="novara-breadcrumbs__list">
       <li class="novara-breadcrumbs__item">
-        <a href="{{ routes.root_url }}" class="novara-breadcrumbs__link">Home</a>
+        <a href="{{ routes.root_url }}" class="novara-breadcrumbs__link novara-breadcrumbs__home">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Home</span>
+        </a>
       </li>
 
       {%- if template.name == 'collection' and collection != blank -%}
-        <li class="novara-breadcrumbs__sep" aria-hidden="true">/</li>
+        <li class="novara-breadcrumbs__sep" aria-hidden="true">›</li>
         <li class="novara-breadcrumbs__item">
           <span class="novara-breadcrumbs__current" aria-current="page">{{ collection.title }}</span>
         </li>
 
       {%- elsif template.name == 'product' and product != blank -%}
         {%- assign primary_collection = product.collections.first -%}
-        <li class="novara-breadcrumbs__sep" aria-hidden="true">/</li>
+        <li class="novara-breadcrumbs__sep" aria-hidden="true">›</li>
         <li class="novara-breadcrumbs__item">
           <a href="{{ primary_collection.url | default: '/collections/all' }}" class="novara-breadcrumbs__link">
             {{ primary_collection.title | default: 'Shop' }}
           </a>
         </li>
-        <li class="novara-breadcrumbs__sep" aria-hidden="true">/</li>
+        <li class="novara-breadcrumbs__sep" aria-hidden="true">›</li>
         <li class="novara-breadcrumbs__item">
           <span class="novara-breadcrumbs__current" aria-current="page">{{ product.title }}</span>
         </li>
 
       {%- elsif template.name == 'article' and article != blank -%}
-        <li class="novara-breadcrumbs__sep" aria-hidden="true">/</li>
+        <li class="novara-breadcrumbs__sep" aria-hidden="true">›</li>
         <li class="novara-breadcrumbs__item">
           <a href="{{ blog.url }}" class="novara-breadcrumbs__link">{{ blog.title }}</a>
         </li>
-        <li class="novara-breadcrumbs__sep" aria-hidden="true">/</li>
+        <li class="novara-breadcrumbs__sep" aria-hidden="true">›</li>
         <li class="novara-breadcrumbs__item">
           <span class="novara-breadcrumbs__current" aria-current="page">{{ article.title }}</span>
         </li>
 
       {%- else -%}
-        <li class="novara-breadcrumbs__sep" aria-hidden="true">/</li>
+        <li class="novara-breadcrumbs__sep" aria-hidden="true">›</li>
         <li class="novara-breadcrumbs__item">
           <span class="novara-breadcrumbs__current" aria-current="page">
             {{ page.title | default: blog.title | default: page_title }}
