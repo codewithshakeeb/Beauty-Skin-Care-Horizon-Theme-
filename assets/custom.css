@@ -1034,6 +1034,54 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   font-size: 13.5px;
 }
 
+/* Universal 3-Column PDP Highlight Pills */
+.novara-pdp-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 4px 6px;
+}
+
+.novara-pdp-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  background: #FAF7F5;
+  border: 1px solid rgba(247, 166, 184, 0.5);
+  border-radius: 12px;
+  padding: 10px 8px;
+}
+
+.novara-pdp-highlight svg {
+  color: var(--color-rose);
+  flex-shrink: 0;
+}
+
+.novara-pdp-highlight span {
+  font-family: var(--font-body-family);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-dark);
+  line-height: 1.25;
+}
+
+@media screen and (max-width: 480px) {
+  .novara-pdp-highlights {
+    gap: 6px;
+  }
+
+  .novara-pdp-highlight {
+    padding: 9px 6px;
+  }
+
+  .novara-pdp-highlight span {
+    font-size: 10.5px;
+  }
+}
+
 /* Christmas Sale Live + Countdown Timer Card */
 .novara-xmas-box {
   background: linear-gradient(135deg, #FFF6F8 0%, rgba(247, 166, 184, 0.16) 100%);
