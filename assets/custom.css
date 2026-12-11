@@ -31,6 +31,9 @@
   --color-bg-soft: #FAF7F5;
   --color-border-subtle: #EAE2E5;
   --color-star-gold: #D4A853;
+  --color-christmas-green: #113023;
+  --color-christmas-green-hover: #0B2118;
+  --color-christmas-gold: #D4A853;
 }
 
 /* Smooth scroll offset for sticky header & global horizontal overflow lock */
@@ -297,8 +300,8 @@ button[type='submit'],
 .novara-card-pill--tag {
   right: 12px;
   background-color: #FFFFFF;
-  border: 1px solid var(--color-blush);
-  color: var(--color-dark);
+  border: 1px solid rgba(212, 168, 83, 0.72);
+  color: var(--color-christmas-green);
 }
 
 /* Product Title (Plus Jakarta Sans) */
@@ -1085,7 +1088,7 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 /* Christmas Sale Live + Countdown Timer Card */
 .novara-xmas-box {
   background: linear-gradient(135deg, #FFFFFF 0%, #FFF6F8 100%);
-  border: 1px solid rgba(247, 166, 184, 0.7);
+  border: 1px solid rgba(212, 168, 83, 0.55);
   border-radius: 16px;
   overflow: hidden;
   padding: 14px 18px;
@@ -1102,8 +1105,9 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 }
 
 .novara-xmas-box__pill {
-  background: var(--color-rose);
+  background: var(--color-christmas-green);
   color: #FFFFFF;
+  border: 1px solid rgba(212, 168, 83, 0.55);
   font-family: var(--font-body-family);
   font-size: 10px;
   font-weight: 700;
@@ -1281,7 +1285,7 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 /* Holiday Delivery & Trust Card */
 .novara-pdp-trust-card {
   background: #FAF7F5;
-  border: 1px solid rgba(247, 166, 184, 0.55);
+  border: 1px solid rgba(212, 168, 83, 0.48);
   border-radius: 12px;
   padding: 12px 16px;
   display: flex;
@@ -1665,11 +1669,16 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 .novara-drawer-promo {
   font-family: var(--font-body-family);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--color-rose);
-  margin-bottom: 8px;
+  background: var(--color-christmas-green);
+  color: #FFFFFF;
+  border: 1px solid rgba(212, 168, 83, 0.55);
+  border-radius: 9999px;
+  padding: 6px 12px;
+  display: inline-block;
+  margin-bottom: 10px;
 }
 
 /* ==========================================================================
@@ -1999,7 +2008,7 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   flex-wrap: wrap;
   gap: 14px;
   background: #FFFFFF;
-  border: 1px solid rgba(247, 166, 184, 0.7);
+  border: 1px solid rgba(212, 168, 83, 0.55);
   border-radius: 16px;
   padding: 10px 16px;
   margin-block: 4px 20px;
@@ -2014,7 +2023,7 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #1F1F1F;
+  color: var(--color-christmas-green);
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -2022,7 +2031,7 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 }
 
 .hero__countdown-label::first-letter {
-  color: var(--color-rose);
+  color: var(--color-christmas-gold);
 }
 
 .hero__countdown-units {
