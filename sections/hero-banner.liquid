@@ -26,6 +26,39 @@
         <div class="hero__description">{{ section.settings.description }}</div>
       {%- endif -%}
 
+      {%- if section.settings.show_countdown -%}
+        <div
+          class="hero__countdown"
+          data-hero-countdown="{{ section.settings.countdown_end_date | default: '2026-12-25T23:59:59' | escape }}"
+          aria-label="Christmas sale countdown timer"
+        >
+          <span class="hero__countdown-label">
+            ✦ {{ section.settings.countdown_label | default: 'CHRISTMAS SALE ENDS IN' | escape }}
+          </span>
+          <div class="hero__countdown-units">
+            <span class="hero__countdown-unit">
+              <strong class="hero__countdown-num" data-hc-d>00</strong>
+              <span class="hero__countdown-unit-label">DAYS</span>
+            </span>
+            <span class="hero__countdown-sep" aria-hidden="true">:</span>
+            <span class="hero__countdown-unit">
+              <strong class="hero__countdown-num" data-hc-h>00</strong>
+              <span class="hero__countdown-unit-label">HRS</span>
+            </span>
+            <span class="hero__countdown-sep" aria-hidden="true">:</span>
+            <span class="hero__countdown-unit">
+              <strong class="hero__countdown-num" data-hc-m>00</strong>
+              <span class="hero__countdown-unit-label">MIN</span>
+            </span>
+            <span class="hero__countdown-sep" aria-hidden="true">:</span>
+            <span class="hero__countdown-unit">
+              <strong class="hero__countdown-num" data-hc-s>00</strong>
+              <span class="hero__countdown-unit-label">SEC</span>
+            </span>
+          </div>
+        </div>
+      {%- endif -%}
+
       <div class="hero__buttons">
         {%- if section.settings.button_text != blank -%}
           <a href="{{ section.settings.button_link | default: '#' }}" class="hero__btn-primary">
@@ -488,6 +521,48 @@
       }
     });
   })();
+
+  (function() {
+    document.querySelectorAll('[data-hero-countdown]').forEach(function(box) {
+      if (box.dataset.hcInit) return;
+      box.dataset.hcInit = '1';
+
+      var raw = box.getAttribute('data-hero-countdown') || '2026-12-25T23:59:59';
+      var target = new Date(raw).getTime();
+      if (isNaN(target) || target <= Date.now()) {
+        target = Date.now() + 24 * 60 * 60 * 1000;
+      }
+
+      var dEl = box.querySelector('[data-hc-d]');
+      var hEl = box.querySelector('[data-hc-h]');
+      var mEl = box.querySelector('[data-hc-m]');
+      var sEl = box.querySelector('[data-hc-s]');
+
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function tick() {
+        var diff = target - Date.now();
+        if (diff <= 0) {
+          target = Date.now() + 24 * 60 * 60 * 1000;
+          diff = target - Date.now();
+        }
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+
+        if (dEl) dEl.textContent = pad(d);
+        if (hEl) hEl.textContent = pad(h);
+        if (mEl) mEl.textContent = pad(m);
+        if (sEl) sEl.textContent = pad(s);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    });
+  })();
 </script>
 
 {% schema %}
@@ -537,6 +612,28 @@
       "id": "description",
       "label": "Description",
       "default": "<p>Reveal a smoother, healthier complexion with our advanced, gentle skincare essentials.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Christmas Countdown Timer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Show countdown timer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "countdown_label",
+      "label": "Countdown label",
+      "default": "CHRISTMAS SALE ENDS IN"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_date",
+      "label": "Countdown end date (ISO)",
+      "default": "2026-12-25T23:59:59"
     },
     {
       "type": "header",

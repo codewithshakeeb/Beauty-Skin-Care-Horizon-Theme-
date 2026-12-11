@@ -1984,3 +1984,96 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
     font-size: 10px;
   }
 }
+
+/* ==========================================================================
+   HERO CHRISTMAS COUNTDOWN TIMER
+   ========================================================================== */
+.hero__countdown {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: rgba(247, 166, 184, 0.14);
+  border: 1px solid #F7A6B8;
+  border-left: 3px solid #E85D75;
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-block: 4px 18px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.hero__countdown-label {
+  font-family: var(--font-body-family);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #E85D75;
+  white-space: nowrap;
+}
+
+.hero__countdown-units {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.hero__countdown-unit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  background: #FFFFFF;
+  border: 1px solid rgba(247, 166, 184, 0.75);
+  border-radius: 9px;
+  padding: 5px 8px;
+  box-shadow: 0 2px 6px rgba(31, 31, 31, 0.04);
+  box-sizing: border-box;
+}
+
+.hero__countdown-num {
+  font-family: var(--font-body-family);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1F1F1F;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__countdown-unit-label {
+  font-family: var(--font-body-family);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #E85D75;
+  margin-top: 2px;
+  line-height: 1;
+}
+
+.hero__countdown-sep {
+  color: #F7A6B8;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+}
+
+@media screen and (max-width: 767px) {
+  .hero__countdown {
+    justify-content: center;
+    padding: 10px 12px;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .hero__countdown-unit {
+    min-width: 38px;
+    padding: 4px 6px;
+  }
+
+  .hero__countdown-num {
+    font-size: 14px;
+  }
+}
