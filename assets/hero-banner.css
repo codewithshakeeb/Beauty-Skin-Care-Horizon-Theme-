@@ -190,8 +190,8 @@
   width: 100%;
   max-width: 560px;
   height: auto;
-  object-fit: cover;
-  border-radius: 12px;
+  object-fit: contain;
+  border-radius: 0;
   display: block;
   /* Optimize for image rendering */
   will-change: transform;

@@ -12,12 +12,13 @@
     margin-bottom: 20px;
   }
 
-  .faq-header h4 {
+  .faq-eyebrow {
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: #5B4D52;
-    margin-bottom: 10px;
+    margin: 0 0 10px;
+    font-weight: 600;
   }
 
   .faq-header h2 {
@@ -259,7 +260,9 @@
 
 <div class="custom-faq-section" id="faq-section-{{ section.id }}">
   <div class="faq-header">
-    <h4>{{ section.settings.subheading }}</h4>
+    {%- if section.settings.subheading != blank -%}
+      <p class="faq-eyebrow">{{ section.settings.subheading }}</p>
+    {%- endif -%}
     <h2>
       {{ section.settings.heading }}
       <span>{{ section.settings.highlight_text }}</span>

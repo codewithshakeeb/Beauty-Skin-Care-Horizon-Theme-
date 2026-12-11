@@ -74,11 +74,18 @@
     </h3>
 
     <div class="novara-card__rating">
+      {%- assign rev_count = product.metafields.judgeme.reviews_count | default: product.metafields.reviews.rating_count.value -%}
       {%- if product.metafields.judgeme.badge != blank -%}
         {{ product.metafields.judgeme.badge }}
-        {%- if product.metafields.judgeme.reviews_count != blank -%}
-          <span class="novara-card__rating-count">({{ product.metafields.judgeme.reviews_count }})</span>
+        {%- if rev_count != blank -%}
+          <span class="novara-card__rating-count">({{ rev_count }})</span>
         {%- endif -%}
+      {%- elsif rev_count != blank and rev_count > 0 -%}
+        <span class="novara-card__stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <span class="novara-card__rating-count">({{ rev_count }})</span>
+      {%- else -%}
+        <span class="novara-card__stars novara-card__stars--muted" aria-label="0 reviews">★★★★★</span>
+        <span class="novara-card__rating-count">(0)</span>
       {%- endif -%}
     </div>
 

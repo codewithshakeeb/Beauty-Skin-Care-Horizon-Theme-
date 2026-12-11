@@ -200,6 +200,7 @@ button[type='submit'],
   max-height: 36px !important;
   width: auto !important;
   transition: none !important;
+  filter: brightness(0) saturate(100%) invert(42%) sepia(61%) saturate(1352%) hue-rotate(316deg) brightness(93%) contrast(94%);
 }
 
 #header-component .header-actions__action:focus:not(:focus-visible) {
@@ -1619,20 +1620,96 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
 }
 
 /* ==========================================================================
-   HERO DESKTOP / MOBILE MEDIA & FEATURE WRAP FIX
+   HERO PLAIN IMAGE (NO BOX-SHADOW, NO BG COLOR, NO CARD FRAME)
    ========================================================================== */
-.hero__media {
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 16px 40px rgba(31, 31, 31, 0.08);
+.hero__media,
+.hero-image-wrapper,
+.hero__picture,
+.hero__image {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
 }
 
-.hero__image--desktop {
+.hero__image {
   display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
-.hero__image--mobile {
-  display: none;
+/* ==========================================================================
+   PRODUCT CARD & PDP REVIEW NUMBERS (ALWAYS VISIBLE)
+   ========================================================================== */
+.jdgm-prev-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.jdgm-prev-badge__text,
+.novara-card__rating-count {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-family: var(--font-body-family);
+  font-size: 13px !important;
+  color: #5B4D52 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.novara-card__stars {
+  color: var(--color-star-gold);
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.novara-card__stars--muted {
+  color: rgba(212, 168, 83, 0.45);
+}
+
+/* ==========================================================================
+   SEO BREADCRUMBS (ALL INNER PAGES)
+   ========================================================================== */
+.novara-breadcrumbs {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 14px clamp(1rem, 3vw, 2.5rem) 4px;
+  font-family: var(--font-body-family);
+  font-size: 12.5px;
+  color: #5B4D52;
+}
+
+.novara-breadcrumbs__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.novara-breadcrumbs__link {
+  color: #5B4D52;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.novara-breadcrumbs__link:hover {
+  color: var(--color-rose);
+}
+
+.novara-breadcrumbs__sep {
+  color: #B8AEB2;
+}
+
+.novara-breadcrumbs__current {
+  color: var(--color-dark);
+  font-weight: 500;
 }
 
 @media screen and (max-width: 767px) {
