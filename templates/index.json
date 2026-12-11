@@ -2421,7 +2421,24 @@
                                                                                "text_color":  "#1F1F1F",
                                                                                "button_color":  "#E85D75"
                                                                            }
-                                                          }
+                                                          },
+                     "christmas_sale_banner_xmas":  {
+                                                        "type":  "christmas-sale-banner",
+                                                        "settings":  {
+                                                                         "heading_script":  "Christmas",
+                                                                         "heading_main":  "SALE",
+                                                                         "subheading":  "UP TO 50% OFF BESTSELLERS",
+                                                                         "trust_note":  "Free Shipping Over $50 · 30-Day Money-Back Guarantee",
+                                                                         "show_countdown":  true,
+                                                                         "countdown_end_date":  "2026-12-25T23:59:59",
+                                                                         "cta_text":  "Shop Christmas Sale",
+                                                                         "cta_link":  "shopify://collections/all",
+                                                                         "bg_color":  "#113023",
+                                                                         "gold_color":  "#D4A853",
+                                                                         "padding_top":  28,
+                                                                         "padding_bottom":  28
+                                                                     }
+                                                    }
                  },
     "order":  [
                   "hero_banner_Awcfta",
@@ -2443,6 +2460,7 @@
                   "section_86FmHi",
                   "section_wGTQC8",
                   "ugc_videos_djmdM4",
+                  "christmas_sale_banner_xmas",
                   "custom_faqs_yqCkUU",
                   "custom_premium_newsletter_TbrENa"
               ]

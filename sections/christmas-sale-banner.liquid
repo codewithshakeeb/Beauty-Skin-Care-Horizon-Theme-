@@ -1,0 +1,437 @@
+{%- liquid
+  assign section_id = 'novara-xmas-banner-' | append: section.id
+-%}
+
+<section
+  id="{{ section_id }}"
+  class="novara-xmas-banner-wrap"
+  style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    <div
+      class="novara-xmas-banner"
+      style="--xmas-bg: {{ section.settings.bg_color | default: '#113023' }}; --xmas-gold: {{ section.settings.gold_color | default: '#D4A853' }};"
+    >
+      <!-- Left Festive Ornaments & Snowflakes SVG -->
+      <svg class="novara-xmas-banner__decor novara-xmas-banner__decor--left" viewBox="0 0 260 320" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="baubleRedL-{{ section.id }}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#F17A90"/>
+            <stop offset="55%" stop-color="#C82342"/>
+            <stop offset="100%" stop-color="#6E0D21"/>
+          </radialGradient>
+          <radialGradient id="baubleGoldL-{{ section.id }}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFF0B8"/>
+            <stop offset="55%" stop-color="#D4A853"/>
+            <stop offset="100%" stop-color="#8B6418"/>
+          </radialGradient>
+        </defs>
+        <!-- Top Gold Bauble -->
+        <line x1="76" y1="-10" x2="76" y2="34" stroke="#D4A853" stroke-width="2"/>
+        <rect x="68" y="30" width="16" height="8" rx="2" fill="#D4A853"/>
+        <circle cx="76" cy="76" r="40" fill="url(#baubleRedL-{{ section.id }})"/>
+        <path d="M40 62 Q76 48 112 62" stroke="#F5D78E" stroke-width="5" fill="none" opacity="0.85"/>
+        <path d="M38 86 Q76 72 114 86" stroke="#F5D78E" stroke-width="4" fill="none" opacity="0.75"/>
+        <!-- Gold Snowflake -->
+        <g transform="translate(148, 68)" stroke="#D4A853" stroke-width="2.4" stroke-linecap="round">
+          <line x1="0" y1="-26" x2="0" y2="26"/>
+          <line x1="-22.5" y1="-13" x2="22.5" y2="13"/>
+          <line x1="-22.5" y1="13" x2="22.5" y2="-13"/>
+          <path d="M-7 -18 L0 -11 L7 -18 M-7 18 L0 11 L7 18" fill="none"/>
+        </g>
+        <!-- Middle Cream/Gold Bauble -->
+        <circle cx="116" cy="176" r="34" fill="url(#baubleGoldL-{{ section.id }})"/>
+        <circle cx="52" cy="158" r="30" fill="url(#baubleRedL-{{ section.id }})" opacity="0.92"/>
+        <!-- White Snowflake -->
+        <g transform="translate(56, 250)" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+          <line x1="0" y1="-28" x2="0" y2="28"/>
+          <line x1="-24" y1="-14" x2="24" y2="14"/>
+          <line x1="-24" y1="14" x2="24" y2="-14"/>
+          <circle cx="0" cy="0" r="6" fill="none"/>
+        </g>
+        <!-- Bottom Red Bauble -->
+        <circle cx="132" cy="268" r="36" fill="url(#baubleRedL-{{ section.id }})"/>
+        <path d="M98 262 Q132 248 166 262" stroke="#F5D78E" stroke-width="4" fill="none" opacity="0.85"/>
+      </svg>
+
+      <!-- Right Festive Ornaments & Snowflakes SVG -->
+      <svg class="novara-xmas-banner__decor novara-xmas-banner__decor--right" viewBox="0 0 260 320" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="baubleRedR-{{ section.id }}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#F17A90"/>
+            <stop offset="55%" stop-color="#C82342"/>
+            <stop offset="100%" stop-color="#6E0D21"/>
+          </radialGradient>
+          <radialGradient id="baubleGoldR-{{ section.id }}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFF0B8"/>
+            <stop offset="55%" stop-color="#D4A853"/>
+            <stop offset="100%" stop-color="#8B6418"/>
+          </radialGradient>
+        </defs>
+        <!-- Gold Snowflake Top -->
+        <g transform="translate(116, 72)" stroke="#D4A853" stroke-width="2.4" stroke-linecap="round">
+          <line x1="0" y1="-28" x2="0" y2="28"/>
+          <line x1="-24" y1="-14" x2="24" y2="14"/>
+          <line x1="-24" y1="14" x2="24" y2="-14"/>
+          <circle cx="0" cy="0" r="5" fill="none"/>
+        </g>
+        <circle cx="194" cy="48" r="36" fill="url(#baubleRedR-{{ section.id }})"/>
+        <path d="M160 44 Q194 32 228 44" stroke="#F5D78E" stroke-width="4.5" fill="none" opacity="0.85"/>
+        <!-- Middle Baubles -->
+        <line x1="140" y1="98" x2="140" y2="136" stroke="#D4A853" stroke-width="2"/>
+        <rect x="133" y="132" width="14" height="7" rx="2" fill="#D4A853"/>
+        <circle cx="140" cy="176" r="36" fill="url(#baubleRedR-{{ section.id }})"/>
+        <path d="M106 168 Q140 154 174 168" stroke="#F5D78E" stroke-width="4.5" fill="none" opacity="0.85"/>
+        <!-- White Snowflake -->
+        <g transform="translate(208, 152)" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+          <line x1="0" y1="-24" x2="0" y2="24"/>
+          <line x1="-20.8" y1="-12" x2="20.8" y2="12"/>
+          <line x1="-20.8" y1="12" x2="20.8" y2="-12"/>
+        </g>
+        <!-- Bottom Gold Bauble -->
+        <circle cx="196" cy="264" r="38" fill="url(#baubleGoldR-{{ section.id }})"/>
+        <g transform="translate(116, 254)" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" opacity="0.85">
+          <line x1="0" y1="-24" x2="0" y2="24"/>
+          <line x1="-20.8" y1="-12" x2="20.8" y2="12"/>
+          <line x1="-20.8" y1="12" x2="20.8" y2="-12"/>
+        </g>
+      </svg>
+
+      <!-- Subtle Snowfall Dots -->
+      <span class="novara-xmas-banner__sparkles" aria-hidden="true"></span>
+
+      <!-- Center Editorial Card -->
+      <div class="novara-xmas-banner__content">
+        <p class="novara-xmas-banner__script">{{ section.settings.heading_script | default: 'Christmas' | escape }}</p>
+        <h2 class="novara-xmas-banner__title">{{ section.settings.heading_main | default: 'SALE' | escape }}</h2>
+        <p class="novara-xmas-banner__sub">{{ section.settings.subheading | default: 'UP TO 50% OFF BESTSELLERS' | escape }}</p>
+
+        {%- if section.settings.show_countdown -%}
+          <div
+            class="novara-xmas-banner__timer"
+            data-xmas-banner-timer="{{ section.settings.countdown_end_date | default: '2026-12-25T23:59:59' | escape }}"
+            aria-label="Christmas sale countdown"
+          >
+            <span class="novara-xmas-banner__unit"><strong data-xb-d>00</strong><em>DAYS</em></span>
+            <span class="novara-xmas-banner__sep" aria-hidden="true">:</span>
+            <span class="novara-xmas-banner__unit"><strong data-xb-h>00</strong><em>HRS</em></span>
+            <span class="novara-xmas-banner__sep" aria-hidden="true">:</span>
+            <span class="novara-xmas-banner__unit"><strong data-xb-m>00</strong><em>MIN</em></span>
+            <span class="novara-xmas-banner__sep" aria-hidden="true">:</span>
+            <span class="novara-xmas-banner__unit"><strong data-xb-s>00</strong><em>SEC</em></span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.cta_text != blank -%}
+          <a href="{{ section.settings.cta_link | default: '/collections/all' }}" class="novara-xmas-banner__cta">
+            {{ section.settings.cta_text | escape }} <span aria-hidden="true">→</span>
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.trust_note != blank -%}
+          <p class="novara-xmas-banner__trust">{{ section.settings.trust_note | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .novara-xmas-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: radial-gradient(circle at 50% 45%, #194533 0%, var(--xmas-bg, #113023) 65%, #0A1E15 100%);
+    padding: clamp(2.75rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+    text-align: center;
+    border: 1px solid rgba(212, 168, 83, 0.35);
+    box-shadow: 0 20px 48px rgba(10, 30, 21, 0.22);
+  }
+
+  .novara-xmas-banner__sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 18% 22%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+      radial-gradient(3px 3px at 32% 76%, rgba(212, 168, 83, 0.3) 50%, transparent 100%),
+      radial-gradient(2px 2px at 68% 18%, rgba(255, 255, 255, 0.32) 50%, transparent 100%),
+      radial-gradient(3px 3px at 82% 72%, rgba(212, 168, 83, 0.28) 50%, transparent 100%);
+  }
+
+  .novara-xmas-banner__decor {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(140px, 21vw, 250px);
+    height: auto;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.95;
+  }
+
+  .novara-xmas-banner__decor--left {
+    left: -18px;
+  }
+
+  .novara-xmas-banner__decor--right {
+    right: -18px;
+  }
+
+  .novara-xmas-banner__content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .novara-xmas-banner__script {
+    font-family: var(--font-heading-family, 'Libre Bodoni', Georgia, serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    line-height: 1;
+    color: #FFFFFF;
+    margin: 0 0 2px;
+  }
+
+  .novara-xmas-banner__title {
+    font-family: var(--font-body-family, 'Plus Jakarta Sans', sans-serif);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.08em;
+    color: var(--xmas-gold, #D4A853);
+    margin: 0 0 10px;
+    text-transform: uppercase;
+  }
+
+  .novara-xmas-banner__sub {
+    font-family: var(--font-body-family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin: 0 0 18px;
+  }
+
+  .novara-xmas-banner__timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .novara-xmas-banner__unit {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(212, 168, 83, 0.45);
+    backdrop-filter: blur(6px);
+  }
+
+  .novara-xmas-banner__unit strong {
+    font-family: var(--font-body-family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .novara-xmas-banner__unit em {
+    font-style: normal;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #F5D78E;
+    margin-top: 2px;
+  }
+
+  .novara-xmas-banner__sep {
+    color: #D4A853;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .novara-xmas-banner__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 28px;
+    border-radius: 9999px;
+    background: #E85D75;
+    color: #FFFFFF;
+    font-family: var(--font-body-family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 8px 20px rgba(232, 93, 117, 0.35);
+  }
+
+  .novara-xmas-banner__cta:hover {
+    background: #D4A853;
+    color: #1F1F1F;
+    transform: translateY(-1px);
+  }
+
+  .novara-xmas-banner__trust {
+    font-family: var(--font-body-family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 14px 0 0;
+  }
+
+  @media screen and (max-width: 767px) {
+    .novara-xmas-banner {
+      border-radius: 18px;
+      padding: 2.5rem 1rem;
+    }
+
+    .novara-xmas-banner__decor {
+      width: 105px;
+      opacity: 0.45;
+    }
+
+    .novara-xmas-banner__decor--left {
+      left: -28px;
+    }
+
+    .novara-xmas-banner__decor--right {
+      right: -28px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-xmas-banner-timer]').forEach(function (box) {
+      if (box.dataset.xbInit) return;
+      box.dataset.xbInit = '1';
+      var raw = box.getAttribute('data-xmas-banner-timer') || '2026-12-25T23:59:59';
+      var target = new Date(raw).getTime();
+      if (isNaN(target) || target <= Date.now()) target = Date.now() + 86400000;
+      var dEl = box.querySelector('[data-xb-d]');
+      var hEl = box.querySelector('[data-xb-h]');
+      var mEl = box.querySelector('[data-xb-m]');
+      var sEl = box.querySelector('[data-xb-s]');
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function tick() {
+        var diff = target - Date.now();
+        if (diff <= 0) { target = Date.now() + 86400000; diff = target - Date.now(); }
+        if (dEl) dEl.textContent = pad(Math.floor(diff / 86400000));
+        if (hEl) hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        if (mEl) mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+        if (sEl) sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+      }
+      tick();
+      setInterval(tick, 1000);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Christmas Sale Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_script",
+      "label": "Script Heading",
+      "default": "Christmas"
+    },
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "Main Display Title",
+      "default": "SALE"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Discount Subtitle",
+      "default": "UP TO 50% OFF BESTSELLERS"
+    },
+    {
+      "type": "text",
+      "id": "trust_note",
+      "label": "Trust Note",
+      "default": "Free Shipping Over $50 · 30-Day Money-Back Guarantee"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Show Countdown Timer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_date",
+      "label": "Countdown End Date (ISO)",
+      "default": "2026-12-25T23:59:59"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button Label",
+      "default": "Shop Christmas Sale"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#113023"
+    },
+    {
+      "type": "color",
+      "id": "gold_color",
+      "label": "Gold Accent Color",
+      "default": "#D4A853"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas Sale Banner"
+    }
+  ]
+}
+{% endschema %}
