@@ -1685,7 +1685,7 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   width: 100%;
   max-width: 1320px;
   margin-inline: auto;
-  padding: 16px clamp(1rem, 3vw, 2.5rem) 8px;
+  padding: 22px clamp(1rem, 3vw, 2.5rem) 20px;
   box-sizing: border-box;
   font-family: var(--font-body-family);
   font-size: 12px;
