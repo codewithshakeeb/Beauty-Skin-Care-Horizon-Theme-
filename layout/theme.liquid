@@ -237,7 +237,7 @@
           document.querySelectorAll('.jdgm-prev-badge[data-number-of-reviews]').forEach(function (badge) {
             var count = badge.getAttribute('data-number-of-reviews');
             var textEl = badge.querySelector('.jdgm-prev-badge__text');
-            if (textEl && !textEl.textContent.trim() && count !== null) {
+            if (textEl && !textEl.textContent.trim() && Number(count) > 0) {
               textEl.textContent = '(' + count + ')';
             }
           });

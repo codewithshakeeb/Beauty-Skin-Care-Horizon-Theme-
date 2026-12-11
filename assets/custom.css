@@ -1649,6 +1649,13 @@ media-gallery .slideshow-controls__thumbnail[aria-current='true'] {
   gap: 6px;
 }
 
+.jdgm-prev-badge[data-number-of-reviews='0'],
+.jdgm-prev-badge[data-number-of-reviews=''],
+.novara-card__rating:has(.jdgm-prev-badge[data-number-of-reviews='0']),
+.novara-card__rating:empty {
+  display: none !important;
+}
+
 .jdgm-prev-badge__text,
 .novara-card__rating-count {
   display: inline !important;
